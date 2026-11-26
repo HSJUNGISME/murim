@@ -1,0 +1,440 @@
+[
+  {
+    "id": "waybill",
+    "title": "찢어진 표행 장부",
+    "invitation": "서연이 빠진 이름 하나를 짚으며 약방에 확인을 청한다.",
+    "duration": 4320,
+    "roles": [
+      {
+        "name": "author",
+        "person": "seo_yeon",
+        "nearby": true,
+        "minHerbs": 0
+      },
+      {
+        "name": "reader",
+        "affiliation": "성도 약방"
+      },
+      {
+        "name": "witness",
+        "person": "player"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "information",
+        "delay": 720,
+        "text": "서연은 약방 앞으로 짐꾼의 이름을 묻는 쪽지를 보냈다. 이름을 써야 남은 품삯을 보낼 수 있다고 했다.",
+        "threshold": 0,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "서연은 약방 앞으로 짐꾼의 이름을 묻는 쪽지를 보냈다. 이름을 써야 남은 품삯을 보낼 수 있다고 했다."
+          },
+          {
+            "op": "trust",
+            "delta": 2
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "witness",
+        "kind": "letter",
+        "delay": 1440,
+        "text": "{reader}의 답장에는 이름 대신 손도장이 찍혀 있었다. 짐꾼은 가족에게 부상을 알리고 싶지 않았다.",
+        "threshold": 1,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader}의 답장에는 이름 대신 손도장이 찍혀 있었다. 짐꾼은 가족에게 부상을 알리고 싶지 않았다."
+          },
+          {
+            "op": "trust",
+            "delta": 0
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mountain_letter",
+    "title": "돌려보낸 추천장",
+    "invitation": "진무결이 산문으로 보내는 편지에 증인이 되어 달라고 한다.",
+    "duration": 4320,
+    "roles": [
+      {
+        "name": "author",
+        "person": "jin_mugyeol",
+        "nearby": true,
+        "minHerbs": 0
+      },
+      {
+        "name": "reader",
+        "affiliation": "청성파"
+      },
+      {
+        "name": "witness",
+        "person": "player"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 720,
+        "text": "진무결은 산문 앞으로 제자의 추천장을 거두겠다고 썼다. 글 끝에 제자 자신의 서명도 있었다.",
+        "threshold": 0,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "진무결은 산문 앞으로 제자의 추천장을 거두겠다고 썼다. 글 끝에 제자 자신의 서명도 있었다."
+          },
+          {
+            "op": "trust",
+            "delta": 2
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "witness",
+        "kind": "letter",
+        "delay": 1440,
+        "text": "{reader}의 답장은 거의 빈 종이였다. 다음에는 제자 자신의 말로 써 보내라는 짤막한 덧글이 붙었다.",
+        "threshold": 1,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader}의 답장은 거의 빈 종이였다. 다음에는 제자 자신의 말로 써 보내라는 짤막한 덧글이 붙었다."
+          },
+          {
+            "op": "trust",
+            "delta": 0
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "medicine_pouch",
+    "title": "외상 장부의 마지막 줄",
+    "invitation": "한석이 표사의 행낭에 약초 한 묶음을 맡기려 한다.",
+    "duration": 2880,
+    "roles": [
+      {
+        "name": "author",
+        "person": "han_seok",
+        "nearby": true,
+        "minHerbs": 1
+      },
+      {
+        "name": "reader",
+        "affiliation": "성도 표국"
+      },
+      {
+        "name": "witness",
+        "person": "player"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "item",
+        "delay": 720,
+        "text": "한석은 표국으로 약초를 보냈다. 꾸러미의 외상 쪽지에는 갚을 날 대신 돌아올 날을 적는 칸이 있었다.",
+        "threshold": 0,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "한석은 표국으로 약초를 보냈다. 꾸러미의 외상 쪽지에는 갚을 날 대신 돌아올 날을 적는 칸이 있었다."
+          },
+          {
+            "op": "trust",
+            "delta": 2
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ],
+        "remoteDelay": 360
+      },
+      {
+        "from": "reader",
+        "to": "witness",
+        "kind": "letter",
+        "delay": 1440,
+        "text": "{reader}의 수결이 돌아왔다. 돌아올 날은 비워 둔 채였다.",
+        "threshold": 1,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader}의 수결이 돌아왔다. 돌아올 날은 비워 둔 채였다."
+          },
+          {
+            "op": "trust",
+            "delta": 0
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ],
+        "remoteDelay": 360
+      }
+    ]
+  },
+  {
+    "id": "unsettled_obligation",
+    "title": "갚지 못한 약값",
+    "invitation": "{author}은 예전에 도움받은 사람에게 약을 돌려주려 한다며 {reader}에게 약재를 구할 길을 물었다.",
+    "duration": 4320,
+    "autonomous": true,
+    "roles": [
+      {
+        "name": "author",
+        "hook": "obligation",
+        "maxHerbs": 0,
+        "knows": "acquaintance"
+      },
+      {
+        "name": "reader",
+        "atRole": "author",
+        "excludePlayer": true,
+        "minHerbs": 1,
+        "minTrust": 20,
+        "trustToward": "author"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 120,
+        "threshold": 0,
+        "text": "{author} · 예전에 도움받은 사람에게 약을 돌려주려 한다며 {reader}에게 약재를 구할 길을 물었다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{author} · 예전에 도움받은 사람에게 약을 돌려주려 한다며 {reader}에게 약재를 구할 길을 물었다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "author",
+        "kind": "item",
+        "delay": 720,
+        "threshold": 1,
+        "text": "{reader}의 약초 꾸러미가 {author}에게 도착했다. 미뤄 둔 약속을 조금씩 갚을 수 있게 되었다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader}의 약초 꾸러미가 {author}에게 도착했다. 미뤄 둔 약속을 조금씩 갚을 수 있게 되었다."
+          },
+          {
+            "op": "trust",
+            "delta": 3
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unfinished_lesson",
+    "title": "끝맺지 못한 가르침",
+    "invitation": "{author}은 옛 스승에게 미처 묻지 못한 수련 이야기를 {reader}에게 꺼냈다.",
+    "duration": 4320,
+    "autonomous": true,
+    "roles": [
+      {
+        "name": "author",
+        "hook": "apprentice",
+        "knows": "acquaintance"
+      },
+      {
+        "name": "reader",
+        "atRole": "author",
+        "excludePlayer": true,
+        "minHerbs": 0,
+        "minTrust": 20,
+        "trustToward": "author"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 120,
+        "threshold": 0,
+        "text": "{author} · 옛 스승에게 미처 묻지 못한 수련 이야기를 {reader}에게 꺼냈다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{author} · 옛 스승에게 미처 묻지 못한 수련 이야기를 {reader}에게 꺼냈다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "author",
+        "kind": "information",
+        "delay": 720,
+        "threshold": 1,
+        "text": "{reader}의 답이 {author}에게 전해졌다. 같은 수를 익혀도 걸어온 길은 다르다는 짧은 말이었다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader}의 답이 {author}에게 전해졌다. 같은 수를 익혀도 걸어온 길은 다르다는 짧은 말이었다."
+          },
+          {
+            "op": "trust",
+            "delta": 3
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "survivors_word",
+    "title": "빈자리를 잇는 사람",
+    "invitation": "{author}은 가까운 사람의 죽음을 직접 알게 된 뒤 {reader}에게 남겨진 일을 함께 살펴 달라고 청했다.",
+    "duration": 4320,
+    "autonomous": true,
+    "roles": [
+      {
+        "name": "author",
+        "hook": "loss",
+        "knows": "hostile"
+      },
+      {
+        "name": "reader",
+        "atRole": "author",
+        "excludePlayer": true,
+        "minHerbs": 0,
+        "minTrust": 20,
+        "trustToward": "author"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 120,
+        "threshold": 0,
+        "text": "{author} · 가까운 사람의 죽음을 직접 알게 된 뒤 {reader}에게 남겨진 일을 함께 살펴 달라고 청했다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{author} · 가까운 사람의 죽음을 직접 알게 된 뒤 {reader}에게 남겨진 일을 함께 살펴 달라고 청했다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "author",
+        "kind": "information",
+        "delay": 720,
+        "threshold": 1,
+        "text": "{reader} · 살아 있는 이들끼리 남은 일을 나누자고 답했다. {author}의 앞으로의 계획도 달라졌다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "{reader} · 살아 있는 이들끼리 남은 일을 나누자고 답했다. {author}의 앞으로의 계획도 달라졌다."
+          },
+          {
+            "op": "trust",
+            "delta": 3
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "shareKnownKind": "hostile"
+  },
+  {
+    "id": "personal_appeal",
+    "title": "문 앞에 놓인 부탁",
+    "invitation": "약초 한 묶음을 부탁한다.",
+    "duration": 4320,
+    "autonomous": true,
+    "intent": "aid",
+    "roles": [
+      {
+        "name": "author"
+      },
+      {
+        "name": "reader",
+        "person": "player",
+        "atRole": "author"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 120,
+        "threshold": 0,
+        "text": "{author} · “마음에 걸리는 사람이 있어요. 약초 한 묶음을 보태 줄 수 있을까요.”",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "약초를 빌려 달라는 부탁을 전했다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  }
+]

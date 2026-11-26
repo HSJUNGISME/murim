@@ -1,0 +1,182 @@
+{
+  "aid": {
+    "label": "도움 요청",
+    "detail": "약초 한 묶음을 청한다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "상대가 망설임 없이 약초를 내주었다.",
+        "trust": 4,
+        "herbs": 1
+      },
+      "success": {
+        "text": "상대가 약초 한 묶음을 건넸다.",
+        "trust": 2,
+        "herbs": 1
+      },
+      "partial": {
+        "text": "부탁을 들어 주었지만 다음에는 갚아 달라고 했다.",
+        "trust": -2,
+        "herbs": 1
+      },
+      "failure": {
+        "text": "상대는 남겨 둘 몫이 있다며 거절했다.",
+        "trust": -1
+      },
+      "critical_failure": {
+        "text": "거듭 손을 벌린 일로 말문이 닫혔다.",
+        "trust": -4
+      }
+    }
+  },
+  "persuade": {
+    "label": "설득",
+    "detail": "앞으로 서로 협력할 것을 제안한다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "상대가 먼저 다음 만남을 약속했다.",
+        "trust": 9
+      },
+      "success": {
+        "text": "서로의 사정을 듣고 협력하기로 했다.",
+        "trust": 6
+      },
+      "partial": {
+        "text": "이번 한 번은 말을 들어 보기로 했다.",
+        "trust": 2
+      },
+      "failure": {
+        "text": "상대는 아직 뜻을 정하지 않았다.",
+        "trust": 0
+      },
+      "critical_failure": {
+        "text": "이야기는 서로의 입장 차이만 남겼다.",
+        "trust": -3
+      }
+    }
+  },
+  "deceive": {
+    "label": "기만",
+    "detail": "받을 품삯이 남았다며 소액을 요구한다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "상대는 말에 수긍하고 은전을 건넸다.",
+        "trust": -1,
+        "cash": 50
+      },
+      "success": {
+        "text": "이야기를 믿은 상대가 은전을 건넸다.",
+        "trust": -1,
+        "cash": 50
+      },
+      "partial": {
+        "text": "상대는 반액만 건네고 장부를 다시 보겠다고 했다.",
+        "trust": -3,
+        "cash": 25
+      },
+      "failure": {
+        "text": "장부를 펼친 상대가 말을 끊었다.",
+        "trust": -6
+      },
+      "critical_failure": {
+        "text": "거짓이 드러나 거래를 믿기 어렵게 되었다.",
+        "trust": -10
+      }
+    }
+  },
+  "threaten": {
+    "label": "위협",
+    "detail": "상대를 압박해 은전을 요구한다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "상대가 은전을 놓고 물러났다.",
+        "trust": -9,
+        "cash": 50
+      },
+      "success": {
+        "text": "상대가 마지못해 은전을 내놓았다.",
+        "trust": -10,
+        "cash": 50
+      },
+      "partial": {
+        "text": "상대는 작은 은전만 던지고 자리를 피했다.",
+        "trust": -8,
+        "cash": 25
+      },
+      "failure": {
+        "text": "상대는 요구를 물리쳤다.",
+        "trust": -7
+      },
+      "critical_failure": {
+        "text": "상대는 물러서지 않았다. 두 사람 사이에 앙금이 남았다.",
+        "trust": -12
+      }
+    }
+  },
+  "hostile": {
+    "label": "적대 행동",
+    "detail": "무력으로 충돌한다. 부상과 사망 위험이 있다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "충돌이 끝났을 때 상대는 크게 다쳐 있었다.",
+        "trust": -25,
+        "hurt": 35,
+        "backlash": 0
+      },
+      "success": {
+        "text": "짧은 충돌 끝에 상대가 다쳤다.",
+        "trust": -22,
+        "hurt": 20,
+        "backlash": 0
+      },
+      "partial": {
+        "text": "충돌을 거두었을 때 두 사람 모두 상처를 입었다.",
+        "trust": -18,
+        "hurt": 10,
+        "backlash": 7
+      },
+      "failure": {
+        "text": "상대가 맞서자 먼저 나선 쪽이 다쳤다.",
+        "trust": -15,
+        "hurt": 0,
+        "backlash": 12
+      },
+      "critical_failure": {
+        "text": "충돌은 먼저 나선 쪽에 깊은 상처를 남겼다.",
+        "trust": -18,
+        "hurt": 0,
+        "backlash": 23
+      }
+    }
+  },
+  "spar": {
+    "label": "비무",
+    "detail": "무공을 겨룬다. 가벼운 부상 위험이 있다.",
+    "outcomes": {
+      "critical_success": {
+        "text": "뜻이 맞은 겨룸에서 한 수 앞섰다.",
+        "trust": 3,
+        "backlash": 0
+      },
+      "success": {
+        "text": "겨룸 끝에 승부가 갈렸다.",
+        "trust": 2,
+        "backlash": 0
+      },
+      "partial": {
+        "text": "승부를 내지 못한 채 숨을 골랐다.",
+        "trust": 1,
+        "backlash": 2
+      },
+      "failure": {
+        "text": "상대가 한 수 앞섰다.",
+        "trust": 1,
+        "backlash": 4
+      },
+      "critical_failure": {
+        "text": "겨룸이 끝난 뒤 상처를 살폈다.",
+        "trust": 0,
+        "backlash": 8
+      }
+    }
+  }
+}

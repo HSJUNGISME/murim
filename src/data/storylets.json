@@ -1,0 +1,26 @@
+[
+  {
+    "action": "help",
+    "label": "약초 한 묶음 보내기",
+    "detail": "발송 1시간 · 전달 1일 · 약초 1묶음",
+    "requires": "herb"
+  },
+  {
+    "action": "care",
+    "label": "곁에서 치료를 돕기",
+    "detail": "1시간 · 의술 판정 · 당소연과 같은 장소",
+    "requires": "soyeon"
+  },
+  {
+    "action": "ask_help",
+    "label": "의원에게 도움을 부탁하기",
+    "detail": "1시간 · 한석의 약초 전달 1일 · 같은 장소",
+    "requires": "helper"
+  },
+  {
+    "action": "decline",
+    "label": "거절하는 서신 보내기",
+    "detail": "발송 1시간 · 전달 1일",
+    "requires": "none"
+  }
+]

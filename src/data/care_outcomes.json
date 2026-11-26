@@ -1,0 +1,109 @@
+{
+  "attribute": "insight",
+  "skill": "medicine",
+  "dc": 15,
+  "outcomes": {
+    "critical_success": [
+      {
+        "op": "record",
+        "kind": "care",
+        "text": "당소연과 환자를 치료했다. 세심한 처치 덕분에 환자의 상태가 크게 나아졌다.",
+        "known": true
+      },
+      {
+        "op": "memory",
+        "owner": "role",
+        "text": "치료를 함께했다."
+      },
+      {
+        "op": "request",
+        "value": "helped"
+      },
+      {
+        "op": "clock",
+        "clock": "support",
+        "amount": 3
+      },
+      {
+        "op": "relation",
+        "who": "role",
+        "amount": 15
+      }
+    ],
+    "success": [
+      {
+        "op": "record",
+        "kind": "care",
+        "text": "당소연과 환자를 치료했다. 환자의 열이 가라앉았다.",
+        "known": true
+      },
+      {
+        "op": "memory",
+        "owner": "role",
+        "text": "치료를 함께했다."
+      },
+      {
+        "op": "request",
+        "value": "helped"
+      },
+      {
+        "op": "clock",
+        "clock": "support",
+        "amount": 2
+      },
+      {
+        "op": "relation",
+        "who": "role",
+        "amount": 15
+      }
+    ],
+    "partial": [
+      {
+        "op": "record",
+        "kind": "care",
+        "text": "환자의 고비는 넘겼지만 치료에 더 많은 손길이 필요하다.",
+        "known": true
+      },
+      {
+        "op": "memory",
+        "owner": "role",
+        "text": "치료를 함께했다."
+      },
+      {
+        "op": "clock",
+        "clock": "support",
+        "amount": 1
+      }
+    ],
+    "failure": [
+      {
+        "op": "record",
+        "kind": "care",
+        "text": "치료가 뜻대로 되지 않았다. 당소연은 다른 처방을 찾는다.",
+        "known": true
+      },
+      {
+        "op": "memory",
+        "owner": "role",
+        "text": "치료를 함께했다."
+      }
+    ],
+    "critical_failure": [
+      {
+        "op": "record",
+        "kind": "care",
+        "text": "처방이 맞지 않아 환자의 상태가 악화되었다. 당소연은 급히 치료를 이어간다.",
+        "known": true
+      },
+      {
+        "op": "memory",
+        "owner": "role",
+        "text": "치료를 함께했다."
+      },
+      {
+        "op": "player_hp",
+        "amount": -5
+      }
+    ]
+  }
+}

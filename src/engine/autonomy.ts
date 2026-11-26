@@ -1,0 +1,138 @@
+import {npcAction} from './autonomySchema';
+import type {State,Command} from './game';
+import {quote,performAction,routes,breakthroughCondition,type Offer} from './actions';
+import {seedWord} from './creation';
+import {getTrust,beginStory,stories} from './correspondence';
+import {traits,type Profile} from './characters';
+import {content} from './content';
+
+const DAY=1440;
+export function initializeAutonomy(s:State){
+ if(s.autonomy)return;
+ s.autonomy={version:1,completed:{},nextHookAt:s.now,decisions:0,failures:0,schedules:Object.fromEntries(Object.values(s.npcs).map((p,i)=>[p.id,{
+  next:s.now+(i<5?7*DAY:3*DAY)+i*23,task:null,serial:0,lastAction:'',goal:p.profile!.shortGoal,cooldown:0,cycles:0
+ }]))};
+}
+export function travelling(s:State,id:string){
+ return s.autonomy?.schedules[id]?.task?.action==='travel';
+}
+export function nextAutonomy(s:State,exclude?:string){
+ return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude).map(([,a])=>a.next)):Infinity;
+}
+type Choice=Offer&{amount?:number;score:number;motive:Profile['shortGoal']};
+export function candidates(s:State,id:string,away?:string):Choice[]{
+ const p=s.npcs[id],profile=p?.profile;
+ if(!p?.alive||p.hp<=0||!profile)return [];
+ const schedule=s.autonomy?.schedules[id];
+ const knownFacts=new Set(s.eventSystem.knowledge.filter(k=>k.owner===id).map(k=>k.factId));
+ const conversations=new Set(s.facts.filter(f=>knownFacts.has(f.id)&&f.kind==='talk'&&s.now-f.at<30*DAY).flatMap(f=>f.actorIds??[]));
+ const possible:{action:string;target?:string;amount?:number;motive:Profile['shortGoal'];base:number}[]=[
+  {action:'wait',motive:'survival',base:7+profile.fatigue/4},
+  {action:'work',motive:'wealth',base:Math.max(0,(600-p.money)/14)},
+  {action:'rest',motive:'survival',base:(100-p.hp)+profile.fatigue/2-15}
+ ];
+ for(const m of content.martial){
+  if(p.martial[m.id]!==undefined)possible.push({action:'train',target:m.id,amount:1,motive:'study',base:22-(p.martial[m.id]%7)});
+  else if(s.npcs[m.teacher].location===p.location)possible.push({action:'learn',target:m.id,motive:'study',base:18});
+ }
+ if(breakthroughCondition(p).ready)possible.push({action:'breakthrough',motive:'study',base:40});
+ const targets=[s.player,...Object.values(s.npcs)].filter(n=>n.id!==id&&n.id!==away&&n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id))
+  .sort((a,b)=>a.id<b.id?-1:1);
+ for(const target of targets){
+  const known=getTrust(s,id,target.id);
+  if(known<60)possible.push({action:'talk',target:target.id,motive:'social',base:15+(known<50?4:0)});
+  if(known>=20&&known<60)possible.push({action:'persuade',target:target.id,motive:'social',base:8});
+  if(p.money<100&&profile.personality.ambition>65&&profile.personality.order<35)possible.push({action:'deceive',target:target.id,motive:'wealth',base:20});
+  if(Object.keys(p.martial).length&&/무인|표사|제자/.test(target.profession)&&known>=30)possible.push({action:'spar',target:target.id,motive:'study',base:14});
+  if(p.money<100&&profile.personality.pride>75&&profile.personality.courage>75&&profile.personality.order<35)possible.push({action:'threaten',target:target.id,motive:'wealth',base:18});
+  if(known<15&&profile.personality.courage>75&&profile.personality.mercy<30)possible.push({action:'hostile',target:target.id,motive:'survival',base:15});
+  if(p.herbs===0&&profile.shortGoal==='aid'&&(target.id==='player'||target.profession.includes('의원')||target.profession.includes('약재')))possible.push({action:'aid',target:target.id,motive:'aid',base:29});
+  if(p.herbs>0&&target.hp<80)possible.push({action:'gift',target:target.id,motive:'aid',base:40+(80-target.hp)});
+  if(target.profession==='의원'&&p.herbs===0&&profile.shortGoal==='aid')possible.push({action:'buy',target:target.id,motive:'aid',base:24});
+ }
+ if(p.location==='chengdu'&&p.herbs<2&&profile.shortGoal==='aid')possible.push({action:'explore',motive:'aid',base:26});
+ if(profile.home!==p.location&&profile.knownHubs.includes(profile.home)){
+  const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(profile.home));
+  possible.push({action:'travel',target:leg?profile.home:'chengdu',motive:'travel',base:36});
+ }
+ return possible.flatMap(c=>{
+  const offer=quote(s,id,c.action,c.target,c.amount);
+  if(offer.reason)return [];
+  const longGoal=c.motive==='study'&&/무공|무학|산문/.test(profile.longGoal)?12:
+    c.motive==='aid'&&/환자|의술/.test(profile.longGoal)?12:c.motive==='wealth'&&/품삯|생계|돈/.test(profile.longGoal)?10:0;
+  const need=longGoal+(c.motive===profile.shortGoal?22:0)+(c.motive==='wealth'&&p.money<100?40:0);
+  const value=c.motive==='study'&&profile.values.includes('무학')?12:c.motive==='aid'&&profile.values.includes('협의')?12:0;
+  const personality=c.motive==='social'?profile.personality.sociability/5:c.motive==='aid'?profile.personality.altruism/6:
+   c.motive==='study'?profile.personality.patience/6:c.motive==='wealth'?profile.personality.ambition/9:0;
+  const trait=profile.traits.reduce((n,id)=>n+(traits.find(t=>t.id===id)?.motive===c.motive?traits.find(t=>t.id===id)!.weight:0),0);
+  const conversation=conversations.has(c.target??'');
+  const repeated=(c.action==='talk'&&conversation?24:0)+(schedule?.lastAction===c.action&&schedule.lastTarget===c.target?27:0);
+  const tired=c.action==='work'||c.action==='train'?profile.fatigue/2:0;
+  const risk=['hostile','deceive','threaten','spar'].includes(c.action)?(100-profile.personality.courage)/2+Math.max(0,75-p.hp):0;
+  const cost=offer.fee/20+offer.minutes/DAY+risk;
+  // Stable seed-derived opportunity changes only when this character has finished an action.
+  const aptitude=(profile.attributes.strategy+(c.motive==='social'?profile.attributes.speech:c.motive==='travel'?profile.attributes.agility:profile.attributes.will))/8;
+  const loyalty=c.target===profile.contact?profile.personality.loyalty/9:0;
+  const opportunity=loyalty+aptitude+seedWord(s.seed+id+c.action+(c.target??'')+(schedule?.serial??0))%9;
+  return [{...offer,amount:c.amount,motive:c.motive,score:c.base+need+value+personality+trait+opportunity-repeated-tired-cost}];
+ }).sort((a,b)=>b.score-a.score||((a.action+(a.target??''))<(b.action+(b.target??''))?-1:1));
+}
+function reviseGoal(s:State,id:string){
+ const p=s.npcs[id],a=s.autonomy!.schedules[id],profile=p.profile!;
+ const known=new Set(s.eventSystem.knowledge.filter(k=>k.owner===id).map(k=>k.factId));
+ if(s.facts.some(f=>known.has(f.id)&&f.deaths?.some(dead=>dead!==id))){
+  profile.hook='loss';profile.shortGoal='social';
+ }else if(p.hp<70||profile.fatigue>65)profile.shortGoal='survival';
+ else if(p.money<100)profile.shortGoal='wealth';
+ else if(a.cycles>0&&a.cycles%4===0){
+  const goals:Profile['shortGoal'][]=profile.values.includes('무학')?['study','travel','social']:
+    profile.values.includes('협의')?['aid','wealth','social']:['wealth','travel','social'];
+  profile.shortGoal=goals[seedWord(s.seed+id+a.serial)%goals.length];
+  if(profile.shortGoal==='travel')profile.home=profile.knownHubs[seedWord(id+a.serial)%profile.knownHubs.length];
+ }
+ a.goal=profile.shortGoal;
+}
+export function processAutonomy(s:State,exclude?:string,away?:string){
+ if(!s.autonomy)return;
+ const ids=Object.keys(s.autonomy.schedules).sort();
+ for(const id of ids){
+  if(id===exclude)continue;
+  const a=s.autonomy.schedules[id],p=s.npcs[id];
+  if(a.next>s.now)continue;
+  if(!p.alive||p.hp<=0){a.task=null;a.next=Number.MAX_SAFE_INTEGER;continue}
+  if(a.task){
+   const task=a.task;a.task=null;
+   const cmd:Command={id:'npc-'+id+'-'+a.serial,expectedRevision:s.revision,actorId:id,action:task.action,target:task.target,amount:task.amount};
+   const error=away!==undefined&&task.target===away?'상대가 이동 중입니다.':p.location!==task.origin?'일정의 출발 장소가 달라졌습니다.':performAction(s,cmd,{scheduled:true,prepaid:task.fee});
+   if(error){p.money+=task.fee;s.autonomy.failures++}
+   else{
+    s.autonomy.completed[task.action]=(s.autonomy.completed[task.action]??0)+1;
+    const fatigue=p.profile!.fatigue;
+    p.profile!.fatigue=Math.max(0,Math.min(100,fatigue+(task.action==='rest'?-55:task.action==='wait'?-25:task.action==='train'||task.action==='work'?24:7)));
+   }
+   if(!error&&task.action==='travel'&&p.location===s.player.location&&away!=='player'){
+    const fact=s.facts.at(-1)!;
+    if(fact.kind==='travel'&&fact.actorIds?.includes(id)){
+     const text=p.name+'이 길에서 돌아왔다. '+fact.text;
+     s.claims.push({factId:fact.id,at:s.now,text,source:'현장 목격'});
+     s.lastResult=text;s.seen[id]={affiliation:p.affiliation,at:s.now};
+    }
+   }
+   a.lastAction=task.action;a.lastTarget=task.target;a.cycles++;
+   a.next=s.now+6*DAY;
+   continue;
+  }
+  reviseGoal(s,id);
+  const choice=candidates(s,id,away)[0];
+  if(!choice){a.next=s.now+DAY;s.autonomy.failures++;continue}
+  a.serial++;s.autonomy.decisions++;
+  p.money-=choice.fee;
+  a.task={action:npcAction.parse(choice.action),target:choice.target,amount:choice.amount,started:s.now,at:s.now+Math.max(15,choice.minutes),origin:p.location,fee:choice.fee};
+  a.next=a.task.at;
+  if(s.now>=a.cooldown&&(p.profile!.hook==='loss'||s.now>=s.autonomy.nextHookAt)){
+   for(const story of stories.filter(t=>t.autonomous&&!t.intent)){
+    if(beginStory(s,story.id,{initiator:id,observerAway:away==='player'})){a.cooldown=s.now+30*DAY;s.autonomy.nextHookAt=s.now+3*DAY;break}
+   }
+  }
+ }
+}

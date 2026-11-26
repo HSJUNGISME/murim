@@ -1,0 +1,5 @@
+import {z} from 'zod';
+import rawContent from '../data/content.json';
+const ContentSchema=z.object({hubs:z.array(z.object({id:z.string(),name:z.string(),description:z.string()})),npcs:z.array(z.object({id:z.string(),name:z.string(),age:z.number().int().nonnegative(),location:z.string(),affiliation:z.string(),profession:z.string(),goal:z.string(),intro:z.string()})),martial:z.array(z.object({id:z.string(),name:z.string(),kind:z.string(),teacher:z.string(),description:z.string()})),events:z.record(z.string(),z.object({title:z.string(),text:z.string()}))}).superRefine((data,ctx)=>{for(const list of [data.hubs,data.npcs,data.martial])if(new Set(list.map(x=>x.id)).size!==list.length)ctx.addIssue({code:'custom',message:'중복 콘텐츠 ID'});if(data.npcs.some(n=>!data.hubs.some(h=>h.id===n.location))||data.martial.some(m=>!data.npcs.some(n=>n.id===m.teacher))||['commoner','aspirant','meeting','pressure','request','reunion','trial'].some(id=>!data.events[id]))ctx.addIssue({code:'custom',message:'콘텐츠 참조 오류'});});
+export const validateContent=(value:unknown)=>ContentSchema.parse(value);
+export const content=validateContent(rawContent);

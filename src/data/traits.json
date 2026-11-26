@@ -1,0 +1,17 @@
+[
+ {"id":"sturdy","name":"강골","attribute":"strength","delta":2,"motive":"survival","weight":8},
+ {"id":"frail","name":"허약","attribute":"strength","delta":-2,"motive":"survival","weight":16},
+ {"id":"bright","name":"영민","attribute":"strategy","delta":2,"motive":"study","weight":12},
+ {"id":"slow","name":"둔한 오성","attribute":"strategy","delta":-1,"motive":"study","weight":-5},
+ {"id":"agile","name":"민첩한 몸","attribute":"agility","delta":2,"motive":"travel","weight":10},
+ {"id":"sensitive","name":"예민한 감각","attribute":"perception","delta":2,"motive":"social","weight":5},
+ {"id":"patient","name":"강한 인내","attribute":"will","delta":2,"motive":"study","weight":15},
+ {"id":"sword_gift","name":"검재","attribute":"agility","delta":1,"motive":"study","weight":18},
+ {"id":"medicine_gift","name":"의재","attribute":"perception","delta":1,"motive":"aid","weight":18},
+ {"id":"merchant_gift","name":"상재","attribute":"speech","delta":2,"motive":"wealth","weight":16},
+ {"id":"noble","name":"명문 혈통","attribute":"speech","delta":1,"motive":"study","weight":7},
+ {"id":"poor","name":"가난한 출신","attribute":"will","delta":1,"motive":"wealth","weight":18},
+ {"id":"concealed","name":"숨겨진 신분","attribute":"strategy","delta":1,"motive":"social","weight":-12},
+ {"id":"war_survivor","name":"전쟁 생존자","attribute":"will","delta":1,"motive":"survival","weight":12},
+ {"id":"expelled","name":"파문 경험","attribute":"will","delta":1,"motive":"travel","weight":15}
+]

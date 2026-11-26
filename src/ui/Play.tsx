@@ -1,0 +1,110 @@
+import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
+import {content,dateText,DAY,type selectPlayerView} from '../engine/game';
+import type {Offer} from '../engine/actions';
+import {Atlas} from './Atlas';
+
+export type View=ReturnType<typeof selectPlayerView>;
+export type Act=(action:string,target?:string,amount?:number)=>void;
+export type Tab='현재'|'인물'|'무공'|'인연'|'천하'|'기록'|'저장';
+const tabs:Tab[]=['현재','인물','무공','인연','천하','기록','저장'];
+const groups=['교류','생활','사연'] as const;
+type Group=typeof groups[number];
+const rank=(n:number)=>['범인','삼류','이류'][n]??'무인';
+const money=(n:number)=>String(n/100)+'량';
+const duration=(n:number)=>n%DAY===0?n/DAY+'일':n%60===0?n/60+'시간':n+'분';
+function detail(q:Offer){return [duration(q.minutes),q.fee?money(q.fee):'',q.detail].filter(Boolean).join(' · ')}
+function Action({q,act,amount,label}:{q:Offer;act:Act;amount?:number;label?:string}){
+ return <button className="action-row" disabled={!!q.reason} onClick={()=>act(q.action,q.target,amount)}><span>{label??q.label}</span><small>{q.reason||detail(q)}</small></button>
+}
+function Facts({values}:{values:[string,ReactNode][]}){
+ return <dl className="facts">{values.map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+}
+function Profile({view:v}:{view:View}){
+ const p=v.player;return <><div className="profile"><small>{p.profession}</small><h2>{p.name}</h2><p>{p.age}세 <span> / </span> {rank(p.realm)}</p></div>
+ <Facts values={[[ '체력',p.hp+' / 100'],['내공',p.qi+' / '+p.maxQi],['은량',money(p.money)]]}/></>
+}
+function Navigation({tab,go}:{tab:Tab;go:(t:Tab)=>void}){
+ return <nav aria-label="주요 메뉴">{tabs.map(t=><button key={t} aria-current={t===tab?'page':undefined} onClick={()=>go(t)}>{t}<span aria-hidden="true">↗</span></button>)}</nav>
+}
+function World({v,person,go}:{v:View;person:(id:string)=>void;go:(t:Tab)=>void}){
+ return <><div className="section-line"><h2>머무는 곳</h2><button onClick={()=>go('천하')}>지도 열기 ↗</button></div><Atlas compact current={v.player.location}/>
+ <section><h2>주변 인물</h2>{v.people.length?v.people.map(n=><button key={n.id} className="person-line" onClick={()=>person(n.id)}><span>{n.name}</span><small>{n.activity}</small></button>):<p>지금 만날 수 있는 인물이 없습니다.</p>}</section>
+ <section><h2>알려진 사건</h2>{v.requestKnown&&<p>약초 지원 요청 <small>{dateText(v.requestDeadline!)}까지</small></p>}
+ {v.replyInChronicle&&<p>당소연의 부탁 <small>응답 발송 · 도착 미확인</small></p>}{v.threads.map(t=><p key={t.id}>{t.title} <small>{t.news}</small></p>)}
+ {!v.requestKnown&&!v.replyInChronicle&&!v.threads.length&&<p className="quiet">전해 들은 요청이 없습니다.</p>}</section>
+ <section><h2>서신과 소식</h2>{v.letters[0]?<button className="simple" onClick={()=>go('기록')}>{v.letters[0].source} · {dateText(v.letters[0].at)}</button>:<p className="quiet">도착한 소식이 없습니다.</p>}</section></>
+}
+function Arts({v,act}:{v:View;act:Act}){
+ const [id,select]=useState<string>(),[days,setDays]=useState(7);
+ const m=v.arts.find(x=>x.id===id);const known=v.arts.filter(x=>x.days!==undefined);
+ const unlearned=v.arts.filter(x=>x.days===undefined);
+ return <><h1>무공</h1><div className="summary-line"><strong>{rank(v.player.realm)}</strong><span>내공 {v.player.qi} / {v.player.maxQi}</span></div>
+ {[{label:'습득한 무공',rows:known},{label:'전수 목록',rows:unlearned}].map(g=><section key={g.label}><h2>{g.label}</h2>
+ {g.rows.length?g.rows.map(a=><button key={a.id} className="pick-line" aria-pressed={m?.id===a.id} onClick={()=>select(a.id)}><b>{a.name}</b><small>{a.kind} · {a.days===undefined?(a.lesson.reason||'지금 배울 수 있음'):'수련 '+a.days+'일'}</small><i>→</i></button>):<p className="quiet">아직 습득한 무공이 없습니다. 아래에서 전수자를 확인하세요.</p>}</section>)}
+ {m&&<section className="sheet-detail"><h2>{m.name}</h2><p>{m.description}</p><Facts values={[[ '계열',m.kind],['전수자',m.teacherName],['습득 조건','전수자와 같은 거점'],['누적 수련',m.days===undefined?'미습득':m.days+'일']]}/>
+ {m.days===undefined?<Action q={m.lesson} label={m.name+' 배우기'} act={act}/>:<><label className="inline-label">수련 기간<select value={days} onChange={e=>setDays(+e.target.value)}>{[1,7,30,90].map(n=><option key={n} value={n}>{n}일</option>)}</select></label><Action q={m.training.find(q=>q.minutes===DAY*days)!} amount={days} act={act}/></>}</section>}
+ <section><h2>경지 돌파</h2><p>{v.breakthrough.detail}</p><button disabled={!v.player.alive||!v.breakthrough.ready||!!v.activity} onClick={()=>act('breakthrough')}>경지 돌파 시도 · 1일</button></section>
+ <button className="simple" onClick={()=>act('settings')} disabled={!!v.activity}>중요 연락에서 수련 중단 · {v.stopOnNews?'켜짐':'꺼짐'}</button></>
+}
+function Chronicle({v}:{v:View}){
+ const [filter,setFilter]=useState('전체'),[fold,compress]=useState(true);
+ const records=v.chronicle.filter(e=>filter==='전체'||e.category===filter);
+ const rows:{entry:typeof records[number];count:number}[]=[];
+ for(const entry of records){
+  const prev=rows.at(-1);
+  if(fold&&entry.category==='일상'&&prev?.entry.kind===entry.kind&&prev.entry.text===entry.text){prev.count++;continue}
+  rows.push({entry,count:1});
+ }
+ return <><h1>생애 기록</h1><div className="filters"><label>분류 <select value={filter} onChange={e=>setFilter(e.target.value)}>{['전체','일상','인연','무학','주요 사건','강호 소식'].map(n=><option key={n}>{n}</option>)}</select></label><label><input type="checkbox" checked={fold} onChange={e=>compress(e.target.checked)}/>반복 일상 요약</label></div>
+ {rows.length?rows.map(({entry:e,count})=><article className="log" key={e.id+'-'+e.at}><small>{dateText(e.at)} · {e.category} · {e.source}{count>1?' · '+count+'회':''}</small><p>{e.text}</p></article>):<p>이 분류의 기록이 없습니다.</p>}</>
+}
+function Sheet({v}:{v:View}){
+ const p=v.player;return <><h1>인물 시트</h1><h2 className="sheet-name">{p.name}</h2>
+ <section><h2>신분과 생애</h2><Facts values={[[ '시작',v.scenario==='commoner'?'성도 평민':'청성 입문 후보'],['나이',p.age+'세'],['소속',p.affiliation],['직업',p.profession],['시작 후 경과',Math.floor(v.now/DAY)+'일']]}/></section>
+ <section><h2>건강과 능력</h2><Facts values={[[ '체력',p.hp+' / 100'],['오성',p.insight],['의술 숙련',p.medicine],['근골',p.profile?.attributes.strength??'미확인'],['민첩',p.profile?.attributes.agility??'미확인'],
+ ['감각',p.profile?.attributes.perception??'미확인'],['지략',p.profile?.attributes.strategy??'미확인'],
+ ['화술',p.profile?.attributes.speech??'미확인'],['정신',p.profile?.attributes.will??'미확인'],['현재 경지',rank(p.realm)],['내공',p.qi+' / '+p.maxQi]]}/></section>
+ <section><h2>기술과 소지품</h2><Facts values={[[ '배운 무공',v.arts.filter(m=>m.days!==undefined).map(m=>m.name).join(', ')||'없음'],['은량',money(p.money)],['약초',p.herbs+'묶음']]}/></section></>
+}
+export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
+ const [tab,setTab]=useState<Tab>('현재'),[group,setGroup]=useState<Group|null>(null),[personId,setPerson]=useState(''),[relation,selectRelation]=useState('');
+ const menu=useRef<HTMLDialogElement>(null),news=useRef<HTMLDialogElement>(null),panel=useRef<HTMLElement>(null);
+ const go=(t:Tab)=>{menu.current?.close();news.current?.close();setTab(t);if(t===tab)panel.current?.focus({preventScroll:true})};
+ useLayoutEffect(()=>{panel.current?.focus({preventScroll:true});window.scrollTo(0,0)},[tab]);
+ const meet=(id:string)=>{go('현재');setGroup('교류');setPerson(id)};
+ const nearby=v.people.find(p=>p.id===personId),related=v.relationships.find(r=>r.id===relation);
+ const place=content.hubs.find(h=>h.id===v.player.location)!;
+ const world=<World v={v} person={meet} go={go}/>;
+ const selectedScene=v.chronicle.find(c=>c.text===v.lastResult);
+ const heading=selectedScene?.kind==='start'?content.events[v.scenario].title:
+   selectedScene&&content.events[selectedScene.kind]?.title||place.name+'에서';
+ const prior=v.chronicle.find(c=>c.text!==v.lastResult);
+ useEffect(()=>{if(personId&&!nearby)setPerson('')},[personId,nearby]);
+ return <><div className="mobile-tools"><button onClick={()=>menu.current?.showModal()}>☰　메뉴</button><button onClick={()=>news.current?.showModal()}>{place.name} · 주변 소식</button></div>
+ <dialog ref={news} aria-label="주변 소식" className="menu-dialog"><button autoFocus onClick={()=>news.current?.close()}>소식 닫기</button>{world}</dialog>
+ <dialog ref={menu} aria-label="주요 메뉴" className="menu-dialog"><button autoFocus onClick={()=>menu.current?.close()}>메뉴 닫기</button><Profile view={v}/><Navigation tab={tab} go={go}/></dialog>
+ <div className={'layout'+(v.activity||v.requestKnown?' focused':'')}><aside className="sidebar"><Profile view={v}/><Navigation tab={tab} go={go}/></aside>
+ <main className="reader" ref={panel} tabIndex={-1}><div className="breadcrumb">사천 <span>/</span> {place.name} <span>/</span> {tab==='현재'?'현재 장면':tab}</div>
+ {tab==='현재'&&<><div className="scene-heading"><h1>{heading}</h1><small>{dateText(v.now)}</small></div>
+ <div className="scene" aria-live="polite">{prior&&<details className="previous"><summary>앞선 장면</summary><p>{prior.text}</p></details>}
+ {v.lastResult.split(/\n+/).filter(Boolean).map((line,i)=><p className={line.startsWith('“')?'dialogue':''} key={i}>{line}</p>)}</div>
+ {v.newsSummary.length>0&&<details className="training-news"><summary>수련 중 직접 알게 된 소식</summary>{v.newsSummary.map((text,i)=><p key={i}>{text}</p>)}</details>}
+ {(!v.activity?v.appeals:[]).map(r=><section className="request" key={r.id}><h2>{r.name}의 부탁</h2><p>약초 한 묶음을 부탁받았다. {dateText(r.deadline)}까지 답할 수 있다.</p><div className="action-grid"><Action q={r.give} act={act}/><Action q={r.decline} act={act}/></div></section>)}
+ {v.activity?<section><h2>멈춘 수련</h2><p>남은 시간 {duration(v.activity.remaining)}</p><button onClick={()=>act('resume')}>수련 이어가기</button> <button onClick={()=>act('cancel')}>남은 수련 그만두기</button></section>:
+ !v.player.alive?<section><h2>생애가 끝났습니다</h2><button onClick={()=>go('기록')}>생애 기록 보기</button></section>:
+ <>{v.requestKnown&&<section className="request"><h2>당소연의 부탁</h2><p>약초가 필요하다는 소식을 받았다. {dateText(v.requestDeadline!)}까지.</p><div className="action-grid">{v.storylets.map(c=><button className="action-row" key={c.action} disabled={!!c.disabled} onClick={()=>act(c.action)}>{c.label}<small>{c.disabled||c.detail}</small></button>)}</div></section>}
+ 
+ <section className="choices"><h2>다음 행동</h2>{!group&&!v.requestKnown&&<div className="suggestions">{v.suggestions.map(q=><Action q={q} act={act} key={q.action}/>)}</div>}<div className="switcher">{groups.map(g=><button key={g} aria-pressed={g===group} onClick={()=>setGroup(g)}>{g}</button>)}<button onClick={()=>go('무공')}>수련 ↗</button><button onClick={()=>go('천하')}>이동 ↗</button></div>
+ {group==='교류'&&(nearby?<><div className="section-line"><h3>{nearby.name} <small>{nearby.profession}</small></h3><button onClick={()=>setPerson('')}>다른 인물</button></div><div className="action-grid">{nearby.actions.map(q=><Action q={q} key={q.action} act={act}/>)}</div></>:
+ <div className="targets">{v.people.map(p=><button className="pick-line" key={p.id} onClick={()=>setPerson(p.id)}><b>{p.name}</b><small>{p.affiliation}</small><i>→</i></button>)}{!v.people.length&&<p>지금 만날 수 있는 인물이 없습니다.</p>}</div>)}
+ {group==='생활'&&<div className="action-grid">{v.localActions.map(q=><Action key={q.action} q={q} act={act}/>)}</div>}
+ {group==='사연'&&(v.invitations.length?v.invitations.map(t=><button className="action-row" key={t.id} onClick={()=>act('story',t.id)}>{t.title}<small>{t.invitation} · 1시간</small></button>):<p>이곳에서 새로 들을 사연이 없습니다.</p>)}</section></>}</>}
+ {tab==='인물'&&<Sheet v={v}/>}
+ {tab==='무공'&&<Arts v={v} act={act}/>}
+ {tab==='인연'&&<><h1>인연</h1>{!v.relationships.length?<><p>아직 함께 겪은 일이 없습니다. 주변 인물과 대화를 나누면 첫 기억이 남습니다.</p><button onClick={()=>{setGroup('교류');go('현재')}}>주변 인물 보기</button></>:v.relationships.map(r=><button className="pick-line" key={r.id} onClick={()=>selectRelation(r.id)}><b>{r.name}</b><small>{r.affiliation} · {r.relation}</small><i>→</i></button>)}
+ {related&&<section className="sheet-detail" data-person={related.id}><h2>{related.name}</h2><p>{related.affiliation} · {related.relation}</p><h3>마지막으로 확인한 소식</h3><small>{dateText(related.at)}</small><p>{related.news}</p><h3>함께 겪은 일</h3><ul>{related.memories.map((m,i)=><li key={i}>{m}</li>)}</ul>{v.people.some(n=>n.id===related.id)&&<button onClick={()=>meet(related.id)}>이곳에서 교류하기</button>}</section>}</>}
+ {tab==='천하'&&<><h1>사천 거점도</h1><p>{place.description}</p><Atlas current={v.player.location}/><div className="map-foot"><span>◎ 현재 위치 · {place.name}</span><span>┄ 이동로</span></div><section><h2>이곳에서 출발</h2>{v.journeys.map(q=><Action key={q.target} q={q} act={act} label={content.hubs.find(h=>h.id===q.target)!.name+'으로 이동'}/>)}</section></>}
+ {tab==='기록'&&<Chronicle v={v}/>}
+ {tab==='저장'&&save}
+ </main><aside className="world">{world}</aside></div></>
+}

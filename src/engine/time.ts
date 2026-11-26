@@ -1,0 +1,17 @@
+import {nextAutonomy,processAutonomy} from './autonomy';
+import type {State} from './game';
+import {nextScheduled,processScheduled} from './events';
+export const DAY=1440;
+export function advance(s:State,minutes:number,training?:string,destination?:State['player']['location'],actor=s.player){
+ const target=s.now+minutes;
+ while(s.now<target){const nextDay=(Math.floor(s.now/DAY)+1)*DAY;const scheduled=nextScheduled(s);const next=Math.min(target,nextDay,scheduled??Infinity,Math.max(s.now,nextAutonomy(s,actor.id)));s.now=next;
+  if(training&&next===nextDay){actor.martial[training]=(actor.martial[training]??0)+1;if(training==='breathing'&&actor.martial[training]%7===0){actor.maxQi++;actor.qi=actor.maxQi}}
+  if(destination&&s.now===target)actor.location=destination;
+  const before=s.claims.length;const news=processScheduled(s,destination&&s.now<target?actor.id:undefined);processAutonomy(s,actor.id,destination&&s.now<target?actor.id:undefined);
+  if(!actor.alive||actor.hp<=0){if(actor===s.player)s.activity=null;return}
+  if((news||s.claims.length>before)&&actor===s.player&&training&&s.stopOnNews&&s.now<target){s.activity={remaining:target-s.now,martial:training};return}
+ }
+ if(actor.id!=='player'&&s.autonomy&&s.autonomy.schedules[actor.id].next<s.now)s.autonomy.schedules[actor.id].next=s.now+1440;
+ if(actor===s.player)s.activity=null;
+}
+
