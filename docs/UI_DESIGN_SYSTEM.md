@@ -1,4 +1,6 @@
-# UI 디자인 시스템 V2
+# UI DESIGN SYSTEM v1.1 · UI/UX V2
+
+화면 시각·조작의 정본이다. 코드와 맞는 V2를 유지하며 문서 v1.1은 UI의 신규 구현 버전이 아니다. 구현 상태 PARTIAL: 아래 현재 구조는 존재하지만 전 화면 접근성·실기기 Safari·30분 사용자 검수는 남아 있다. 초창기 명조 제목/모바일 하단 메뉴 제안은 DECISION_LOG V11-04로 SUPERSEDED되었다. 게임 상태와 조건은 UI에서 새로 정의하지 않고 공개 projection/quote를 사용한다.
 
 ## 읽기와 조작
 
@@ -30,3 +32,9 @@ Pretendard v1.3.9 WOFF2 및 배포 라이선스는 public/fonts에 있다. 브�
 ## 접근성과 검수
 
 버튼은 최소 높이 44px이며 포커스 외곽선을 제공한다. 상세와 필터는 표준 button, select, summary, dialog를 사용한다. 입력에는 레이블을 붙이고 장면·저장 결과를 보조기기에 알린다. 실제 화면 캡처는 docs/screenshots/p1.2에 있으며 검증 범위는 IMPLEMENTATION_STATUS에 기록한다.
+
+## 검증 범위와 보존 목표
+
+이번 감사에서 재실행한 Chromium E2E는 360×800·390×844·768×1024·1440×900의 가로 넘침, 일부 주요 동작의 키보드 Enter/Space/Escape·포커스, 자체 호스팅 Pretendard 로드와 제목 적용/로고 serif 유지 검사를 통과했다. 기존 검수 PNG는 [P1.2 화면](screenshots/p1.2/), [P1.3 경로](screenshots/p1.3/)로 보존한다. 테스트가 다시 만든 파일은 감사 전 원본으로 복원했으므로 이번 커밋의 새 화면 변경으로 해석하지 않는다.
+
+전 화면 선택지 가림·명암비 정량 감사·200% 확대·스크린리더·iOS Safari·실기기 터치/키보드와 30분 연속 사용은 NOT RUN이다. 44px/텍스트 가독성 원칙이 전체 조합에서 검증됐다는 의미는 아니다. 초상화 슬롯 확장, 더 풍부한 특성·생애·계보 UI는 실제 도메인 도입 이후 목표다. [PLAYTEST_PROTOCOL](PLAYTEST_PROTOCOL.md)에 따라 읽기 흐름·첫 선택·장면 연속성을 검수한다.
