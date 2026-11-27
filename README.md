@@ -50,6 +50,7 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 | [LITERARY_REFERENCE](docs/LITERARY_REFERENCE.md) · [NARRATIVE_PATTERNS](docs/NARRATIVE_PATTERNS.md) · [DIALOGUE_GUIDELINES](docs/DIALOGUE_GUIDELINES.md) | 공개 문학 근거·독자 원고 패턴·인물 목소리 |
 | [GAME_DESIGN](docs/GAME_DESIGN.md) | 시작·장면·선택·기록·종료의 플레이 흐름 |
 | [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md) | Pretendard·UI V2·반응형·접근성 |
+| [ASSET_REGISTRY](ASSET_REGISTRY.md) | ART DIRECTION 우선순위·외부 에셋 출처/권리·고지·용량/성능 |
 | [DATA_SCHEMA](docs/DATA_SCHEMA.md) | 실제 타입·Zod·저장·이관과 목표 데이터 |
 | [ACCEPTANCE_TESTS](docs/ACCEPTANCE_TESTS.md) | 구현 완료 판단 기준·검수 ID |
 | [PLAYTEST_PROTOCOL](docs/PLAYTEST_PROTOCOL.md) | 최초 5분·30분 연속 사용자 플레이 검수 |

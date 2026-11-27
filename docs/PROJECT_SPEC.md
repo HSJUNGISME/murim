@@ -48,6 +48,8 @@
 
 시각은 Pretendard 중심의 현대적 에디토리얼 UI, 먹색·금색·회백색, PC 3열과 모바일 장면 우선 구조를 따른다. 武林 로고의 기존 한자 서체를 유지한다. 화면 세부는 [UI 기준](UI_DESIGN_SYSTEM.md), 플레이 흐름은 [게임 디자인](GAME_DESIGN.md)이 관리한다.
 
+핵심 인물의 고유 외형·디자인은 ART DIRECTION Branch의 확정 설정을 우선한다. 완성도와 효율을 높이는 외부 시각·음향 에셋을 적극 활용하며, 활용 자체에는 별도 사용자 승인이 필요하지 않다. 확정 디자인 변경은 별도 검토한다. 공개 웹게임 사용·Public GitHub 재배포·필요한 가공 권리와 아트 정합성·성능의 확인 및 출처/고지 관리는 [ASSET_REGISTRY](../ASSET_REGISTRY.md)를 따른다.
+
 기술은 React·TypeScript·Vite, 순수 TypeScript 엔진, JSON 콘텐츠·Zod 검증, IndexedDB 로컬 저장을 사용한다. 핵심 게임은 계정·서버·AI API 없이 실행한다. 구체 데이터와 이관 계약은 [데이터 스키마](DATA_SCHEMA.md), 판정은 [룰북](TRPG_RULEBOOK.md), 작업·Git 규칙은 [AGENTS](../AGENTS.md)를 따른다.
 
 ## 보존한 목표와 개발 이력
