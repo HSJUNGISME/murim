@@ -1,3 +1,5 @@
+import {getTrust,changeTrust,changeHerbs,learnFact,recordWorldFact} from './effects';
+export {getTrust,changeTrust,changeHerbs,learnFact} from './effects';
 import {travelling} from './autonomy';
 import { nextRandomWord } from './random';
 import { z } from 'zod';
@@ -26,7 +28,7 @@ const step = z.object({
   delay: minute.positive(), remoteDelay: minute.default(0), text: z.string().min(1), threshold: minute, effects:z.array(receiptEffect)
 }).strict();
 const manuscript = z.object({
-  autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
+  context:z.literal('campaign').optional(),autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
   roles: z.array(roleRule).min(2), steps: z.array(step).min(1),
   cooldown: minute.positive().optional()
 }).strict().superRefine((t, ctx) => {
@@ -92,24 +94,6 @@ export function canReceive(s:State,to:string,destination:string,traveller?:strin
   const recipient=person(s,to);
   return traveller!==to && !!recipient && active(recipient) && recipient.location===destination && !travelling(s,to);
 }
-export function getTrust(s:State,id:string,toward:string){
-  return (toward==='player'?s.relations[id]:s.eventSystem.bonds[id+'>'+toward])??30;
-}
-export function changeTrust(s:State,id:string,delta:number,toward='player'){
-  const value=Math.max(0,Math.min(100,getTrust(s,id,toward)+delta));
-  if(toward==='player')s.relations[id]=value;
-  else s.eventSystem.bonds[id+'>'+toward]=value;
-}
-export function changeHerbs(s:State,id:string,delta:number){
-  const owner=person(s,id);
-  if(!owner || owner.herbs+delta<0) throw Error('전달할 약초가 없습니다.');
-  owner.herbs+=delta;
-}
-export function learnFact(s:State,owner:string,factId:string,text:string,source:'experienced'|'received'|'witnessed'='experienced'){
-  s.memories.push({owner,factId,at:s.now,text});
-  if(owner!=='player'&&!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===factId))
-    s.eventSystem.knowledge.push({owner,factId,at:s.now,source});
-}
 export function receiveEffects(s:State,receiver:string,factId:string,effects:ReceiptEffect[],tick:(delta:number)=>void,toward='player'){
   for(const effect of effects){
     switch(effect.op){
@@ -120,7 +104,7 @@ export function receiveEffects(s:State,receiver:string,factId:string,effects:Rec
   }
 }
 const message=routeSchema.extend({settledAt:minute.optional(),status:z.enum(['pending','delivered','expired','failed']),factId:z.string(),kind:step.shape.kind});
-const run=z.object({id:z.string(),story:key,bindings:z.record(key,personId),started:minute,
+const run=z.object({causes:z.array(z.string()).optional(),expiresBy:minute.optional(),id:z.string(),story:key,bindings:z.record(key,personId),started:minute,
   deadline:minute,clock:minute,status:z.enum(['active','resolved','expired','cancelled']),messages:z.array(message).min(1)});
 export const runsSchema=z.array(run).superRefine((runs,ctx)=>{
   const invalid=()=>ctx.addIssue({code:'custom',message:'연쇄 사건 저장 오류'});
@@ -130,12 +114,12 @@ export const runsSchema=z.array(run).superRefine((runs,ctx)=>{
   const previous=new Map<string,Run>();
   for(const r of runs){
     const t=stories.find(t=>t.id===r.story);
-    if(!t || r.messages.length>t.steps.length){invalid();continue}
+    if(!t || r.deadline<=r.started || r.expiresBy!==undefined&&!t.context || r.messages.length>t.steps.length){invalid();continue}
     const prior=previous.get(r.story+(t.autonomous?'>'+r.bindings.author:''));
     if(prior&&(!t.cooldown||prior.status==='active'||r.started-prior.started<t.cooldown))invalid();
     previous.set(r.story+(t.autonomous?'>'+r.bindings.author:''),r);
     const names=t.roles.map(x=>x.name);
-    if(names.length!==Object.keys(r.bindings).length || t.roles.some(role=>!r.bindings[role.name] || (role.person && role.person!==r.bindings[role.name])) || new Set(Object.values(r.bindings)).size!==names.length ||r.deadline!==r.started+t.duration)invalid();
+    if(names.length!==Object.keys(r.bindings).length || t.roles.some(role=>!r.bindings[role.name] || (role.person && role.person!==r.bindings[role.name])) || new Set(Object.values(r.bindings)).size!==names.length ||r.deadline!==Math.min(r.started+t.duration,r.expiresBy??Infinity))invalid();
     let clock=0;
     r.messages.forEach((m,i)=>{
       const spec=t.steps[i];
@@ -154,12 +138,10 @@ function repeatAllowed(s:State,t:Story,initiator?:string){
   return !s.eventSystem.runs.some(r=>r.story===t.id&&(!t.autonomous||r.bindings.author===initiator)&&(!t.cooldown||r.status==='active'||s.now-r.started<t.cooldown));
 }
 export function invitations(s:State){
-  return stories.filter(t=>!t.autonomous&&repeatAllowed(s,t)&&bindRoles(s,t.roles)).map(({id,title,invitation})=>({id,title,invitation}));
+  return stories.filter(t=>!t.context&&!t.autonomous&&repeatAllowed(s,t)&&bindRoles(s,t.roles)).map(({id,title,invitation})=>({id,title,invitation}));
 }
 function writeFact(s:State,kind:string,text:string,actors:string[],causes:string[]){
-  const fact={id:'fact-'+s.nextId++,at:s.now,kind,text,actorIds:actors,causeIds:causes};
-  s.facts.push(fact);
-  return fact;
+  return recordWorldFact(s,{kind,text,actorIds:actors,causeIds:causes});
 }
 function fillNames(text:string,s:State,bindings:Bindings){
   return text.replace(/\{([a-z][a-z0-9_]*)\}/g,(_,name:string)=>person(s,bindings[name]).name);
@@ -167,7 +149,7 @@ function fillNames(text:string,s:State,bindings:Bindings){
 function post(s:State,t:Story,r:Run,observerAway=false){
   const i=r.messages.length, spec=t.steps[i], from=r.bindings[spec.from],to=r.bindings[spec.to];
   if(spec.kind==='item')changeHerbs(s,from,-1);
-  const cause=i?[r.messages[i-1].factId]:[];
+  const cause=i?[r.messages[i-1].factId]:[...(r.causes??[])];
   if(t.shareKnownKind){
     const known=new Set(s.eventSystem.knowledge.filter(k=>k.owner===from).map(k=>k.factId));
     const source=s.facts.find(f=>f.kind===t.shareKnownKind&&f.deaths?.length&&known.has(f.id));
@@ -181,16 +163,18 @@ function post(s:State,t:Story,r:Run,observerAway=false){
   }
   r.messages.push({...route(s,from,to,spec.delay,spec.remoteDelay),kind:spec.kind,status:'pending',factId:f.id});
 }
-export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean}={}){
+export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean;context?:'campaign';expiresBy?:number;causes?:string[]}={}){
   const t=stories.find(t=>t.id===id);
-  if(!t||t.autonomous!==!!options.initiator||!repeatAllowed(s,t,options.initiator))return false;
+  if(!t||options.expiresBy!==undefined&&options.expiresBy<=s.now||t.context!==options.context||t.autonomous!==!!options.initiator||!repeatAllowed(s,t,options.initiator))return false;
   const draw=nextRandomWord(s.rng);
   const bindings=bindRoles(s,t.roles,draw,options.initiator);
   if(!bindings)return false;
+  const origin=bindings[t.steps[0].from];
+  if(options.causes?.some(id=>!s.facts.some(f=>f.id===id&&f.at<=s.now)||(origin==='player'?!s.claims.some(c=>c.factId===id):!s.eventSystem.knowledge.some(k=>k.owner===origin&&k.factId===id))))return false;
   const first=t.steps[0];
   if(first.kind==='item'&&person(s,bindings[first.from]).herbs<1)return false;
   s.rng=draw;
-  const r:Run={id:'event-'+s.nextId++,story:id,bindings,started:s.now,deadline:s.now+t.duration,clock:0,status:'active',messages:[]};
+  const r:Run={id:'event-'+s.nextId++,story:id,bindings,...(options.causes?{causes:options.causes}:{}),started:s.now,deadline:Math.min(s.now+t.duration,options.expiresBy??Infinity),...(options.expiresBy!==undefined?{expiresBy:options.expiresBy}:{}),clock:0,status:'active',messages:[]};
   s.eventSystem.runs.push(r);
   post(s,t,r,options.observerAway);
   return true;

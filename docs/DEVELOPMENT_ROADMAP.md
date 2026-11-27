@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP v1.1
 
-사용자가 지정한 개발 순서를 사용한다. 구현 상태는 PROJECT_SPEC의 다섯 상태, 검증 상태는 PASS·PARTIAL·FAIL·NOT RUN으로 별도 기록한다. 아래 단계 완료 판정은 이번 감사에서 기준을 낮추어 부여하지 않았다. 현재 코드는 P1.3까지의 기반을 포함하고 전체 P1 품질·콘텐츠 검수는 남아 있다.
+사용자가 지정한 개발 순서를 사용한다. 구현 상태는 PROJECT_SPEC의 다섯 상태, 검증 상태는 PASS·PARTIAL·FAIL·NOT RUN으로 별도 기록한다. 아래 단계 완료 판정은 이번 감사에서 기준을 낮추어 부여하지 않았다. 현재 코드는 P1.3 기반과 P1.4A 캠페인 세로 단면을 포함하며 전체 P1 품질·콘텐츠 검수는 남아 있다.
 
 | Phase | Scope | 선행 조건 | 완료 기준 | 구현 상태 / 현재 검증 |
 |---|---|---|---|---|---|
@@ -8,8 +8,11 @@
 | P1.1 | Event & Causality | P1.0 시간·원자성 | 배역·조건·기한·연쇄·정보 지연·중복 방지·저장 재개. 미개입 시 실제 분기 | PARTIAL / 아크·배송·배역 회귀 PASS, 모든 반복 정책·범용성은 PARTIAL |
 | P1.2 | Universal Action & UI | 공통 사건·공개 projection | 대상·비용·판정·효과 공통화, UI V2, 키보드·반응형·스키마 호환 | PARTIAL / 자동 회귀 PASS, 전체 접근성·깊은 사회/성장 규칙은 PARTIAL |
 | P1.3 | Character Autonomy | 공통 행동·예약 처리 | 고정 5·가변 15명, 성격·가치·목표·지식, 독립 일정·관계·후속 이야기, 다중 시드 장기 정합성 | PARTIAL / A13 자동 시나리오 PASS, 서사 깊이·플레이 검수 NOT RUN |
-| P1.4 | Content & Narrative | P1.3 인과관계 감사 | 고정 인물별 서사·Personal Hooks의 연속성, 반복·막다른 길 보완, 원래 콘텐츠 목표 대조 | PLANNED / NOT RUN |
-| P1.5 | Playtest & Polish | P1.4 실제 원고·경로 | 최초 5분·최소 30분 사용자 플레이, PC/모바일 사용성·재미, S03·U05 등 미검수 해결, P1 전체 검수 | PLANNED / NOT RUN |
+| P1.4A | Campaign & GM Foundation | P1.3 인과·공통 행동 기반 | 성도 갈등·단계 대화·단서·3접근·실제 결과·후속 장면·독립 진행·저장·회귀 검수 | IMPLEMENTED(세로 단면) / C14 자동 PASS, 사용자30분 NOT RUN·세부 DRAFT |
+| P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | PLANNED / NOT RUN |
+| P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | PLANNED / NOT RUN |
+| P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | PLANNED / NOT RUN |
+| P1.5 | Playtest & Polish | P1.4D 실제 원고·경로 | 최초 5분·최소 30분 사용자 플레이, PC/모바일 사용성·재미, S03·U05 등 미검수 해결, P1 전체 검수 | PLANNED / NOT RUN |
 | P2.1 | Life & Family | P1.5 및 현재 저장 호환 기준 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | DEFERRED / NOT RUN |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | DEFERRED / NOT RUN |
 | P2.3 | Character & Fate | P2.1 인물·이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | DEFERRED / NOT RUN |
@@ -27,13 +30,17 @@
 | 지역·거점 | 사천 1개·3거점 | 세 거점·두 이동로 | Alpha 상세 지역 3, 장기 15개 이상은 기존 확장 목표 |
 | NPC | 고정 5·가변 15 | 5·15 | Alpha 고정 20·가변 80, 장기 수천 인물은 DRAFT 규모 |
 | 무공·특성 | 무공 12 데이터·4종 이상 사용, 특성 15 | 무공 4·특성 15 | Alpha 각각 40, 장기 수백은 DRAFT 수량 |
-| 사건/규칙 | 30 | 서사 14편·등록 정의 31개 | 집계 기준 차이를 해소하며 30개 목표를 보존. Alpha 220은 DRAFT 편성 |
+| 사건/규칙 | 30 | 서사15편·등록정의33개 | 집계 기준 차이를 해소하며 30개 목표를 보존. Alpha 220은 DRAFT 편성 |
 | 기간 | 자동 5년 | 5개 시드의 5년 표본 | P2.4 30년·Alpha 100년 검증 목표 |
 
-P1.4에서는 31개 등록 정의를 30편의 완성 서사로 환산하지 않는다. 기준 편성은 CONTENT_GUIDELINES와 PROTOTYPE_CONTENT에서 관리한다. 규모 수치와 밸런스는 사용자 확정과 개발 가안을 구분한다.
+P1.4에서는33개 등록 정의를30편의 완성 서사로 환산하지 않는다. 기준 편성은 CONTENT_GUIDELINES와 PROTOTYPE_CONTENT에서 관리한다. 규모 수치와 밸런스는 사용자 확정과 개발 가안을 구분한다.
 
 ## 완료와 배포
 
 검수 ID별 조건·실제 플레이·미구현 항목을 함께 대조한다. 기능의 구현·검증·이야기의 연속성과 재미를 각각 평가한다. 30분 플레이는 PLAYTEST_PROTOCOL에 따라 실제로 수행한 경우에만 완료로 기록한다.
 
 GitHub main 동기화는 코드 공개 작업이다. Cloudflare 연결, 도메인, 자동 배포와 실제 웹게임 공개는 별도 운영 작업이다. 종전 Cloudflare Pages 설정 예시는 보관본의 DRAFT 제안이며 이번 명세에서 배포를 실행하거나 서비스 구성을 확정하지 않는다.
+
+## P1.4A 분할 근거
+
+2026-11-27 사용자 TRPG 재설계 요청으로 기존 P1.4 Content & Narrative를 A~D로 세분했다. 원래30개 사건/규칙·12무공·P1 전체 검수와 장기 목표를 유지한다. P1.4A 세로 단면은 P1.4 전체 완료가 아니며 사천 밖 확장·전체 Dynamic Dialogue·고급 전투·AI는 포함하지 않는다. CAMPAIGN_SYSTEM/GAME_MASTER/SCENE_SYSTEM/DIALOGUE_SYSTEM과 실제 IMPLEMENTATION_STATUS를 참조한다.

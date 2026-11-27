@@ -27,3 +27,15 @@ Utility 가중치·6일 일정·자동 원고 간격·콘텐츠 제작 비율은
 ## 최초 명세의 설계 참고 이력 — 보존
 
 기존 PROJECT_SPEC에는 80억 분의1(생애/반복 플레이), 활협전(인간 군상·관계·분기), Ironsworn(솔로TRPG·실패 결과), Crusader Kings III(관계·혈연·세력), Kenshi/RimWorld(독립 세계·창발), Choice of Games(텍스트 선택 경험)를 방향 참고로 기록했다. 이 항목은 [원문 명세](archive/PROJECT_SPEC_v1.0_snapshot.md)의 설계 이력이며 이번에 해당 작품의 코드·최신 자료·구체 알고리즘을 새로 검증한 결과가 아니다. 내부 구현을 추정하거나 고유 콘텐츠 이용 권한을 부여하지 않는다.
+
+## P1.4A TRPG 재설계 참고 (2026-11-27)
+
+[Dungeon World Fronts](https://www.dwsrd.org/gm/fronts.html)는 연결된 위험·전조·진행 결과를 준비하는 구조, [GM 절차](https://www.dwsrd.org/gm/)는 규칙과 상황에 맞는 개입으로 이야기를 잇는 개념을 제공한다. 두 원문을 직접 확인했다. MURIM은 이를 계층적 갈등·기한/징후·실제 조건의 장면 선정으로 해석한다. 정해진 결말을 강제하거나 핵심 인물을 보호하는 도구로 쓰지 않는다.
+
+[Blades Action Roll](https://bladesinthedark.com/action-roll)에서는 목적을 분명히 하고 불확실성이 있을 때만 판정한다. [Position & Effect](https://bladesinthedark.com/setting-position-effect)는 위험과 달성 범위를 구분하며 [Progress Clocks](https://bladesinthedark.com/progress-clocks)는 방법 대신 장애의 진척/접근 위험을 추적한다. 세 원문을 확인했다. MURIM은 선택 전 비용·위험/기대 효과, 다중 접근과 내부 진행도를 참고했다. 해당 작품의 주사위 풀·position 수치 체계를 이식하지 않고 기존 D20·상대 의사 공식을 유지한다.
+
+[Ironsworn의 제작사 설명](https://tomkinpress.com/pages/ironsworn)에서 개인의 약속이 목표/도전을 연결하고 Oracle이 솔로 진행의 단서를 제공하는 개념을 확인했다. MURIM은 자발적인 부담·거절과 다음 상황 발견을 참고한다. Oracle로 기존 사실을 다시 뽑지 않는다. [공식 규칙 다운로드](https://tomkinpress.com/products/ironsworn-digital-edition-rulebook)도 확인했으나 연결된 요약 PDF는 도구에서 접근 실패했다. Progress의 세부 수치/표 원문까지 재검증하거나 구현했다고 주장하지 않는다. 현재 진척은 MURIM 자체 DRAFT 모델이다.
+
+[Fate의 공식 Challenges/Contests/Conflicts](https://fate-srd.com/fate-core/challenges-contests-conflicts)는 복잡한 과제·경쟁·직접 위해를 구분해 장면의 해상도를 달리하는 기준으로 확인했다. MURIM은 복수 증언의 인수 과제와 기존 간략 충돌을 구분하며 전체 Contest/고급전투를 완성한 것으로 표시하지 않는다.
+
+모든 적용은 개념 수준이다. 외부 작품의 고유 세계관·원고·사건·코드·아트를 복사하지 않았고 프로젝트 라이선스를 새로 부여하지 않는다. 현 캠페인의 이름·갈등 원인·기간·가격·진척은 P14A-04의 DRAFT다.

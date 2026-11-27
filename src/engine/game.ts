@@ -1,3 +1,7 @@
+import {campaignSchema} from './campaignSchema';
+import {campaignContent} from './campaignContent';
+import {initializeCampaign,observeCampaignAction,processCampaign} from './campaign';
+import {selectGameMaster} from './gameMaster';
 import {initializeAutonomy,travelling} from './autonomy';
 import {profileSchema,populate,npcIds} from './characters';
 import {autonomySchema} from './autonomySchema';
@@ -33,19 +37,34 @@ export const LegacyStateSchema = z.object({schemaVersion:z.number().int(),conten
    [s.player,...Object.values(s.npcs)].some(p=>Object.keys(p.martial).some(id=>!artIds.has(id)))||
    s.facts.some(f=>f.at>s.now)||s.claims.some(c=>c.at>s.now)||s.memories.some(m=>m.at>s.now))error('상태 참조 또는 시간 오류');
 });
-export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal(2),contentVersion:z.literal('2'),newsSummary:z.array(z.string()).default([]),autonomy:autonomySchema.nullable().default(null),seen:z.record(z.string(),z.object({affiliation:z.string(),at:z.number().int().nonnegative()})).default({}),eventSystem:EventStateSchema }).superRefine((s,ctx)=>{
+export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal(2),contentVersion:z.literal('2'),campaign:campaignSchema.nullable().default(null),newsSummary:z.array(z.string()).default([]),autonomy:autonomySchema.nullable().default(null),seen:z.record(z.string(),z.object({affiliation:z.string(),at:z.number().int().nonnegative()})).default({}),eventSystem:EventStateSchema }).superRefine((s,ctx)=>{
  const people=new Set(['player',...Object.keys(s.npcs)]),facts=new Map(s.facts.map(f=>[f.id,f]));
  const error=()=>ctx.addIssue({code:'custom',message:'사건 일정 또는 참조 오류'});
  if(s.facts.some(f=>f.deaths?.some(id=>!people.has(id)||!f.actorIds?.includes(id))))error();
  if(Object.entries(s.seen).some(([id,entry])=>!Object.hasOwn(s.npcs,id)||entry.at>s.now))error();
  if(Object.keys(s.eventSystem.bonds).some(k=>{const pair=k.split('>');return pair.length!==2||pair[0]===pair[1]||pair[1]==='player'||pair.some(id=>!people.has(id))}))error();
- if(s.eventSystem.runs.some(r=>Object.values(r.bindings).some(id=>!people.has(id))||r.started>s.now||r.messages.some(m=>{
+ if(s.eventSystem.runs.some(r=>r.causes?.some(id=>!facts.has(id)||!facts.get(r.messages[0].factId)?.causeIds?.includes(id))||Object.values(r.bindings).some(id=>!people.has(id))||r.started>s.now||r.messages.some(m=>{
   const f=facts.get(m.factId);return m.sentAt>s.now||(m.settledAt!==undefined&&m.settledAt>s.now)||!f||f.at!==m.sentAt||f.kind!==r.story;
  })||(r.status==='active'&&Math.min(r.deadline,r.messages[r.messages.length-1].at)<s.now))||
  s.eventSystem.jobs.some(j=>j.at<s.now||!!j.from&&!people.has(j.from)||!!j.to&&!people.has(j.to)||!!j.factId&&!facts.has(j.factId))||
  s.eventSystem.instances.some(i=>i.at>s.now||!people.has(i.role))||s.eventSystem.records.some(r=>r.at>s.now)||
  s.eventSystem.knowledge.some(k=>!people.has(k.owner)||k.owner==='player'||k.at>s.now||!facts.has(k.factId)||facts.get(k.factId)!.at>k.at)||
  s.facts.some(f=>f.actorIds?.some(id=>!people.has(id))||f.causeIds?.some(id=>!facts.has(id)||facts.get(id)!.at>f.at)))error();
+ if(s.campaign){
+  const c=s.campaign,ns=new Set(campaignContent.nodes.map(n=>n.id));
+  const receipts=new Set(['settle_cost','discovery','declined','independent_assets','independent','fractured','expired','cancelled','received','delivery_failed',
+   ...campaignContent.nodes.map(n=>'dialogue_'+n.id),...campaignContent.warnings.map((_,i)=>'warning_'+i),
+   ...['mediate','supply','pledge'].flatMap(m=>['approach_'+m,'refused_'+m])]);
+  const parcel=s.eventSystem.runs.find(r=>r.id===c.runId);
+  if(c.balanceDue>campaignContent.settlementCost||c.receipts.some(r=>!receipts.has(r))||c.heard.some(n=>!c.receipts.includes(n==='sign'?'discovery':'dialogue_'+n))||
+   c.attempts.some(m=>!c.receipts.includes('approach_'+m)&&!c.receipts.includes('refused_'+m))||
+   c.runId&&parcel?.expiresBy!==c.deadline||c.resultFact&&!facts.get(c.resultFact)?.kind.startsWith('campaign_'))error();
+  if(c.started>s.now||c.deadline!==c.started+campaignContent.duration||c.focus&&!ns.has(c.focus)||c.heard.some(n=>!ns.has(n))||
+   Object.entries(c.clues).some(([key,id])=>!['origin','invoice','wages'].includes(key)||!facts.has(id)||!s.claims.some(f=>f.factId===id))||
+   c.resultFact&&!facts.has(c.resultFact)||c.runId&&!s.eventSystem.runs.some(r=>r.id===c.runId&&r.story==='road_parcel')||
+   c.reportId&&!s.eventSystem.runs.some(r=>r.id===c.reportId&&r.story==='road_report')||
+   c.phase==='shipping'&&!c.runId||['settled','fractured','cancelled'].includes(c.phase)&&!c.resultFact)error();
+ }
  if(s.autonomy){
   for(const schedule of Object.values(s.autonomy.schedules)){
    const task=schedule.task;if(!task)continue;
@@ -77,7 +96,7 @@ export function createGame(seed:string,scenario:'commoner'|'aspirant',name:strin
  npcs.han_seok.herbs=20;
  const player=character('player',name.trim()||'무명',Math.max(starts[scenario].ages[0],Math.min(starts[scenario].ages.at(-1)!,Math.trunc(age))),scenario==='commoner'?'chengdu':'qingcheng',scenario==='commoner'?'성도':'입문 지망',scenario==='commoner'?'약방 보조':'입문 후보','자신의 길을 찾는다',scenario==='commoner'?2000:1500,Math.max(1,Math.min(10,insight)));
  player.medicine=scenario==='commoner'?1:0;
- const s:State={newsSummary:[],autonomy:null,seen:{},schemaVersion:2,contentVersion:'2',eventSystem:initialEvents(),worldId:`world-${seedWord(seed)}`,revision:0,seed,rng:seedWord(seed),nextId:1,now:0,player,npcs,relations:{},facts:[],claims:[],memories:[],processed:[],scenario,met:false,pressure:false,request:'scheduled',decision:false,decisionDelivered:false,trial:false,activity:null,stopOnNews:true,lastResult:content.events[scenario].text};fact(s,'start',s.lastResult);populate(s);initializeAutonomy(s);return s;
+ const s:State={campaign:null,newsSummary:[],autonomy:null,seen:{},schemaVersion:2,contentVersion:'2',eventSystem:initialEvents(),worldId:`world-${seedWord(seed)}`,revision:0,seed,rng:seedWord(seed),nextId:1,now:0,player,npcs,relations:{},facts:[],claims:[],memories:[],processed:[],scenario,met:false,pressure:false,request:'scheduled',decision:false,decisionDelivered:false,trial:false,activity:null,stopOnNews:true,lastResult:content.events[scenario].text};fact(s,'start',s.lastResult);populate(s);initializeAutonomy(s);if(scenario==='commoner')initializeCampaign(s);return s;
 }
 export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:false;error:string}{
  if(cmd.expectedRevision!==original.revision)return{ok:false,error:'오래된 화면입니다. 현재 상태를 다시 확인하세요.'};if(original.processed.includes(cmd.id))return{ok:false,error:'이미 처리한 명령입니다.'};
@@ -95,6 +114,8 @@ export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:f
  case 'settings':s.stopOnNews=!s.stopOnNews;s.lastResult=`중요한 연락에서 수련 중단: ${s.stopOnNews?'켜짐':'꺼짐'}`;break;
  default:return fail('알 수 없는 행동입니다.');
  }
+ observeCampaignAction(s,cmd);
+ processCampaign(s);
  if(cmd.action==='train'||cmd.action==='resume'){
   const visible=s.claims.slice(original.claims.length).filter(c=>s.facts.some(f=>f.id===c.factId&&!['train','work','rest'].includes(f.kind)));
   s.newsSummary=visible.slice(-3).map(c=>c.text);
@@ -150,7 +171,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const sentReply=!!reply&&reply.kind!=='delivery_returned';
  const knownDeath=s.facts.some(f=>known.has(f.id)&&f.deaths?.includes('tang_soyeon'));
  const publicRequest=!knownDeath&&requestDeadline!==null&&s.now<requestDeadline&&!sentReply&&s.request==='open';
- return {revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:s.lastResult,activity:s.activity,
+ return {gm:selectGameMaster(s),revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:s.lastResult,activity:s.activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
   requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,'player','trial').reason,
   people,relationships,chronicle,suggestions,newsSummary:s.newsSummary,

@@ -1,3 +1,5 @@
+import {campaignOffer,performCampaign,observeCampaignDialogue} from './campaign';
+import {recordWorldFact,transferAsset} from './effects';
 import {travelling} from './autonomy';
 import {z} from 'zod';
 import prose from '../data/action_text.json';
@@ -26,6 +28,7 @@ const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
 export const definitions:Record<string,Definition>={
+  campaign:{label:'상황에 응하다',target:'event',minutes:0},
   story:{label:'사연에 참여',target:'event',minutes:60},trial:{label:'입문 시험에 응하다',target:'event',minutes:1440},
   ...Object.fromEntries(['help','decline','care','ask_help'].map(id=>[id,{label:id,target:'event',minutes:60} as Definition])),
   decline_aid:personAction('도움 요청을 거절하기',15),talk:personAction('대화'),gift:personAction('약초 건네기',15),buy:personAction('약초를 사다',30),
@@ -53,6 +56,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
   else if(def.target==='event'){
     if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
+    else if(action==='campaign')return campaignOffer(s,target);
     else if(action==='story'){
       const invitation=invitations(s).find(x=>x.id===target);
       if(invitation){q.label=invitation.title;q.detail=invitation.invitation}
@@ -97,9 +101,8 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
 function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,outcome?:ReturnType<typeof classify>){
   if(p!==s.player&&!other&&['work','rest','train','explore','wait'].includes(kind))return;
   const actors=other?[p,other]:[p];
-  const id='fact-'+s.nextId++;
   const deaths=actors.filter(a=>!a.alive).map(a=>a.id);
-  s.facts.push({id,at:s.now,kind,text,actorIds:actors.map(a=>a.id),outcome,...(deaths.length?{deaths}:{})});
+  const {id}=recordWorldFact(s,{kind,text,actorIds:actors.map(a=>a.id),outcome,...(deaths.length?{deaths}:{})});
   if(deaths.length){
     const witness=Object.values(s.npcs).filter(n=>n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id)&&!actors.includes(n))
       .sort((a,b)=>a.id<b.id?-1:1)[0];
@@ -159,6 +162,9 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='campaign'){
+    const error=performCampaign(s,cmd);if(error)return error;finish(q.minutes);return '';
+  }
   p.money-=q.fee-(options.prepaid??0);
   let text='';
   if(contest(q.action))resolveContest(s,p,n!,q.action);
@@ -172,7 +178,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
       if(p===s.player&&n!.id!=='player'&&triggerEvent(s,'talk',n!.id))break;
       changeTrust(s,n!.id,1,p.id);text=narrate('talk',{actor:p.name,target:n!.name});break;
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
-    case 'gift':p.herbs--;n!.herbs++;changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
+    case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
     case 'work':p.money+=100;text=narrate('work');break;
     case 'rest':p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
@@ -199,6 +205,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'wait':if(p===s.player)s.lastResult=narrate('wait');break;
   }
   if(text)record(s,p,n,q.action,text);
+  if(q.action==='talk'&&p===s.player)observeCampaignDialogue(s,n!.id);
   finish(q.minutes);
   return '';
 }

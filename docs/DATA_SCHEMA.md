@@ -19,6 +19,7 @@
 | scenario / 서사 플래그 | `commoner \| aspirant`; met, pressure, decision, decisionDelivered, trial은 boolean. request는 scheduled/open/helped/declined/expired |
 | activity / stopOnNews / lastResult | `null \| {remaining, martial}`, 중요한 연락 중단 설정, 최근 결과 평문 |
 | seen / newsSummary | NPC ID→`{affiliation, at}` 마지막 확인 / 이미 수신한 소식 문자열 배열. 구형 v2에서는 각각 빈 값 기본 |
+| campaign | 선택 캠페인 상태 또는null. P1.4A 추가 계약 참조 |
 | eventSystem / autonomy | 아래 사건 상태 / `null \|` 자율 일정 상태. 구형 v2 autonomy 기본 null 이후 이관으로 초기화 |
 
 ### Character와 profile
@@ -85,3 +86,23 @@ S01/S02/S04 회귀는 PASS, 저장 실패 주입 S03 전체는 NOT RUN이다. �
 초기 조건 후보는 alive/sameLocation/ageRange/hasMembership/hasItem/hasSkill/hasTrait/knownClaim/relationAtLeast/hasMemory/hasObligation/beforeDeadline/eventNotSeen/realmAtLeast/healthAtLeast다. 효과 후보는 transferMoney/transferItem/changeCondition/addSkillXP/changeQi/learnMartial/changeRealm/changeRelation/addMemory/createObligation/resolveObligation/addClaim/sendMessage/scheduleJob/changeGoal/changeMembership/recordFact다. **현재 레지스트리의 정확한 op 이름 목록이 아니다.** typed union으로 정의하고 참조·수치·권한·인지 근거를 검증한 뒤 채택한다. 사망·조직 전환은 명시 도메인 연산으로 제한한다.
 
 목표 Command의 eventId/choiceId/durationMinutes/typed args, Choice의 visibility/requirements/check/outcome effects, EventTemplate의 scope/modifiers/delivery/onExpire/followUpIds 등은 현재 `action/target/amount`와 사건별 계약에 부분 대응한다. 미지원 필드가 기존 저장에 누락되었다는 이유로 오류로 처리하지 않는다. `navigator.storage.persist()` 요청·열전 archives·Claim 확신도 등의 확장도 현재 저장 보장으로 약속하지 않는다.
+
+## P1.4A 현재 계약 추가 — 저장 v2 유지
+
+선택 필드 `campaign: null | CampaignState`를 추가했다. 구형 v1/v2의 누락 값은 null이고 읽기/메뉴 조회로 캠페인을 새로 만들지 않는다. 새 commoner 세계에서만 생성하며, 기존 세계·다른 시작은 실제 성도 현장 조건을 확인한 명령으로 시작한다.
+
+| 필드 | 저장 계약 |
+|---|---|
+| version/id/started/deadline | 1 / sichuan_fracture / 생성 게임 분 / 생성+현재 DRAFT14일 |
+| phase | open/shipping/settled/fractured/cancelled. 세계 원본이며 그대로 UI에 공개하지 않음 |
+| pressure/progress/balanceDue | 내부 징후0~2/진행0~3/미정산 비용. 성공·부분 성공의 실제 자산·남은 책임을 구분하며 관계 점수와 별개 |
+| focus/heard | 현재 node ID 또는null / 이미 들은 노드. 등록 노드·효과 원장과 교차 검사 |
+| clues | origin/invoice/wages→플레이어가 실제 인지한 fact ID |
+| attempts/receipts | 시도한 mediate/supply/pledge / 적용한 효과 key. 중복·미지원 key 거절 |
+| runId/reportId/resultFact | 약초 인수·청무 서신 run / 실제 결과 fact 참조. 원고 ID·기한·참조 검사 |
+| method/outcome | 실제 접근 또는independent / 공통5판정·명시적거절. 플레이어가 시도한 결과만 공개 가능 |
+| declined/dismissed | 거절 여부 / 확인한 결과 안내를 마쳤는지. 초점은 전면 행동 잠금이 아님 |
+
+공통 correspondence의 manuscript에 선택 `context:'campaign'`, run에 선택 `expiresBy`, `causes`를 추가했다. 일반 초대·자율 원고 선별에서 context 원고는 제외하고 캠페인 도메인이 기존 beginStory를 호출한다. 실제 deadline은 원고 종료와 expiresBy의 최솟값이며 기존 만료 우선/환원/수신 효과 규칙을 그대로 쓴다. causes는 첫 발신자가 알고 있는 원인 fact만 받으며 첫 발송 fact의 causeIds와 저장 검증에서 대조한다. 기존7원고/구형run은 선택 필드 없이 같은 동작이다.
+
+`selectGameMaster`는 공개 상황·선택·단서·알려진 기한·자신의 판정 결과만 반환한다. 세계 phase·진행·원장·미도착 인수/사망·NPC 목표는 projection에 넣지 않는다. 원시 연산 getTrust/changeTrust/changeHerbs/learnFact/recordWorldFact/transferAsset을 effects.ts로 모으고 기존 import 경로의 re-export를 유지했다. 새로운 IDB store·서버·AI 의존성은 없다.

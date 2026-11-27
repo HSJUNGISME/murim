@@ -1,6 +1,6 @@
 # MURIM 통합 개발 명세 v1.1
 
-기준일 2026-11-27. 코드 기준은 `2c311f0f6342996aaf433259edc159111786d0b0`이다. 문서 버전은 v1.1, package 버전은 0.1.0, 저장 형식은 v2, 화면 체계는 UI/UX V2다. 각각 별도로 관리한다.
+기준일 2026-11-27. v1.1 감사 코드 기준은 `2c311f0f6342996aaf433259edc159111786d0b0`, 이후 P1.4A 작업의 저장소 기준은 `4b73c37e1da5f29be79a55b2131f91f41ebf4587`이다. 최신 검증·동기화 결과는 IMPLEMENTATION_STATUS와 완료 보고를 따른다. 문서 버전은 v1.1, package 버전은 0.1.0, 저장 형식은 v2, 화면 체계는 UI/UX V2다. 각각 별도로 관리한다.
 
 ## 제품과 독자
 
@@ -33,7 +33,7 @@
 | 명령·시간·저장 RNG·D20 | IMPLEMENTED | 현재 행동과 정수 분 시간축. 판정 상세와 모든 상태 예외는 부분 구현 |
 | 행동·사건·정보 인과 | PARTIAL | 공통 행동, 배역, 기한·배송·효과 원장. 사건별 처리 경계와 일부 반복 정책 보완 필요 |
 | NPC 자율 활동 | PARTIAL | 고정 5명·가변 15명, Utility 후보·일정·지식. 종합 생애와 깊은 가치 판단은 확장 목표 |
-| 서사 콘텐츠 | PARTIAL | 집계상 14편. 원래 30개 사건/규칙 목표, 고정 인물별 충분한 깊이와 다양성은 미달 |
+| 서사 콘텐츠 | PARTIAL | 집계상 15편(P1.4A 캠페인1 포함). 원래 30개 사건/규칙 목표, 고정 인물별 충분한 깊이와 다양성은 미달 |
 | 무학·성장 | PARTIAL | 무공 4종과 이류까지 축약 성장. 원래 무공 12종과 상세 규칙 유지 |
 | UI·저장 | PARTIAL | Pretendard 자체 호스팅, PC·모바일, IndexedDB·파일·v1/v2 이관. 접근성 전체와 장애 검수는 남음 |
 | 생애·가족·계승 | DEFERRED | P2.1. 출생·나이 증가·가족 독립 생애·제한 상속·열전 |
@@ -42,7 +42,7 @@
 
 ## 개발 기준
 
-현재 P1.3 코드 기반을 감사한 상태이며 다음 순서는 P1.4 Content & Narrative와 P1.5 Playtest & Polish다. 전체 단계·선행 조건·완료 기준은 [로드맵](DEVELOPMENT_ROADMAP.md)에 둔다. 사천 이후 지역 확대, 출생·계승과 상세 무학의 장기 목표를 보존한다.
+현재 P1.3 기반 위에 P1.4A의 선택적 캠페인·규칙 기반 GM·장면 세로 단면을 구현한다. 이후 P1.4B Dynamic Dialogue, P1.4C TRPG Experience, P1.4D Content & Campaign Expansion, P1.5 Playtest & Polish로 진행한다. 전체 단계·선행 조건·완료 기준은 [로드맵](DEVELOPMENT_ROADMAP.md)에 둔다. 사천 이후 지역 확대, 출생·계승과 상세 무학의 장기 목표를 보존한다.
 
 시각은 Pretendard 중심의 현대적 에디토리얼 UI, 먹색·금색·회백색, PC 3열과 모바일 장면 우선 구조를 따른다. 武林 로고의 기존 한자 서체를 유지한다. 화면 세부는 [UI 기준](UI_DESIGN_SYSTEM.md), 플레이 흐름은 [게임 디자인](GAME_DESIGN.md)이 관리한다.
 
@@ -53,3 +53,7 @@
 최초 특정 시점·출생 시작, 무작위·커스텀, 난이도·운명 분리, 희귀 회빙환, 자유 입력, 깊은 가족·사제·은원, 높은 경지, 무학 창안·전승·실전, 조직 직접 관리·위임, 장기 계승과 조건부 역사는 장기 목표로 유지한다. 상세 정의는 해당 분야 문서의 PLANNED·DEFERRED 절에서 보존한다.
 
 기존 v1.0 표기 문서의 원문 스냅샷과 최초 개발 프롬프트를 이력으로 보존한다. 원문에도 후속 P1.1 문단이 포함되어 있으므로 이를 최초 작성 당시의 완전한 원본으로 단정하지 않는다. [기존 명세 스냅샷](archive/PROJECT_SPEC_v1.0_snapshot.md) · [최초 프롬프트](../prompts/01_INITIAL_DEVELOPMENT.md)
+
+## P1.4A 플레이 루프
+
+**Situation → Intent → Approach → Resolution → Consequence → New Situation**을 중심에 둔다. 세계 시뮬레이션은 갈등·제약·시간·독립 인물·정보 전달을 제공하는 기반이다. 성도의 실제 문제를 발견하고 단계 대화에서 단서와 목적을 얻으며 다른 접근과 판정·비용으로 후속 상황을 만든다. 대형 서사는 선택적이며 방관·거절·실패·이탈·사망도 전개다. 캠페인 세계관과 수치는 DRAFT로 관리한다. [CAMPAIGN_SYSTEM](CAMPAIGN_SYSTEM.md), [GAME_MASTER](GAME_MASTER.md), [SCENE_SYSTEM](SCENE_SYSTEM.md), [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)이 각 상세 계약을 관리한다.

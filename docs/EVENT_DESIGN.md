@@ -7,9 +7,9 @@
 | 경로 | 정의와 상태 | 현재 범위 |
 |---|---|---|
 | events.ts / events.json | trigger·고정 role·우선순위·가중치·repeat·typed 조건/효과 → instance → effect record와 jobs | 24정의. 당소연·입문·비무·기본 대화 및 내부 처리. 도메인 전용 연산 일부 유지 |
-| correspondence.ts / correspondence.json | 복수 역할 필터·후보 점수·단계별 메시지와 수신 효과 → run/bindings/clock/messages | 7원고. 수동 사연3+자동 갈등4. 새 원고를 기존 조건·효과 조합으로 실행 |
+| correspondence.ts / correspondence.json | 복수 역할 필터·후보 점수·단계별 메시지와 수신 효과 → run/bindings/clock/messages | 9원고. 수동 사연3+자동 갈등4+캠페인 문맥2. 새 원고를 기존 조건·효과 조합으로 실행 |
 
-Event Template(정의), Instance/Run(발생), Record/수신 상태(한 번 적용)는 분리된다. 두 경로가 하나의 완전한 EventTemplate DSL로 합쳐진 것은 아니다. TypeScript 도메인 로직을 유지하고 데이터에는 허용된 op·열거값만 둔다. 부가 원고 하나마다 새 TypeScript 사건 분기를 추가하는 방식은 correspondence 7편에 필요하지 않다.
+Event Template(정의), Instance/Run(발생), Record/수신 상태(한 번 적용)는 분리된다. 두 경로가 하나의 완전한 EventTemplate DSL로 합쳐진 것은 아니다. TypeScript 도메인 로직을 유지하고 데이터에는 허용된 op·열거값만 둔다. 부가 원고 하나마다 새 TypeScript 사건 분기를 추가하는 방식은 correspondence의 원고별 실행에 필요하지 않다.
 
 ### 조건·배역·반복
 
@@ -35,7 +35,7 @@ correspondence는 원고마다 scalar clock이 수신 효과로 늘어 다음 �
 
 ## 보존한 사건 설계 목표 — PLANNED / DRAFT / DEFERRED
 
-이하 초기 분류·복수 접근·다양한 아크·편집 분량은 유효한 목표다. 자동31정의와 초기 사건/규칙30개 목표는 동일 집계가 아니다. 제작 비율30/50/20, 분량, no_event 수치와 풍부한 진로는 제안이며 현재 완료 수량으로 해석하지 않는다. 자유 입력·AI는 P3다.
+이하 초기 분류·복수 접근·다양한 아크·편집 분량은 유효한 목표다. 등록33정의와 초기 사건/규칙30개 목표는 동일 집계가 아니다. 제작 비율30/50/20, 분량, no_event 수치와 풍부한 진로는 제안이며 현재 완료 수량으로 해석하지 않는다. 자유 입력·AI는 P3다.
 
 ## 1. 기본 구조
 이벤트는 NPC와 세계 상태의 변화로 발생하는 사건이다. 플레이어를 기다리는 퀘스트로만 취급하지 않는다. 생애, 일상, 인물 전용, 인연, 무학/기연, 조직, 역사, 창발적 사건으로 분류. 행동/조건/인물/시간/연쇄/세계/확률로 발동. 제작 방식은 고유 서사(authored), 역할 배정 절차적(procedural), 시스템에서 발생(emergent). 초기 30/50/20 비중은 제작 노력에 대한 제안이지 플레이 중 확률이 아니다.
@@ -67,3 +67,9 @@ repeatPolicy: once_world/once_character/once_pair/cooldown/repeatable. pair의 �
 
 ## 7. 데이터 계약
 목표 계약은 DATA_SCHEMA의 향후 목표 절을 참조한다. 현재 타입은 아래 두 구현 경로로 나뉜다. 조건/효과는 명시적 op registry; 코드 문자열 eval 금지. 세계 기록은 원본, 플레이어 화면은 알고 있는 사실 및 자신의 행동만. 검증: 사건 기한, 사망자, 중복 처리, 미인지 관계, 동일 seed replay, 일괄 시간 진행, 후속 기회, AI 권한 우회. PROTOTYPE_CONTENT에 최초 30개 기준을 둔다.
+
+## P1.4A 캠페인 연결
+
+기존7서신 원고에 캠페인 문맥의 road_parcel/road_report 2개를 추가해 총9개다. 레거시24정의는 유지한다. 캠페인은 실제 인수증 갈등·증언/조건을 만들고, 발송/수신/기한/환원/다중 배역/Clock/receipt effect는 기존 correspondence를 호출한다. 원인 fact를 첫 발송에 연결하고, 서연에게 약초가 도착하기 전 지식·재고·신뢰를 바꾸지 않는다. 수결을 못 받으면 인지 가능한 실제 당사자에게 확인할 수 있다.
+
+프런트의 다음 경계를 기존 advance에 합쳤으며 별도 경쟁 시간 시스템은 없다. 같은 분의 캠페인 기한을 배송보다 먼저 만료시킨다. 새 원고는 일반 초대나 NPC의 임의 화제로 자동 실행하지 않는다. 실제 생성/검증은 CAMPAIGN_SYSTEM, 공개 장면은 GAME_MASTER가 관리한다. 서사 수량과 처리 정의는 CONTENT_GUIDELINES에서 구분한다.

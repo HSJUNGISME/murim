@@ -130,3 +130,14 @@ CONFIRMED는 명시적인 사용자 결정, BASELINE은 개발 기준, DRAFT는 
 | P1.3-02 | BASELINE | 생성 인물 15명은 성인이다. P1의 당가 4·청성 4·성도 직업인 4·지인 3 배분을 적용한다. 출생·혈연·계승은 후속 범위다. |
 | P1.3-03 | BASELINE | 자율 일정의 자원은 시작 시 예약하고 완료 시 재검사한다. 실행 불가능해진 거래의 예약금은 한 번 환불한다. 사건 기한은 종전과 같이 같은 분의 행동·배송보다 먼저 처리한다. |
 | P1.3-04 | PROVISIONAL | 장기 미개입 검사는 동일 스케줄러를 30·360·1800일 기점까지 진행한다. 일마다 전체 세계를 복제·직렬화하던 검사의 비용을 줄였으며, 명령 경로의 결정론·저장 왕복은 별도 회귀로 검사한다. |
+
+## P1.4A TRPG 재설계 (2026-11-27)
+
+| ID | 상태 | 결정·근거 | 영향 |
+|---|---|---|---|
+| P14A-01 | CONFIRMED | 사용자 요청. Situation→Intent→Approach→Resolution→Consequence→New Situation 중심으로 재정립. 기존 시뮬레이션은 이를 지원 | PROJECT_SPEC/GAME_DESIGN/CAMPAIGN_SYSTEM/GAME_MASTER |
+| P14A-02 | CONFIRMED | 선택적 캠페인·규칙 기반 GM·조건형 장면, 공통 D20/행동/효과·실제 지식·독립 NPC·핵심 인물 비보호 유지 | SCENE_SYSTEM/DIALOGUE_SYSTEM/EVENT_DESIGN |
+| P14A-03 | CONFIRMED | 기존 P1.4를 A Campaign & GM Foundation/B Dynamic Dialogue/C TRPG Experience/D Content & Campaign Expansion으로 세분 | 기존 P1.4 단일 묶음은 SUPERSEDED → [최신 로드맵](DEVELOPMENT_ROADMAP.md). 최초 검수·콘텐츠 목표 유지 |
+| P14A-04 | DRAFT | ‘사천의 균열’의 수레축·인수증/품삯 갈등,14일 기한·3/10일 징후·6시간 배송·50/100회계단위 비용 | CAMPAIGN_SYSTEM, 실제 코드 구현값. 사용자 확정 밸런스로 승격하지 않음 |
+
+P1.4A 구현은 이전 V11-06의 ‘문서 감사 한정’ 이후 새로 승인된 개발 작업이다. 기존 Q01~06의 전체 콘텐츠 편성·성장/사망·완전한 장면 잠금·Utility 밸런스 결정을 임의 확정하지 않는다. 현재 초점은 접을 수 있는 표현 상태이며 일반 자유 행동을 봉쇄하지 않는다.

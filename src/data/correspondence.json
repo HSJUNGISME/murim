@@ -436,5 +436,130 @@
         ]
       }
     ]
+  },
+  {
+    "id": "road_parcel",
+    "context": "campaign",
+    "autonomous": true,
+    "title": "수레에 실린 한 묶음",
+    "invitation": "인수 약속에 따라 약초를 보낸다.",
+    "duration": 4320,
+    "roles": [
+      {
+        "name": "author",
+        "person": "han_seok",
+        "minHerbs": 1
+      },
+      {
+        "name": "reader",
+        "person": "seo_yeon",
+        "atRole": "author"
+      },
+      {
+        "name": "closer",
+        "person": "player"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "item",
+        "delay": 360,
+        "threshold": 0,
+        "text": "{author}이 약초 한 묶음을 {reader}에게 보냈다. 인수 전에는 수결을 확정하지 않는다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "운송 장부의 약초를 실제로 인수했다."
+          },
+          {
+            "op": "trust",
+            "delta": 2
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "closer",
+        "kind": "letter",
+        "delay": 360,
+        "remoteDelay": 1440,
+        "threshold": 1,
+        "text": "{reader}의 수결이 도착했다. 약초 한 묶음을 인수했고, 남은 운송의 비용은 따로 정산하기로 했다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "약초 인수의 수결을 받았다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "road_report",
+    "context": "campaign",
+    "autonomous": true,
+    "title": "산문으로 간 인수증",
+    "invitation": "실제로 받은 인수 내역을 전한다.",
+    "duration": 7200,
+    "roles": [
+      {
+        "name": "author",
+        "person": "player"
+      },
+      {
+        "name": "reader",
+        "person": "qing_mu"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "information",
+        "delay": 360,
+        "remoteDelay": 1440,
+        "threshold": 0,
+        "text": "{author}이 확인한 약재 인수 내역을 {reader}에게 보냈다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "성도의 약재 인수 내역을 전해 들었다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "from": "reader",
+        "to": "author",
+        "kind": "letter",
+        "delay": 360,
+        "remoteDelay": 1440,
+        "threshold": 1,
+        "text": "{reader}의 답신이다. “받은 몫과 아직 오지 않은 몫을 구분해 두겠네. 빈칸은 거짓 수결로 메우지 않겠어.” 산문과 성도 사이에 다음 장부가 이어졌다.",
+        "effects": [
+          {
+            "op": "remember",
+            "text": "청무가 인수 내역을 확인했다."
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
   }
 ]
