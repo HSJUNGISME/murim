@@ -39,3 +39,7 @@ P3 AI는 검증된 action intent 제안과 공개 사실의 서술만 맡는다.
 ## P1.4B 발언과 실제 결과
 
 대화 원고는 dialogue.json, 검증은 dialogueContent.ts, 세션/처리는 dialogue.ts, 공개 표시는 selectDialogue다. 서술을 읽는 것과 사건을 해결하는 것을 구분한다. fact/claim/기억/관계/배역/배송/전수는 기존 엔진 효과만 바꾸고 원고가 사실을 만들어 대신하지 않는다. 현재 발언/최근 판정·새 정보/과거 대화 기록을 UI에서 분리한다. 주사위의 실제 die/modifier/dc/outcome과 독립적인 상대 의사를 함께 표시한다. 문학적 제작 원칙과 출처 범위는 [DIALOGUE_GUIDELINES](DIALOGUE_GUIDELINES.md), [LITERARY_REFERENCE](LITERARY_REFERENCE.md)를 참조한다.
+
+## P1.4C 장면 제공자와 실제 결과
+
+캠페인·대화·조우·요청·수신 메시지·인지 활동은 같은 GMScene 계약으로 투영한다. 새로운 사실과 RNG는 explicit command 뒤의 조건/배역/효과에서만 생긴다. 인물·재고·지식의 사본을 UI에 만들지 않는다. 과제 진척과 새 행동은 실제 적용된 fact와 영수증에 연결하며 같은 결말 문단을 반복하지 않는다. 사망/부재로 무효가 된 현재 발언 대신 구성 변화와 가능한 이탈을 제시한다. 공개 판정과 구형 원고의 상대 수치 가림은 TRPG_RULEBOOK/DATA_SCHEMA를 따른다.

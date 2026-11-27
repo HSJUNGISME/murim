@@ -23,3 +23,6 @@ button{border:1px solid var(--line);border-radius:0;background:transparent;color
 .topic-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.25rem; }
 .dialogue-scene .action-row { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:700px) { .topic-options { grid-template-columns:1fr; } }
+
+.personal-goals, .other-scenes { border-top:1px solid var(--line,#39372f); margin:1.25rem 0; padding:.9rem 0; }
+.personal-goals summary, .other-scenes summary { cursor:pointer; color:var(--accent); font-size:.9rem; }

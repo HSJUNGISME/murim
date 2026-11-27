@@ -1,0 +1,140 @@
+{
+  "milliseconds": 13743,
+  "runs": [
+    {
+      "seed": "길4",
+      "days": 30,
+      "decisions": 86,
+      "facts": 83,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길4",
+      "days": 360,
+      "decisions": 1108,
+      "facts": 751,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길4",
+      "days": 1800,
+      "decisions": 5576,
+      "facts": 3574,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길7",
+      "days": 30,
+      "decisions": 87,
+      "facts": 82,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길7",
+      "days": 360,
+      "decisions": 1100,
+      "facts": 699,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길7",
+      "days": 1800,
+      "decisions": 5546,
+      "facts": 3422,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길10",
+      "days": 30,
+      "decisions": 86,
+      "facts": 84,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길10",
+      "days": 360,
+      "decisions": 1105,
+      "facts": 741,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길10",
+      "days": 1800,
+      "decisions": 5555,
+      "facts": 3493,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길18",
+      "days": 30,
+      "decisions": 87,
+      "facts": 90,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길18",
+      "days": 360,
+      "decisions": 1113,
+      "facts": 767,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길18",
+      "days": 1800,
+      "decisions": 5577,
+      "facts": 3607,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길19",
+      "days": 30,
+      "decisions": 86,
+      "facts": 82,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길19",
+      "days": 360,
+      "decisions": 1106,
+      "facts": 721,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    },
+    {
+      "seed": "길19",
+      "days": 1800,
+      "decisions": 5554,
+      "facts": 3463,
+      "sceneStatus": "resolved",
+      "people": 20,
+      "living": 20
+    }
+  ]
+}

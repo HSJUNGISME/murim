@@ -116,3 +116,15 @@ S01/S02/S04 회귀는 PASS, 저장 실패 주입 S03 전체는 NOT RUN이다. �
 legacy Event Instance에는 선택 `actorId`를 추가했다. 신규 trigger는 실제 개시자를 저장한다. once_pair는 `(templateId, role, actorId)`의 방향성 있는 쌍으로 제한한다. 과거 actorId 없는 기록은 player가 개시한 것으로 해석하며 기존 once_world/once_character/cooldown 범위를 바꾸지 않는다. 종료·취소/효과 원장과 v1/v2 참조를 그대로 보존한다.
 
 Correspondence의 선택 context에 `dialogue`를 추가한다. 신규2서신은 autonomous:true이지만 해당 문맥의 명시적 대화 선택에서만 시작한다. 일반 자율 후보/사연 목록에 자동 노출되지 않는다. 진행 중 run/message/clock은 기존 구조 그대로 저장한다. 만료 우선/반환/수신1회 규칙을 별도 대화 타이머로 구현하지 않는다.
+
+## P1.4C 과제·GM·목표 저장 계약
+
+봉투/State2·contentVersion2·IDB store를 유지한다. eventSystem의 선택적 encounters 누락은 `{focus:null,instances:[],dismissed:[],deferred:{}}`, State의 goals 누락은 `{active:null,records:[]}`로 이행한다. 정적 원고는 새 encounters.json/encounterContent schema이며 레거시/서신 원고와 타입을 공유하는 부분과 도메인 부분을 구분한다. 기존 jobs/runs/campaign/dialogue/autonomy/RNG·인물 ID를 변경하지 않는다.
+
+조우 Instance: id/template/bindings/location/started/deadline/sign/source?/status/progress/clues/done/attempts/intent/snoozedUntil/hidden/participation/result?/outcome?다. status는 active/resolved/failed/cancelled/expired, participation은 offered/involved/declined/left다. 단서와 결말은 실제 fact ID다. 인물과 자산의 복사본이 아니라 기존 entity ID만 참조한다. deadline은 기존 절대 게임 분으로 nextEncounter를 기존 advance에 합친다. ID·시각·고정 배역·fact kind/원인·단서·목적·진척 경계·중복 시도/완료·초점 참조를 검사한다.
+
+GM 읽음/보류는 dismissed fact ID[]와 deferred fact ID→게임 분이다. 알려진 fact만 정리하며 이 메타데이터를 두 번째 세계 시뮬레이션으로 사용하지 않는다. roleRule.idle는 새 선택 조건이며 기존 원고의 기본값false로 호환한다. eventConditions와 castingSchema를 추출해 레거시와 신규 조우가 같은 조건/배역 규칙을 사용한다.
+
+개인 목표 active는 id/started/baseline, records는 id/started/ended/status(completed/abandoned)/factId다. 목표는 realm/learning/practice/medicine/work/wealth/bonds/campaign8종만 허용한다. 생업은 설정 시 기존 횟수를 baseline으로 잡으며 다른 목표는 실제 절대 상태를 조회한다. 완료는 목표별1회·영수증 fact ID 고유·완료 기록 시각/참조를 검사한다. 장면/과제/목표/기한/기존 예약의 왕복 및 불량 참조는 X14 검수에 포함한다.
+
+원시 판정 check는 유지하되 상대의 숨은 modifier/DC를 직접 투영하지 않는다. publicText는 구형 저장에 남은 해당 형식의 렌더링 문자열도 가린다. 원고 내용이나 세계의 사실/RNG를 마이그레이션 명목으로 바꾸지 않는다. 미래 DRAFT 수치/템플릿 계약 변경 시에는 저장·콘텐츠 이관을 별도로 검토해야 한다.

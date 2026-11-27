@@ -11,6 +11,7 @@ const groups=['교류','생활','사연'] as const;
 type Group=typeof groups[number];
 const rank=(n:number)=>['범인','삼류','이류'][n]??'무인';
 const money=(n:number)=>String(n/100)+'량';
+const moment=(n:number)=>dateText(n)+' '+Math.floor(n%DAY/60)+'시 '+n%60+'분';
 const duration=(n:number)=>n===0?'시간 소모 없음':n%DAY===0?n/DAY+'일':n%60===0?n/60+'시간':n+'분';
 function detail(q:Offer){return [duration(q.minutes),q.fee?money(q.fee):'',q.detail].filter(Boolean).join(' · ')}
 function Action({q,act,amount,label}:{q:Offer;act:Act;amount?:number;label?:string}){
@@ -26,22 +27,23 @@ function Profile({view:v}:{view:View}){
 function Navigation({tab,go}:{tab:Tab;go:(t:Tab)=>void}){
  return <nav aria-label="주요 메뉴">{tabs.map(t=><button key={t} aria-current={t===tab?'page':undefined} onClick={()=>go(t)}>{t}<span aria-hidden="true">↗</span></button>)}</nav>
 }
-function World({v,person,go}:{v:View;person:(id:string)=>void;go:(t:Tab)=>void}){
+function World({v,person,go,act}:{v:View;person:(id:string)=>void;go:(t:Tab)=>void;act:Act}){
  return <><div className="section-line"><h2>머무는 곳</h2><button onClick={()=>go('천하')}>지도 열기 ↗</button></div><Atlas compact current={v.player.location}/>
  <section><h2>주변 인물</h2>{v.people.length?v.people.map(n=><button key={n.id} className="person-line" onClick={()=>person(n.id)}><span>{n.name}</span><small>{n.activity}</small></button>):<p>지금 만날 수 있는 인물이 없습니다.</p>}</section>
  <section><h2>알려진 사건</h2>{v.requestKnown&&<p>약초 지원 요청 <small>{dateText(v.requestDeadline!)}까지</small></p>}
  {v.replyInChronicle&&<p>당소연의 부탁 <small>응답 발송 · 도착 미확인</small></p>}{v.threads.map(t=><p key={t.id}>{t.title} <small>{t.news}</small></p>)}
- {!v.requestKnown&&!v.replyInChronicle&&!v.threads.length&&<p className="quiet">전해 들은 요청이 없습니다.</p>}</section>
+ {v.opportunities.filter(q=>q.action==='encounter').map(q=><p key={q.target}><button className="simple" disabled={!!q.reason} onClick={()=>{go('현재');act(q.action,q.target)}}>{q.label}</button></p>)}
+ {!v.requestKnown&&!v.replyInChronicle&&!v.threads.length&&!v.opportunities.some(q=>q.action==='encounter')&&<p className="quiet">전해 들은 요청이 없습니다.</p>}</section>
  <section><h2>서신과 소식</h2>{v.letters[0]?<button className="simple" onClick={()=>go('기록')}>{v.letters[0].source} · {dateText(v.letters[0].at)}</button>:<p className="quiet">도착한 소식이 없습니다.</p>}</section></>
 }
 function GMScene({v,act}:{v:View;act:Act}){
- const scene=v.gm;if(!scene)return null;
+ const scene=v.gm;if(!scene||scene.source==='request')return null;
  return <section className="gm-scene" aria-label="현재 상황"><div className="section-line"><small>{scene.type}{scene.participant?' · '+scene.participant:''}</small>{scene.check&&<small>최근 접근 · {scene.check}</small>}</div>
- {!scene.focused&&<h2>{scene.title}</h2>}{scene.text!==v.lastResult&&<p>{scene.text}</p>}
- {scene.deadline!==null&&<p className="quiet">알려진 인수 기한 · {dateText(scene.deadline)}</p>}
+ {!scene.focused&&<h2>{scene.title}</h2>}{!v.lastResult.includes(scene.text)&&<p>{scene.text}</p>}
+ {scene.deadline!==null&&<p className="quiet">{scene.source==='campaign'?'알려진 인수 기한':'알려진 기한'} · {moment(scene.deadline)}</p>}
  {scene.clues.length>0&&<details className="scene-clues"><summary>확인한 단서 · {scene.clues.length}</summary><ul>{scene.clues.map(c=><li key={c.id}>{c.label}</li>)}</ul></details>}
  <div className="scene-options">{scene.options.map(q=><button className="action-row" key={q.target} disabled={!!q.reason} onClick={()=>act(q.action,q.target)}>
- <span>{q.label}</span><small>{q.reason||[q.approach,duration(q.minutes)].join(' · ')}</small>{!q.reason&&q.risk&&<small>{q.risk}</small>}
+ <span>{q.label}</span><small>{q.reason||[q.intent,q.approach,duration(q.minutes),q.fee?money(q.fee):''].filter(Boolean).join(' · ')}</small>{!q.reason&&q.risk&&<small>{q.risk}</small>}{!q.reason&&q.effect&&<small>{q.effect}</small>}
  </button>)}</div></section>
 }
 function DialogueScene({v,act}:{v:View;act:Act}){
@@ -52,6 +54,13 @@ function DialogueScene({v,act}:{v:View;act:Act}){
  <div className="scene-options">{d.options.map(q=><Action key={q.target} q={q} act={act}/>)}</div>
  {d.opportunities.length>0&&<section><h3>이야기에서 이어지는 행동</h3>{d.opportunities.map((q,i)=><Action key={i} q={q} act={act}/>)}</section>}
  {d.history.length>0&&<details><summary>이전 대화의 기억</summary>{d.history.map((text,i)=><p key={i}>{text}</p>)}</details>}</section>
+}
+function PersonalGoals({v,act}:{v:View;act:Act}){
+ const g=v.goals,last=g.records.at(-1);return <details className="personal-goals"><summary>{g.active?'나의 목표 · '+g.active.label:last?.status==='completed'?'이룬 목표 · '+last.label:'나의 목표 · 정하지 않음'}</summary>
+ {g.active&&<><p>{g.active.detail}</p><p>{g.active.id==='wealth'?money(g.active.progress)+' / '+money(g.active.target):g.active.progress+' / '+g.active.target}</p><Action q={g.abandon} act={act}/></>}
+ <p className="quiet">목표 없이 살아가거나 언제든 방향을 바꿀 수 있습니다. 별도 보상이나 시간 비용은 없습니다.</p>
+ <div className="topic-options">{g.choices.map(q=><Action key={q.target} q={q} act={act}/>)}</div>
+ {g.records.slice(-3).map(r=><p key={r.id}>{r.label} · {r.status==='completed'?'이룸':'내려놓음'} · {dateText(r.at)}</p>)}</details>
 }
 function Arts({v,act}:{v:View;act:Act}){
  const [id,select]=useState<string>(),[days,setDays]=useState(7);
@@ -90,11 +99,11 @@ export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
  const menu=useRef<HTMLDialogElement>(null),news=useRef<HTMLDialogElement>(null),panel=useRef<HTMLElement>(null);
  const go=(t:Tab)=>{menu.current?.close();news.current?.close();setTab(t);if(t===tab)panel.current?.focus({preventScroll:true})};
  useLayoutEffect(()=>{panel.current?.focus({preventScroll:true});window.scrollTo(0,0)},[tab]);
- useLayoutEffect(()=>{if(tab==='현재')panel.current?.focus({preventScroll:true})},[v.revision,tab]);
+ useLayoutEffect(()=>{if(tab==='현재'){panel.current?.focus({preventScroll:true});window.scrollTo(0,0)}},[v.revision,tab]);
  const meet=(id:string)=>{go('현재');setGroup('교류');setPerson(id)};
  const nearby=v.people.find(p=>p.id===personId),related=v.relationships.find(r=>r.id===relation);
  const place=content.hubs.find(h=>h.id===v.player.location)!;
- const world=<World v={v} person={meet} go={go}/>;
+ const world=<World v={v} person={meet} go={go} act={act}/>;
  const selectedScene=v.chronicle.find(c=>c.text===v.lastResult);
  const heading=selectedScene?.kind==='start'?content.events[v.scenario].title:
    selectedScene&&content.events[selectedScene.kind]?.title||place.name+'에서';
@@ -106,16 +115,17 @@ export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
  <dialog ref={menu} aria-label="주요 메뉴" className="menu-dialog"><button autoFocus onClick={()=>menu.current?.close()}>메뉴 닫기</button><Profile view={v}/><Navigation tab={tab} go={go}/></dialog>
  <div className={'layout'+(v.activity||v.requestKnown?' focused':'')}><aside className="sidebar"><Profile view={v}/><Navigation tab={tab} go={go}/></aside>
  <main className="reader" ref={panel} tabIndex={-1}><div className="breadcrumb">사천 <span>/</span> {place.name} <span>/</span> {tab==='현재'?'현재 장면':tab}</div>
- {tab==='현재'&&<><div className="scene-heading"><h1>{v.dialogue?'대화 · '+v.dialogue.speaker:v.gm?.focused?v.gm.title:heading}</h1><small>{dateText(v.now)}</small></div>
+ {tab==='현재'&&<><div className="scene-heading"><h1>{v.dialogue?'대화 · '+v.dialogue.speaker:v.gm?.focused?v.gm.title:heading}</h1><small>{moment(v.now)}</small></div>
  {!v.dialogue&&<div className="scene" aria-live="polite">{prior&&<details className="previous"><summary>앞선 장면</summary><p>{prior.text}</p></details>}
  {v.lastResult.split(/\n+/).filter(Boolean).map((line,i)=><p className={line.startsWith('“')?'dialogue':''} key={i}>{line}</p>)}</div>}
  {v.newsSummary.length>0&&<details className="training-news"><summary>수련 중 직접 알게 된 소식</summary>{v.newsSummary.map((text,i)=><p key={i}>{text}</p>)}</details>}
  {(!v.activity?v.appeals:[]).map(r=><section className="request" key={r.id}><h2>{r.name}의 부탁</h2><p>약초 한 묶음을 부탁받았다. {dateText(r.deadline)}까지 답할 수 있다.</p><div className="action-grid"><Action q={r.give} act={act}/><Action q={r.decline} act={act}/></div></section>)}
- {v.activity?<section><h2>멈춘 수련</h2><p>남은 시간 {duration(v.activity.remaining)}</p><button onClick={()=>act('resume')}>수련 이어가기</button> <button onClick={()=>act('cancel')}>남은 수련 그만두기</button></section>:
+ {v.activity?<section><h2>멈춘 수련</h2>{v.goals.active&&<p className="quiet">현재 목표 · {v.goals.active.label}</p>}<p>남은 시간 {duration(v.activity.remaining)}</p><button onClick={()=>act('resume')}>수련 이어가기</button> <button onClick={()=>act('cancel')}>남은 수련 그만두기</button></section>:
  !v.player.alive?<section><h2>생애가 끝났습니다</h2><button onClick={()=>go('기록')}>생애 기록 보기</button></section>:
  <>{v.requestKnown&&<section className="request"><h2>당소연의 부탁</h2><p>약초가 필요하다는 소식을 받았다. {dateText(v.requestDeadline!)}까지.</p><div className="action-grid">{v.storylets.map(c=><button className="action-row" key={c.action} disabled={!!c.disabled} onClick={()=>act(c.action)}>{c.label}<small>{c.disabled||c.detail}</small></button>)}</div></section>}
  
- {!group&&(v.dialogue?<DialogueScene v={v} act={act}/>:<GMScene v={v} act={act}/>)}<details className="free-actions" key={v.gm?.focused?'focused':'free'} open={!v.gm?.focused}><summary>자유 행동</summary><section className="choices"><h2>다음 행동</h2>{!group&&!v.requestKnown&&<div className="suggestions">{v.suggestions.map(q=><Action q={q} act={act} key={q.action}/>)}</div>}<div className="switcher">{groups.map(g=><button key={g} aria-pressed={g===group} onClick={()=>setGroup(g)}>{g}</button>)}<button onClick={()=>go('무공')}>수련 ↗</button><button onClick={()=>go('천하')}>이동 ↗</button></div>
+ {!group&&(v.dialogue?<DialogueScene v={v} act={act}/>:<GMScene v={v} act={act}/>)}
+ <PersonalGoals v={v} act={act}/>{v.opportunities.length>0&&<details className="other-scenes"><summary>알고 있는 다른 기회</summary>{v.opportunities.map((q,i)=><Action key={i} q={q} act={act}/>)}</details>}<details className="free-actions" key={v.gm?.focused?'focused':'free'} open={!!group||!v.gm?.focused}><summary>자유 행동</summary><section className="choices"><h2>다음 행동</h2>{!group&&!v.requestKnown&&<div className="suggestions">{v.suggestions.map(q=><Action q={q} act={act} key={q.action}/>)}</div>}<div className="switcher">{groups.map(g=><button key={g} aria-pressed={g===group} onClick={()=>setGroup(g)}>{g}</button>)}<button onClick={()=>go('무공')}>수련 ↗</button><button onClick={()=>go('천하')}>이동 ↗</button></div>
  {group==='교류'&&(nearby?<><div className="section-line"><h3>{nearby.name} <small>{nearby.profession}</small></h3><button onClick={()=>setPerson('')}>다른 인물</button></div><div className="action-grid">{nearby.actions.map(q=><Action q={q} key={q.action} act={act}/>)}</div></>:
  <div className="targets">{v.people.map(p=><button className="pick-line" key={p.id} onClick={()=>setPerson(p.id)}><b>{p.name}</b><small>{p.affiliation}</small><i>→</i></button>)}{!v.people.length&&<p>지금 만날 수 있는 인물이 없습니다.</p>}</div>)}
  {group==='생활'&&<div className="action-grid">{v.localActions.map(q=><Action key={q.action} q={q} act={act}/>)}</div>}

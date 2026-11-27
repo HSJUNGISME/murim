@@ -1,0 +1,22 @@
+import {z} from 'zod';
+import type {State} from './game';
+const int=z.number().int();
+const requestPhase=z.enum(['scheduled','open','helped','declined','expired']);
+const actor=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
+export const Condition=z.discriminatedUnion('op',[
+ z.object({op:z.literal('alive'),who:z.literal('role')}),z.object({op:z.literal('same_location'),who:z.literal('role')}),
+ z.object({op:z.literal('flag'),name:z.enum(['met','pressure','decision','trial']),value:z.boolean()}),
+ z.object({op:z.enum(['memory','no_memory']),who:z.literal('role'),text:z.string()}),
+ z.object({op:z.literal('request'),value:z.enum(['scheduled','open','helped','declined','expired'])}),
+ z.object({op:z.literal('request_in'),values:z.array(requestPhase).min(1)}),
+ z.object({op:z.literal('scenario'),value:z.enum(['commoner','aspirant'])}),
+ z.object({op:z.literal('clock_at_least'),clock:z.enum(['trust','pressure','support']),value:int}),
+ z.object({op:z.literal('relation_at_least'),value:int}),
+ z.object({op:z.literal('knows_fact'),who:z.enum(['player','role']),kind:z.string().min(1)}),
+ z.object({op:z.literal('has_herbs'),who:z.enum(['player','role']),minimum:int.nonnegative()}),
+]);
+type C=z.infer<typeof Condition>;
+export function matches(s:State,role:string,c:C,actorId='player'){
+ const target=actor(s,role);
+ switch(c.op){case 'alive':return target.alive&&target.hp>0;case 'same_location':return target.location===actor(s,actorId)?.location;case 'flag':return s[c.name]===c.value;case 'memory':return s.memories.some(m=>m.owner===role&&m.text===c.text);case 'no_memory':return !s.memories.some(m=>m.owner===role&&m.text===c.text);case 'request_in':return c.values.includes(s.request);case 'request':return s.request===c.value;case 'scenario':return s.scenario===c.value;case 'clock_at_least':return s.eventSystem.clocks[c.clock]>=c.value;case 'relation_at_least':return (s.relations[role]??30)>=c.value;case 'has_herbs':return (c.who==='player'?s.player:target).herbs>=c.minimum;case 'knows_fact':return c.who==='player'?s.claims.some(claim=>s.facts.some(f=>f.id===claim.factId&&f.kind===c.kind)):s.eventSystem.knowledge.some(k=>k.owner===role&&s.facts.some(f=>f.id===k.factId&&f.kind===c.kind))}
+}

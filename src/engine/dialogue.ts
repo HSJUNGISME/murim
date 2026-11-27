@@ -1,3 +1,4 @@
+import {publicText} from './publicText';
 import type {State,Command} from './game';
 import {dialogueTopics,type DialogueCondition,type DialogueTopic} from './dialogueContent';
 import {quote,performAction,type Offer} from './actions';
@@ -125,7 +126,7 @@ export function performDialogue(s:State,cmd:Command):string{
   const error=performAction(s,{...cmd,action,target:id},{scheduled:true});if(error)return error;
   const f=s.facts.at(-1)!;outcome=f.outcome;
   const label=outcome?({critical_success:'대성공',success:'성공',partial:'부분 성공',failure:'실패',critical_failure:'대실패'}[outcome]):'거절';
-  const check=f.check?`D20 ${f.check.die} + 보정 ${f.check.modifier} / 난도 ${f.check.dc} · ${label}\n`:label+'\n';
+  const check=f.check?`D20 ${f.check.die} + 나의 오성 ${s.player.insight} · ${label} · 상대 판단은 비공개\n`:label+'\n';
   result=check+f.text+'\n'+(outcome==='partial'?'말의 일부만 받아들였다. 당장 부탁에 동의한 것은 아니다.':outcome==='success'||outcome==='critical_success'?'관점은 전해졌다. 상대의 선택은 여전히 상대의 몫이다.':'말은 받아들여지지 않았다. 다른 화제로 돌아가거나 대화를 마칠 수 있다.');
  }
  const newsEffect=c.effects.find(e=>e.op==='share');
@@ -164,8 +165,8 @@ export function selectDialogue(s:State){
  const opportunities=choices.filter(c=>receipt(s,d.speaker,t!.id,d.node+'_'+c.id)).flatMap(c=>c.effects.flatMap(e=>e.op==='opportunity'?[quote(s,'player',e.action,e.target??d.speaker)]:[]));
  // Campaign access is the original fact-gated graph, never a second copy of campaign truth.
  if(dialogueMatches(s,d.speaker,{op:'campaign'})){const q=campaignOffer(s,'inquire');if(!q.reason)opportunities.push(q)}
- return {speaker:s.npcs[d.speaker].name,speech:d.speech,result:d.result,closed:false,
+ return {speaker:s.npcs[d.speaker].name,speech:publicText(d.speech),result:publicText(d.result),closed:false,
   topics:t?[]:dialogueTopics.filter(t=>allowed(s,d.speaker,t)).map(t=>({...dialogueOffer(s,'topic:'+t.id),read:!!receipt(s,d.speaker,t.id,'read')})),
   options:[...choices.map(c=>dialogueOffer(s,c.id)),...(t?[dialogueOffer(s,'topics')]:[]),dialogueOffer(s,'end')],opportunities,
-  history:s.dialogue.receipts.filter(r=>r.speaker===d.speaker&&r.actor==='player'&&r.at<d.openedAt).slice(-4).map(r=>s.claims.find(c=>c.factId===r.factId)?.text).filter((t):t is string=>!!t)};
+  history:s.dialogue.receipts.filter(r=>r.speaker===d.speaker&&r.actor==='player'&&r.at<d.openedAt).slice(-4).map(r=>s.claims.find(c=>c.factId===r.factId)?.text).filter((t):t is string=>!!t).map(publicText)};
 }

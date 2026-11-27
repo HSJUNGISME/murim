@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP v1.1
 
-사용자가 지정한 개발 순서를 사용한다. 구현 상태는 PROJECT_SPEC의 다섯 상태, 검증 상태는 PASS·PARTIAL·FAIL·NOT RUN으로 별도 기록한다. 아래 단계 완료 판정은 이번 감사에서 기준을 낮추어 부여하지 않았다. 현재 코드는 P1.3 기반·P1.4A 캠페인 세로 단면·P1.4B 맥락 대화를 포함하며 전체 P1 품질·콘텐츠 검수는 남아 있다.
+사용자가 지정한 개발 순서를 사용한다. 구현 상태는 PROJECT_SPEC의 다섯 상태, 검증 상태는 PASS·PARTIAL·FAIL·NOT RUN으로 별도 기록한다. 아래 단계 완료 판정은 이번 감사에서 기준을 낮추어 부여하지 않았다. 현재 코드는 P1.3 기반·P1.4A 캠페인 세로 단면·P1.4B 맥락 대화·P1.4C 조우/과제·목표를 포함하며 전체 P1 품질·콘텐츠 검수는 남아 있다.
 
 | Phase | Scope | 선행 조건 | 완료 기준 | 구현 상태 / 현재 검증 |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | P1.3 | Character Autonomy | 공통 행동·예약 처리 | 고정 5·가변 15명, 성격·가치·목표·지식, 독립 일정·관계·후속 이야기, 다중 시드 장기 정합성 | PARTIAL / A13 자동 시나리오 PASS, 서사 깊이·플레이 검수 NOT RUN |
 | P1.4A | Campaign & GM Foundation | P1.3 인과·공통 행동 기반 | 성도 갈등·단계 대화·단서·3접근·실제 결과·후속 장면·독립 진행·저장·회귀 검수 | IMPLEMENTED(세로 단면) / C14 자동 PASS, 사용자30분 NOT RUN·세부 DRAFT |
 | P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | IMPLEMENTED(이번 유한 화제 범위) / D14 자동 PASS·사용자30분 NOT RUN |
-| P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | PLANNED / NOT RUN |
+| P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | PLANNED / NOT RUN |
 | P1.5 | Playtest & Polish | P1.4D 실제 원고·경로 | 최초 5분·최소 30분 사용자 플레이, PC/모바일 사용성·재미, S03·U05 등 미검수 해결, P1 전체 검수 | PLANNED / NOT RUN |
 | P2.1 | Life & Family | P1.5 및 현재 저장 호환 기준 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | DEFERRED / NOT RUN |

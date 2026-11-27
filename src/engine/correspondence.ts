@@ -1,3 +1,5 @@
+import {roleRule} from './castingSchema';
+export {roleRule} from './castingSchema';
 import {getTrust,changeTrust,changeHerbs,learnFact,recordWorldFact} from './effects';
 export {getTrust,changeTrust,changeHerbs,learnFact} from './effects';
 import {travelling} from './autonomy';
@@ -11,12 +13,6 @@ const key = z.string().regex(/^[a-z][a-z0-9_]*$/);
 const minute = z.number().int().nonnegative();
 const hub = z.enum(['chengdu','qingcheng','tang']);
 const personId = z.string().refine(id => personIds.has(id));
-export const roleRule = z.object({
-  name:key,hook:z.enum(['obligation','apprentice','exile','loss']).optional(),excludePlayer:z.boolean().default(false),person: personId.optional(), affiliation: z.string().optional(),
-  nearby: z.boolean().default(false), minHP: minute.default(1), minTrust: minute.default(0), trustToward:key.optional(),
-  location: hub.optional(), atRole: key.optional(), remembers: z.string().min(1).optional(),
-  knows: key.optional(),maxHerbs:minute.optional(), minHerbs: minute.default(0)
-}).strict();
 export const receiptEffect=z.discriminatedUnion('op',[
   z.object({op:z.literal('remember'),text:z.string().min(1)}),
   z.object({op:z.literal('trust'),delta:z.number().int().min(-100).max(100)}),
@@ -64,7 +60,7 @@ export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:str
   function bind(index:number, used:Bindings):Bindings|null {
     if (index === roles.length) return used;
     const r=roles[index];
-    const candidates=people.filter(p => active(p) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
+    const candidates=people.filter(p => active(p) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
       !Object.values(used).includes(p.id) && (!r.person || p.id===r.person) &&
       (!r.location || p.location===r.location) && (!r.atRole || p.location===person(s,used[r.atRole]).location) &&
       (!r.remembers || s.memories.some(m=>m.owner===p.id&&m.text===r.remembers)) &&

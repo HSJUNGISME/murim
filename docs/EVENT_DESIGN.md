@@ -79,3 +79,9 @@ repeatPolicy: once_world/once_character/once_pair/cooldown/repeatable. pair의 �
 AUD-01의 once_pair 오류는 개시자 actorId와 고정 역할을 함께 비교하도록 수정했다. 누락된 과거 actorId는 player로 해석한다. 재현/회귀 D14-16이 동일 쌍 차단·다른 쌍 허용을 검사한다. 다른 반복 정책과 기존 전용 사건을 변경하지 않는다.
 
 신규 dialogue_clinic/dialogue_lesson은 기존 다중 역할/Message/Clock/효과로 실행되는 문맥 서신이다. 대화 고유 TS 사건 분기를 추가하지 않는다. 고정5명의 옛 repeatable talk 정의는 저장 참조용으로 남기고 일반 대화 실행 경로에서 우회한다. 당소연 만남·압력·재회는 계속 우선 실행한다. 정본 원고 계약과2후속의 실제 비용은 [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)에 둔다.
+
+## P1.4C 조우·복합 과제
+
+공통 Condition/matches와 roleRule/bindRoles, weightedPick/no_event, 기존 절대 시간축/만료 우선 및 효과 원시 연산을 재사용한다. 복잡한 새 과제 계약은 SCENE_SYSTEM을 정본으로 둔다. 플레이어의 실제 이동/탐색/생업/전수·수련/등록 문답 완료가 발동점이며 메뉴 조회는 발동점이 아니다. 동시에1개·2일 간격·once_world3템플릿으로 초과 발생을 제한한다. NPC 자체17후보/기존 사건/서신은 유지한다.
+
+신규 정의3개는 약방 문짝/흔들린 발끝/길목 약속이다. Template/Instance/시도·완료 영수증/fact를 분리하고 단계마다 생존·위치·일정·기한·실제 비용·준비를 재검사한다. 조우마다 별도 TS 분기를 만들지 않는다. 독립 결말은 참가자/자원/조건에서 결정되며 원격 결과는 자동 인지가 아니다. 전용 캠페인 도메인을 이 새 Instance에 복사하지 않는다. 총38등록 정의와 서사20편 등의 서로 다른 집계는 CONTENT_GUIDELINES를 따른다.

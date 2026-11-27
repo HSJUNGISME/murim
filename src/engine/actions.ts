@@ -1,3 +1,6 @@
+import {sceneControlOffer,performSceneControl} from './gameMaster';
+import {encounterOffer,performEncounter} from './encounters';
+import {goalOffer,performGoal} from './goals';
 import {dialogueOffer,performDialogue,openDialogue} from './dialogue';
 import {campaignOffer,performCampaign,observeCampaignDialogue} from './campaign';
 import {recordWorldFact,transferAsset} from './effects';
@@ -29,6 +32,8 @@ const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
 export const definitions:Record<string,Definition>={
+  scene:{label:'상황 정리',target:'event',minutes:0},
+  encounter:{label:'상황에 응하다',target:'event',minutes:0},goal:{label:'개인 목표',target:'event',minutes:0},
   dialogue:{label:'대화 응답',target:'event',minutes:0},
   campaign:{label:'상황에 응하다',target:'event',minutes:0},
   story:{label:'사연에 참여',target:'event',minutes:60},trial:{label:'입문 시험에 응하다',target:'event',minutes:1440},
@@ -58,6 +63,9 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
   else if(def.target==='event'){
     if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
+    else if(action==='scene')return sceneControlOffer(s,target);
+    else if(action==='encounter')return encounterOffer(s,target);
+    else if(action==='goal')return goalOffer(s,target);
     else if(action==='dialogue')return dialogueOffer(s,target);
     else if(action==='campaign')return campaignOffer(s,target);
     else if(action==='story'){
@@ -165,6 +173,10 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     if(options.prepaid)p.money+=options.prepaid;
     finish(Math.min(q.minutes,60));
     return '';
+  }
+  if(q.action==='scene')return performSceneControl(s,cmd);
+  if(q.action==='encounter'||q.action==='goal'){
+    const error=q.action==='encounter'?performEncounter(s,cmd):performGoal(s,cmd);if(error)return error;finish(q.minutes);return '';
   }
   if(q.action==='dialogue'){
     const error=performDialogue(s,cmd);if(error)return error;finish(q.minutes);return '';

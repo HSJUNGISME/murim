@@ -4,7 +4,7 @@ import {campaignHere,campaignOffer,campaignResultKnown,canInquire} from './campa
 
 const names={free:'자유 행동',dialogue:'대화',encounter:'조우',challenge:'복합 과제',conflict:'충돌',long_activity:'장기 활동'};
 /** Read-only selection. Never cast, roll, initialize, discover or consume an opportunity here. */
-export function selectGameMaster(s:State){
+function campaignScene(s:State){
  if(!s.player.alive||s.player.hp<=0||s.activity)return null;
  const c=s.campaign;
  if(c?.dismissed&&!c.focus)return null;
@@ -41,3 +41,61 @@ export function selectGameMaster(s:State){
   check:known&&c?.outcome?({critical_success:'대성공',success:'성공',partial:'부분 성공',failure:'실패',critical_failure:'대실패',refused:'거절'}[c.outcome]):undefined,
   clues:known?Object.entries(c!.clues).filter(([,id])=>s.claims.some(f=>f.factId===id)).map(([key,id])=>({id,label:key==='invoice'?'두 장의 인수증':key==='wages'?'품삯과 인수 조건':'멈춘 약재 운송'})):[],options};
 }
+
+// Providers share presentation and timing rules; each domain retains its own canonical state.
+import {selectEncounterScene} from './encounters';
+import {selectDialogue} from './dialogue';
+import {quote,type Offer} from './actions';
+import {availableStorylets} from './events';
+import {stories} from './correspondence';
+import {travelling} from './autonomy';
+import type {Command} from './game';
+export type GMScene={id:string;source:'campaign'|'encounter'|'dialogue'|'request'|'message'|'activity';title:string;type:string;text:string;focused:boolean;participant?:string;deadline:number|null;check?:string;clues:{id:string;label:string}[];options:(Offer&{intent?:string;approach:string;risk?:string;effect?:string})[]};
+const decorate=(q:Offer,approach='선택')=>({...q,approach,intent:q.detail,risk:''});
+function allowedFact(s:State,id:string){return !s.eventSystem.encounters.dismissed.includes(id)&&(s.eventSystem.encounters.deferred[id]??0)<=s.now}
+export function sceneControlOffer(s:State,target?:string):Offer{
+ const [op,id]=target?.split(':')??[];return {action:'scene',target,label:op==='defer'?'하루 뒤 다시 생각한다':'이 소식을 읽고 내 일로 돌아간다',minutes:0,fee:0,detail:'세계의 시간과 기한은 멈추지 않는다.',reason:['dismiss','defer'].includes(op)&&s.claims.some(c=>c.factId===id)?'':'알고 있는 소식만 정리할 수 있습니다.'};
+}
+export function performSceneControl(s:State,cmd:Command):string{
+ const q=sceneControlOffer(s,cmd.target);if(q.reason)return q.reason;
+ const [op,id]=cmd.target!.split(':');const m=s.eventSystem.encounters;
+ if(op==='defer')m.deferred[id]=s.now+1440;else if(!m.dismissed.includes(id))m.dismissed.push(id);
+ return '';
+}
+export function selectSceneCandidates(s:State):{priority:number;scene:GMScene}[]{
+ if(!s.player.alive||s.player.hp<=0||s.activity)return [];
+ const candidates:{priority:number;scene:GMScene}[]=[];
+ const add=(priority:number,scene:GMScene|null)=>{if(scene)candidates.push({priority,scene})};
+ const d=selectDialogue(s);
+ if(d)add(120,{id:'dialogue',source:'dialogue',title:'대화 · '+d.speaker,type:'대화',text:d.speech,focused:true,participant:d.speaker,deadline:null,clues:[],options:[...d.topics,...d.options].map(q=>decorate(q,'대화'))});
+ const c=campaignScene(s);
+ if(c)add(c.focused?110:s.campaign?.runId||s.campaign?.resultFact?85:30,{...c,id:'campaign',source:'campaign'});
+ const e=selectEncounterScene(s);
+ if(e)add(e.focused?115:60,{...e,id:e.instanceId,source:'encounter'});
+ const request=s.facts.find(f=>f.kind==='request');
+ if(request&&s.claims.some(c=>c.factId===request.id)&&s.request==='open'&&s.now<request.at+7*1440&&!s.facts.some(f=>f.deaths?.includes('tang_soyeon')&&s.claims.some(c=>c.factId===f.id))&&!s.eventSystem.jobs.some(j=>['item','decline'].includes(j.kind))){
+  const choices=availableStorylets(s);if(choices.length)add(80,{id:request.id,source:'request',title:'당소연의 부탁',type:'대화와 돌봄',text:'전해 받은 약초 부탁에 응답하거나 내 일을 이어갈 수 있다.',focused:false,deadline:request.at+7*1440,clues:[],options:choices.map(c=>decorate(quote(s,'player',c.action),'응답'))});
+ }
+ const known=new Set(s.claims.map(c=>c.factId));
+ const runs=s.eventSystem.runs.filter(r=>!stories.find(t=>t.id===r.story)?.context?.includes('campaign'));
+ for(const r of runs){
+  const message=[...r.messages].reverse().find(m=>m.to==='player'&&m.status==='delivered'&&known.has(m.factId));
+  if(!message||!allowedFact(s,message.factId)||s.now-message.at>3*1440)continue;
+  const template=stories.find(t=>t.id===r.story)!;if(template.intent&&s.now>=r.deadline)continue;
+  const from=s.npcs[message.from],options:GMScene['options']=[];
+  if(from?.alive&&from.hp>0&&from.location===s.player.location&&!travelling(s,from.id)){
+   if(template.intent)for(const action of ['gift','decline_aid'])options.push(decorate(quote(s,'player',action,from.id),'부탁에 응답'));
+   else options.push(decorate(quote(s,'player','talk',from.id),'답신 뒤 대화'));
+  }
+  for(const op of ['defer','dismiss'])options.push(decorate(sceneControlOffer(s,op+':'+message.factId)));
+  add(template.intent?75:40,{id:message.factId,source:'message',title:template.title,type:template.intent?'부탁':'서신 뒤의 상황',text:s.claims.find(c=>c.factId===message.factId)!.text,focused:false,participant:from?.name,deadline:template.intent?r.deadline:null,clues:[],options});
+ }
+ const activity=[...s.facts].reverse().find(f=>known.has(f.id)&&allowedFact(s,f.id)&&s.now-f.at<1440&&f.actorIds?.some(id=>id!=='player')&&['travel','hostile','spar'].includes(f.kind)&&f.text!==s.lastResult);
+ if(activity){
+  const actor=activity.actorIds?.map(id=>s.npcs[id]).find(p=>p?.alive&&p.hp>0&&p.location===s.player.location&&!travelling(s,p.id));
+  if(actor)add(10,{id:activity.id,source:'activity',title:'그 뒤에 남은 사람',type:'인지한 활동',text:activity.text,focused:false,participant:actor.name,deadline:null,clues:[],options:[decorate(quote(s,'player','talk',actor.id),'후속 대화'),decorate(sceneControlOffer(s,'dismiss:'+activity.id))]});
+ }
+ return candidates.sort((a,b)=>b.priority-a.priority||(a.scene.id<b.scene.id?-1:a.scene.id>b.scene.id?1:0));
+}
+/** Pure provider selection. No world mutation, casting or RNG on read. */
+export function selectGameMaster(s:State){return selectSceneCandidates(s)[0]?.scene??null}
