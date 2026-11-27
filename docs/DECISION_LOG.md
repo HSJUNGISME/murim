@@ -175,3 +175,15 @@ Q03(HP0)/Q05(성장)의 미확정 관계와 기존 P1 전체 검수는 유지한
 | ASSET-02 | CONFIRMED | 아트/UI 정합성·공개 웹게임 사용 및 Public GitHub 재배포 허용·필요한 가공 권리·출처/제작자/라이선스·용량/성능 확인. 사용 에셋 통합 관리 | ASSET_REGISTRY를 정본으로 사용. 기존 고지 유지, 프로젝트 전체 라이선스 임의 추가 금지 유지 |
 
 기존 ‘NPC 최종 원고 및 초상 미확정’ 이력은 보존하되, ART DIRECTION Branch에서 이미 확정한 고유 외형에는 ART-01이 우선한다. 이번 문서 작업에서 개별 초상이나 외형을 새로 확정하지 않는다. 관련 검증은 IMPLEMENTATION_STATUS의 ASSET-V01~04에 기록한다.
+
+## P1.4D 콘텐츠·무학·시각 방향 (2026-11-27)
+
+| ID | 결정 상태 / 설정 상태 | 근거·내용 | 정본/검증 |
+|---|---|---|---|
+| P14D-01 | CONFIRMED | 사용자 첨부 명세. 기존 캠페인/엔진 유지·선택적 서사·고유5인/가변15·14편 이상/총34·12무공, 기존192/33 의미 보존 | PROTOTYPE_CONTENT/CONTENT_GUIDELINES/C15 |
+| P14D-02 | CONFIRMED / CANON(방향) | 사용자 확정 TRPG×CCG×WUXIA. 무공세트/초식카드·도감/편성·합·Contextual Hand 우선검토·무작위 드로우 모순 회피·D20/경지·독립 NPC·실제 후속. 카드팩/중복강화 기본구조 배제 | CARD_COMBAT_SYSTEM/MARTIAL_ARTS_SYSTEM, 실제 구현PLANNED/P2.2A~F |
+| P14D-03 | CONFIRMED / CANON(방향) | 사용자 ART DIRECTION v1.0. Cinematic Lo-fi Pixel Art·사실적 비례·Mature Character Design·Neo-noir/Retro·현대 에디토리얼·텍스트 중심/Pretendard. 확정 개별 디자인 우선 | ART_DIRECTION/CHARACTER_DESIGN_BIBLE. 팔레트/미확인 외형DRAFT |
+| P14D-04 | DRAFT | 사천의 균열 후속4편/개인5/무협5의 새 원고·과거 회고·목표/계보·16/24/32/40일 세계 개시와6일 기한·비용/수치·2추가 전수 조건 | 실제 실행은IMPLEMENTED여도 새 설정은CANON이 아님 |
+| P14D-05 | CONFIRMED | 설정DRAFT/REVIEW/CANON/DEPRECATED와 구현/검증 상태 분리. 기존 에셋 정책과 루트REGISTRY 정본 유지 | PROJECT_SPEC/CONTENT_GUIDELINES/ASSET_GUIDELINES |
+
+P14A-04의 캠페인 세부 DRAFT·ART-01의 개별 디자인 우선·ASSET-01~02는 그대로 유지한다. 기존 Q03/Q05를 확정 변경하지 않는다. 세부 카드 공식/카드 수/비용/덱/드로우/상성은 DRAFT, 상세 전투·생애·조직/지역·AI/배포는 이번 구현에서 제외한다.

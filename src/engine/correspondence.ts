@@ -60,7 +60,7 @@ export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:str
   function bind(index:number, used:Bindings):Bindings|null {
     if (index === roles.length) return used;
     const r=roles[index];
-    const candidates=people.filter(p => active(p) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
+    const candidates=people.filter(p => active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
       !Object.values(used).includes(p.id) && (!r.person || p.id===r.person) &&
       (!r.location || p.location===r.location) && (!r.atRole || p.location===person(s,used[r.atRole]).location) &&
       (!r.remembers || s.memories.some(m=>m.owner===p.id&&m.text===r.remembers)) &&

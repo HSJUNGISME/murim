@@ -26,3 +26,5 @@ button{border:1px solid var(--line);border-radius:0;background:transparent;color
 
 .personal-goals, .other-scenes { border-top:1px solid var(--line,#39372f); margin:1.25rem 0; padding:.9rem 0; }
 .personal-goals summary, .other-scenes summary { cursor:pointer; color:var(--accent); font-size:.9rem; }
+
+.scene-artwork{margin:12px 0}.scene-artwork img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}

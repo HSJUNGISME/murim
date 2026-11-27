@@ -42,3 +42,7 @@
 현재 게임에 포함된 외부 에셋은 **폰트 1종**, 해당 바이너리 1개·라이선스 고지 1개다. 외부 이미지·아이콘·텍스처·애니메이션·BGM·효과음은 각각 0종이다. 새 도입은 0종이다.
 
 사천 지도는 [Atlas.tsx](src/ui/Atlas.tsx)의 저장소 자체 SVG 구성이다. 武林 로고 serif와 시스템 폴백 서체는 사용자 환경에서 렌더링하며 폰트 파일을 동봉하지 않는다. 검수 PNG는 게임 화면 증거로, 런타임 그래픽 에셋이나 ART DIRECTION의 확정 초상으로 집계하지 않는다. 대화 속 생성 이미지의 다운로드·도입·권리 검증은 이번 작업에 포함하지 않는다.
+
+## P1.4D 연결 결과 (2026-11-27)
+
+시각 방향은 [ART_DIRECTION](docs/ART_DIRECTION.md), 인물별 초기 콘셉트와 최종 외형 미확인은 [CHARACTER_DESIGN_BIBLE](docs/CHARACTER_DESIGN_BIBLE.md), 메타데이터/실제 장면 표시/fallback은 [ASSET_GUIDELINES](docs/ASSET_GUIDELINES.md)가 관리한다. 이 문서의 선정/권리 정본과 기존 승인 정책은 유지한다. 추가 외부 에셋0, 등록 이미지0이며 기존 Pretendard 파일·OFL은 보존했다. 이미지404 검증은 테스트 manifest fixture로 실제 사용/권리 확인된 에셋에 포함하지 않는다. 현재 약2MB 폰트와735kB 이상JS의 로딩 비용은 IMPLEMENTATION_STATUS에 기록하며 저속망/실기기 성능은 미검증이다.

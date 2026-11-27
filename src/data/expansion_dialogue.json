@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "story_fracture_echo",
+    "speaker": "seo_yeon",
+    "label": "두 번 묶인 매듭에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "fracture_echo"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“끈은 한 번만 묶었다는데 자국은 둘이에요. 누가 거짓말했는지부터 정하면, 다음 짐은 아무도 안 들겠죠.” 서연이 끈을 손바닥 위에 놓았다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_echo",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“지난번에 누구 몫으로 끝났는지 기억해요. 다음에는 그 사람이 또 내야 한다고 생각하지는 않아요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“끈은 한 번만 묶었다는데 자국은 둘이에요. 누가 거짓말했는지부터 정하면, 다음 짐은 아무도 안 들겠죠.” 서연이 끈을 손바닥 위에 놓았다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“같은 일을 기억해도 맡았던 무게는 달라요. 제 말만 듣고 다른 사람 몫까지 정하지는 마세요.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“같은 일을 기억해도 맡았던 무게는 달라요. 제 말만 듣고 다른 사람 몫까지 정하지는 마세요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_echo",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“지난번에 누구 몫으로 끝났는지 기억해요. 다음에는 그 사람이 또 내야 한다고 생각하지는 않아요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_echo"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:fracture_echo"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_fracture_lesson",
+    "speaker": "qing_mu",
+    "label": "칼집 없는 가르침에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "fracture_lesson"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“검을 가르칠 때는 내일을 말하기 쉽지. 오늘 쉬지 못한 이에게 그 내일을 빌리는 것은 아닌지 보아야 한다.” 청무가 손바닥으로 빈 계단을 쓸었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_lesson",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때 묻던 사람과 지금 답하는 사람이 같으리라 장담할 수 없지. 그래서 다음 수업이 있는 것이네.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 문답을 할 뜻이 없네. 앞서 나눈 말부터 생각해 보게.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“검을 가르칠 때는 내일을 말하기 쉽지. 오늘 쉬지 못한 이에게 그 내일을 빌리는 것은 아닌지 보아야 한다.” 청무가 손바닥으로 빈 계단을 쓸었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“제자가 틀렸다면 먼저 무엇을 보았는지 묻게. 규율이 대신 보아 주지는 않는다.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“제자가 틀렸다면 먼저 무엇을 보았는지 묻게. 규율이 대신 보아 주지는 않는다.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_lesson",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때 묻던 사람과 지금 답하는 사람이 같으리라 장담할 수 없지. 그래서 다음 수업이 있는 것이네.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_lesson"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:fracture_lesson"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_fracture_ring",
+    "speaker": "jin_mugyeol",
+    "label": "빈 마당의 차례에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "fracture_ring"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“짐을 나르는 순서를 검으로 정하자더군. 내가 지면 내 짐은 들지. 남의 짐까지 걸었는지는 먼저 물어야겠어.” 진무결이 검집을 굴렸다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_ring",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“지난 마당에선 서로 뭘 걸었는지부터 확인했지. 다시 만날 땐 그 선부터 기억하고 싶어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 여기까지만 하지. 전에 한 말도 아직 남아 있으니.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“짐을 나르는 순서를 검으로 정하자더군. 내가 지면 내 짐은 들지. 남의 짐까지 걸었는지는 먼저 물어야겠어.” 진무결이 검집을 굴렸다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“겨루자는 말과 따르라는 말은 다르지. 한 마당에 섞어 두면 칼이 말보다 게을러져.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“겨루자는 말과 따르라는 말은 다르지. 한 마당에 섞어 두면 칼이 말보다 게을러져.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_ring",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“지난 마당에선 서로 뭘 걸었는지부터 확인했지. 다시 만날 땐 그 선부터 기억하고 싶어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_ring"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:fracture_ring"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_fracture_dawn",
+    "label": "각자의 강호에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "fracture_dawn",
+        "role": "principal"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“이름을 빌리면 약은 빨리 나와요. 그런데 잘못됐을 때 누가 대답할지는 늦게 정해지죠.” 문턱에서 신을 고쳐 신으며 말을 이었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_dawn",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 약속이 제 다음 선택까지 대신하지는 않아요. 그래도 누가 곁에 있었는지는 기억해요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“이름을 빌리면 약은 빨리 나와요. 그런데 잘못됐을 때 누가 대답할지는 늦게 정해지죠.” 당소연이 문턱에서 신을 고쳐 신었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“가문을 대신해서 말할 수는 없어요. 제가 맡을 수 있는 사람부터 정하고 싶어요.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“가문을 대신해서 말할 수는 없어요. 제가 맡을 수 있는 사람부터 정하고 싶어요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_dawn",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 약속이 제 다음 선택까지 대신하지는 않아요. 그래도 누가 곁에 있었는지는 기억해요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "fracture_dawn"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:fracture_dawn"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_tang_after",
+    "speaker": "tang_soyeon",
+    "label": "손에 남은 약향에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "tang_after"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“어느 쪽을 택하든 아침엔 약장을 열어야 하더군요.” 당소연이 빈 그릇을 뒤집었다. “자유는 할 일이 없어지는 줄 알았는데.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "tang_after",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때도 제 대답을 대신하지 않았죠. 그래서 오늘은 다른 대답을 꺼내도 될 것 같아요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“어느 쪽을 택하든 아침엔 약장을 열어야 하더군요.” 당소연이 빈 그릇을 뒤집었다. “자유는 할 일이 없어지는 줄 알았는데.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“지난 일에 감사할 수도 있고, 다음 부탁은 거절할 수도 있겠죠. 둘 다 제 마음이면 좋겠어요.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“지난 일에 감사할 수도 있고, 다음 부탁은 거절할 수도 있겠죠. 둘 다 제 마음이면 좋겠어요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "tang_after",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때도 제 대답을 대신하지 않았죠. 그래서 오늘은 다른 대답을 꺼내도 될 것 같아요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "tang_after"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:tang_after"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_qing_legacy",
+    "speaker": "qing_mu",
+    "label": "남겨 둘 빈자리에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "qing_legacy"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“내가 아는 것을 모두 말하면 제자는 무엇을 묻겠는가.” 청무가 말끝을 접었다. 기다리는 동안 바람에 옷자락만 움직였다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "qing_legacy",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“빈 계단을 아직 남겨 두었네. 그날 걷던 발은 오늘도 자기 보폭을 찾아야 하니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 문답을 할 뜻이 없네. 앞서 나눈 말부터 생각해 보게.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“내가 아는 것을 모두 말하면 제자는 무엇을 묻겠는가.” 청무가 말끝을 접었다. 기다리는 동안 바람에 옷자락만 움직였다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“배운 사람이 다시 말할 때까지 기다리는 것도 가르침일세. 내 답이 늦어진다고 빈자리를 부끄러워할 일은 아니지.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“배운 사람이 다시 말할 때까지 기다리는 것도 가르침일세. 내 답이 늦어진다고 빈자리를 부끄러워할 일은 아니지.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "qing_legacy",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“빈 계단을 아직 남겨 두었네. 그날 걷던 발은 오늘도 자기 보폭을 찾아야 하니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "qing_legacy"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:qing_legacy"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_jin_reason",
+    "speaker": "jin_mugyeol",
+    "label": "검을 내려놓는 까닭에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "jin_reason"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“검을 놓으라면 하루쯤 놓겠지. 놓은 날도 나라고 할 수 있는지는 해 봐야 알고.” 진무결이 검집을 무릎 위에 얹었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "jin_reason",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 검집을 맡아 준 일은 기억해. 다음엔 검을 들고도 같은 약속을 지킬 수 있을지 봐야겠어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 여기까지만 하지. 전에 한 말도 아직 남아 있으니.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“검을 놓으라면 하루쯤 놓겠지. 놓은 날도 나라고 할 수 있는지는 해 봐야 알고.” 진무결이 검집을 무릎 위에 얹었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“사문의 이름이 내 핑계가 될까 봐 그게 더 싫어. 지켜야 할 이름과 숨을 곳은 다르잖아.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“사문의 이름이 내 핑계가 될까 봐 그게 더 싫어. 지켜야 할 이름과 숨을 곳은 다르잖아.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "jin_reason",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 검집을 맡아 준 일은 기억해. 다음엔 검을 들고도 같은 약속을 지킬 수 있을지 봐야겠어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "jin_reason"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:jin_reason"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_seo_choice",
+    "speaker": "seo_yeon",
+    "label": "돌아올 품삯에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "seo_choice"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“돈을 세다 보면 집에 갈 시간부터 빠져요. 계산을 잘한다고 칭찬받았는데, 요샌 뭘 빼먹었는지부터 봐요.” 서연이 빈 손가락을 접었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "seo_choice",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때 나눈 몫은 기억해요. 덕분에 쉬었든 말다툼으로 끝났든, 다음 일감을 받기 전에 한 번 더 묻게 됐으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“돈을 세다 보면 집에 갈 시간부터 빠져요. 계산을 잘한다고 칭찬받았는데, 요샌 뭘 빼먹었는지부터 봐요.” 서연이 빈 손가락을 접었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“쉬는 날을 누가 대신 벌어 주는 셈이면 오래 못 가죠. 덜 벌겠다는 말도 제 입으로 해야 해요.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“쉬는 날을 누가 대신 벌어 주는 셈이면 오래 못 가죠. 덜 벌겠다는 말도 제 입으로 해야 해요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "seo_choice",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그때 나눈 몫은 기억해요. 덕분에 쉬었든 말다툼으로 끝났든, 다음 일감을 받기 전에 한 번 더 묻게 됐으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "seo_choice"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:seo_choice"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_han_last",
+    "speaker": "han_seok",
+    "label": "등잔을 옮기는 손에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "han_last"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“등잔은 내 쪽에 놓여 있었지. 그래서 내가 더 잘 보는 줄 알았네.” 한석이 약장을 닫으며 고개를 들었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "han_last",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“등잔을 옮겼던 날도 기억하네. 누가 옳았는지보다 누가 다음에 다시 확인해 주느냐가 오래 남더군.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 일을 봐야겠네. 앞서 나눈 말까지 없었던 일로 하지는 말게.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“등잔은 내 쪽에 놓여 있었지. 그래서 내가 더 잘 보는 줄 알았네.” 한석이 약장을 닫으며 고개를 들었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“놓친 환자 이야기를 좋은 교훈으로 끝내고 싶지는 않네. 오늘 자네 손을 어디까지 믿을지부터 정해 보세.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“놓친 환자 이야기를 좋은 교훈으로 끝내고 싶지는 않네. 오늘 자네 손을 어디까지 믿을지부터 정해 보세.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "han_last",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“등잔을 옮겼던 날도 기억하네. 누가 옳았는지보다 누가 다음에 다시 확인해 주느냐가 오래 남더군.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "han_last"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:han_last"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_wuxia_stone",
+    "speaker": "qing_mu",
+    "label": "돌에 남지 않은 발자국에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "wuxia_stone"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“기연이라면 보이지 않던 길이 보이는 것부터겠지. 걷지 않았는데 걸은 척하게 해 주는 것은 아니네.” 청무가 젖은 신바닥을 보았다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_stone",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“돌은 그대로일세. 달라진 것이 있다면 다음 수련에서 확인하게. 좋은 말을 들은 것과 익힌 것은 다르네.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 문답을 할 뜻이 없네. 앞서 나눈 말부터 생각해 보게.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“기연이라면 보이지 않던 길이 보이는 것부터겠지. 걷지 않았는데 걸은 척하게 해 주는 것은 아니네.” 청무가 젖은 신바닥을 보았다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“남이 걸은 자국만 좇으면 그 사람의 발 크기까지 빌려야 하네. 자네 발은 어디 있나.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“남이 걸은 자국만 좇으면 그 사람의 발 크기까지 빌려야 하네. 자네 발은 어디 있나.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_stone",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“돌은 그대로일세. 달라진 것이 있다면 다음 수련에서 확인하게. 좋은 말을 들은 것과 익힌 것은 다르네.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_stone"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:wuxia_stone"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_wuxia_debate",
+    "speaker": "qing_mu",
+    "label": "칼날 밖의 문답에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "wuxia_debate"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“검이 곧으면 마음도 곧은가.” 청무가 묻고는 찻잔을 비스듬히 놓았다. “그렇다면 이 찻잔은 큰일이군.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_debate",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 대답이 지금도 맞는지 몸으로 확인했나. 틀렸다면 문답을 잘 간직한 셈일세.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 문답을 할 뜻이 없네. 앞서 나눈 말부터 생각해 보게.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“검이 곧으면 마음도 곧은가.” 청무가 묻고는 찻잔을 비스듬히 놓았다. “그렇다면 이 찻잔은 큰일이군.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“농담이지만 질문은 남겨 두게. 한 사람의 곧음을 다른 사람의 자세로 재단하지 말자는 것이지.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“농담이지만 질문은 남겨 두게. 한 사람의 곧음을 다른 사람의 자세로 재단하지 말자는 것이지.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_debate",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 대답이 지금도 맞는지 몸으로 확인했나. 틀렸다면 문답을 잘 간직한 셈일세.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_debate"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:wuxia_debate"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_wuxia_ring",
+    "speaker": "jin_mugyeol",
+    "label": "이름 없는 작은 대회에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "wuxia_ring"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“작은 대회라 상이 없어. 그게 제일 공평하다고 하니 아무도 좋아하지 않더군.” 진무결이 마당을 둘러봤다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_ring",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“다음에도 이름을 부를 사람은 생겼지. 승패만 기억하면 그 사람과 다시 겨루기엔 모자라겠어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 여기까지만 하지. 전에 한 말도 아직 남아 있으니.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“작은 대회라 상이 없어. 그게 제일 공평하다고 하니 아무도 좋아하지 않더군.” 진무결이 마당을 둘러봤다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“겨루다 물러날 권리는 먼저 정해야지. 이긴 뒤에 자비를 베풀었다고 말하면 늦어.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“겨루다 물러날 권리는 먼저 정해야지. 이긴 뒤에 자비를 베풀었다고 말하면 늦어.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_ring",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“다음에도 이름을 부를 사람은 생겼지. 승패만 기억하면 그 사람과 다시 겨루기엔 모자라겠어.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_ring"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:wuxia_ring"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_wuxia_escort",
+    "speaker": "seo_yeon",
+    "label": "돌아가는 길의 동행에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "wuxia_escort"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“표물은 내려놓으면 끝인데 몸은 그러질 못해요. 그래서 돌아가는 힘까지 남겨 놓아야 해요.” 서연이 어깨를 돌렸다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_escort",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“함께 걷던 마지막 길을 기억해요. 품삯을 다 써도 그때 누가 멈춰 줬는지는 남더군요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“표물은 내려놓으면 끝인데 몸은 그러질 못해요. 그래서 돌아가는 힘까지 남겨 놓아야 해요.” 서연이 어깨를 돌렸다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“멀리 갔다 온 척할 필요는 없죠. 성도 안에서 짐 하나 끝까지 맡는 데도 약속은 필요하니까.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“멀리 갔다 온 척할 필요는 없죠. 성도 안에서 짐 하나 끝까지 맡는 데도 약속은 필요하니까.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_escort",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“함께 걷던 마지막 길을 기억해요. 품삯을 다 써도 그때 누가 멈춰 줬는지는 남더군요.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_escort"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:wuxia_escort"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_wuxia_reunion",
+    "speaker": "tang_soyeon",
+    "label": "갚지 않아도 남는 이름에 관하여",
+    "when": [
+      {
+        "op": "scene_known",
+        "id": "wuxia_reunion"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“살려 줬다는 말은 제가 하기 어려워요. 그 사람은 그 뒤의 날들도 자기 힘으로 살았으니까.” 당소연이 찻잔을 씻었다.",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_reunion",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 각자 다르게 기억한다는 말이 좋았어요. 같은 빚으로 묶지 않아도 다시 찾아올 수 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "conflict"
+              }
+            ],
+            "text": "“오늘은 긴 이야기를 하고 싶지 않아요. 전에 한 말도 아직 남아 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "도움을 받았던 일을 기억하며 잠시 자리를 내주었다.\n“살려 줬다는 말은 제가 하기 어려워요. 그 사람은 그 뒤의 날들도 자기 힘으로 살았으니까.” 당소연이 찻잔을 씻었다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 말에 담긴 사정을 묻는다",
+            "intent": "상대의 입장을 듣는다",
+            "approach": "question",
+            "reply": "“돌려받을 게 있어야 다시 만나야 하는 건 아니겠죠. 갚았다는 말 뒤에 남는 인사를 듣고 싶어요.”",
+            "next": "meaning",
+            "effects": []
+          },
+          {
+            "id": "part",
+            "label": "오늘은 이만 인사한다",
+            "intent": "다른 삶을 이어간다",
+            "approach": "end",
+            "reply": "더 묻지 않고 인사를 건넸다. 상대는 하던 일을 이어갔다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "meaning",
+        "text": "“돌려받을 게 있어야 다시 만나야 하는 건 아니겠죠. 갚았다는 말 뒤에 남는 인사를 듣고 싶어요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_reunion",
+                "statuses": [
+                  "resolved"
+                ]
+              }
+            ],
+            "text": "“그날 각자 다르게 기억한다는 말이 좋았어요. 같은 빚으로 묶지 않아도 다시 찾아올 수 있으니까.”"
+          },
+          {
+            "when": [
+              {
+                "op": "episode",
+                "id": "wuxia_reunion"
+              }
+            ],
+            "text": "그날의 일은 앞서의 조건으로 마무리되지 않았다. 남은 약속을 대신 지어내지 않고 서로 나눈 말을 기억했다."
+          }
+        ],
+        "choices": [
+          {
+            "id": "look",
+            "label": "현장에서 직접 이야기를 이어간다",
+            "intent": "현재 조건에서 개입할 길을 확인한다",
+            "approach": "question",
+            "reply": "지금 만날 수 있는 사람과 현장의 사정을 살펴보기로 했다. 실제 개입은 다음 행동에서 선택한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "encounter",
+                "target": "discover:wuxia_reunion"
+              }
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "답을 정하지 않고 이야기를 마친다",
+            "intent": "판단을 유보한다",
+            "approach": "end",
+            "reply": "답을 대신 정하지 않았다. 대화가 끝나도 그 사람의 하루는 남아 있었다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  }
+]

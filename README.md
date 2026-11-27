@@ -2,7 +2,7 @@
 
 한국어 텍스트 기반 싱글 플레이 ABSOLUTE SANDBOX TRPG. 사천에서 인물의 행동과 인연이 실제 세계와 다른 인물의 미래에 영향을 준다. 핵심 독자는 20대 남성 무협 웹소설 독자이며 무료 공개 웹게임을 목표로 한다.
 
-통합 개발 명세는 v1.1이다. 현재 앱은 P1.3 기반·P1.4A 캠페인·P1.4B 맥락 대화·P1.4C 조우/과제/개인 목표를 가진 부분 시제품이며 package 버전은 0.1.0이다. 전체 P1 검수 완료와 실제 웹게임 공개는 후속 작업이다. 핵심 게임은 계정·서버·AI API 없이 로컬에서 실행한다.
+통합 개발 명세는 v1.1이다. 현재 앱은 P1.3 기반·P1.4A 캠페인·P1.4B 맥락 대화·P1.4C 조우/과제/개인 목표·P1.4D 14후속/12무공 설정를 가진 부분 시제품이며 package 버전은 0.1.0이다. 전체 P1 검수 완료와 실제 웹게임 공개는 후속 작업이다. 핵심 게임은 계정·서버·AI API 없이 로컬에서 실행한다.
 
 ## 실행과 검증
 
@@ -50,6 +50,8 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 | [LITERARY_REFERENCE](docs/LITERARY_REFERENCE.md) · [NARRATIVE_PATTERNS](docs/NARRATIVE_PATTERNS.md) · [DIALOGUE_GUIDELINES](docs/DIALOGUE_GUIDELINES.md) | 공개 문학 근거·독자 원고 패턴·인물 목소리 |
 | [GAME_DESIGN](docs/GAME_DESIGN.md) | 시작·장면·선택·기록·종료의 플레이 흐름 |
 | [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md) | Pretendard·UI V2·반응형·접근성 |
+| [MARTIAL_ARTS_SYSTEM](docs/MARTIAL_ARTS_SYSTEM.md) · [CARD_COMBAT_SYSTEM](docs/CARD_COMBAT_SYSTEM.md) | 12무공 설정/6전수와 향후 CCG 무학공방 |
+| [ART_DIRECTION](docs/ART_DIRECTION.md) · [CHARACTER_DESIGN_BIBLE](docs/CHARACTER_DESIGN_BIBLE.md) · [ASSET_GUIDELINES](docs/ASSET_GUIDELINES.md) | 시각 방향·인물 디자인 확인 상태·이미지 연결/fallback |
 | [ASSET_REGISTRY](ASSET_REGISTRY.md) | ART DIRECTION 우선순위·외부 에셋 출처/권리·고지·용량/성능 |
 | [DATA_SCHEMA](docs/DATA_SCHEMA.md) | 실제 타입·Zod·저장·이관과 목표 데이터 |
 | [ACCEPTANCE_TESTS](docs/ACCEPTANCE_TESTS.md) | 구현 완료 판단 기준·검수 ID |
@@ -66,3 +68,5 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 최초 프롬프트는 [개발 이력](prompts/01_INITIAL_DEVELOPMENT.md)으로, 기존 명세·로드맵·진행 기록은 [보관 문서](docs/archive/)로 남긴다. 현재 규칙은 위 정본을 따른다.
 
 개인 Public 저장소는 [HSJUNGISME/murim](https://github.com/HSJUNGISME/murim)이다. 프로젝트 전용 인증과 noreply 작성자 정보를 유지한다. 민감정보 검사·의미 있는 commit·HEAD 대조를 거쳐 동기화하며 배포 연결은 별도 작업이다. Pretendard 고지는 [OFL](public/fonts/OFL.txt)에 있다.
+
+P1.4D에서는 현재 거점의 자유 행동→사연 또는 알려진 다른 기회에서 새 이야기를 찾는다. 청성은 남겨 둘 빈자리에서 가르침과 실제 심법 전수, 성도는 검을 내려놓는 까닭/돌아올 품삯과 동행·생업, 기존 인수 갈등 뒤에는 두 번 묶인 매듭으로 이어진다. 인물이 바쁘면 실제 시간이 지난 뒤 다시 만날 수 있다. 무공12종 중6종은 설정 전용이며 미개방 표시를 따른다. 상세 카드 전투와 새 이미지는 아직 없다.

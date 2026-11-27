@@ -1,6 +1,6 @@
 import {publicText} from './publicText';
 import type {State,Command} from './game';
-import {dialogueTopics,type DialogueCondition,type DialogueTopic} from './dialogueContent';
+import {allDialogueTopics as dialogueTopics,type DialogueCondition,type DialogueTopic} from './dialogueContent';
 import {quote,performAction,type Offer} from './actions';
 import {travelling} from './autonomy';
 import {getTrust,changeTrust,learnFact,recordWorldFact,informPlayer} from './effects';
@@ -12,6 +12,8 @@ function shared(s:State,id:string,kind?:string){return s.facts.filter(f=>(!kind|
 export function dialogueMatches(s:State,id:string,c:DialogueCondition):boolean{
  const p=s.npcs[id];if(!p)return false;
  switch(c.op){
+  case 'scene_known':return s.eventSystem.encounters.episodes.some(i=>i.template===c.id&&(!c.role||i.bindings[c.role]===id)&&s.claims.some(f=>f.factId===i.sign)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===i.sign));
+  case 'episode':return [...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].some(i=>i.template===c.id&&(!c.statuses||c.statuses.includes(i.status))&&!!i.result&&s.claims.some(f=>f.factId===i.result)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===i.result));
   case 'affiliation':return p.affiliation.includes(c.includes);
   case 'profession':return p.profession.includes(c.includes);
   case 'value':return !!p.profile?.values.some(v=>v===c.value);

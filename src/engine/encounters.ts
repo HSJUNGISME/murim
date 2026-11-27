@@ -1,7 +1,7 @@
 import type {Command,State} from './game';
 import type {Offer} from './actions';
 import {quote,performAction} from './actions';
-import {encounters,type EncounterTemplate,type SceneEffect} from './encounterContent';
+import {encounters,expansionEncounters,allEncounters,type EncounterTemplate,type SceneEffect} from './encounterContent';
 import {matches} from './eventConditions';
 import {bindRoles} from './correspondence';
 import {weightedPick} from './events';
@@ -12,11 +12,16 @@ import {recordWorldFact,informPlayer,learnFact,transferAsset,changeTrust,getTrus
 type Instance=State['eventSystem']['encounters']['instances'][number];
 type Step=EncounterTemplate['steps'][number];
 const byId=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
-const catalog=(i:Instance)=>encounters.find(t=>t.id===i.template)!;
+const instances=(s:State)=>[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes];
+const catalog=(i:Instance)=>allEncounters().find(t=>t.id===i.template)!;
 const known=(s:State,id:string)=>s.claims.some(c=>c.factId===id);
-function fill(s:State,i:Instance,text:string){return text.replace(/\{([a-z_]+)\}/g,(_,r:string)=>byId(s,i.bindings[r]??r)?.name??'')}
-function available(s:State,i:Instance,away?:string){return Object.values(i.bindings).every(id=>{
- const p=byId(s,id);return p?.alive&&p.hp>0&&p.location===i.location&&!travelling(s,id)&&away!==id&&!s.autonomy?.schedules[id]?.task;
+function fill(s:State,i:Instance,text:string){return text.replace(/\{([a-z_]+)\}(으로|로|은|는|이|가|을|를|과|와)?/g,(_,r:string,particle?:string)=>{
+ const name=byId(s,i.bindings[r]??r)?.name??'';if(!particle||!name)return name;
+ const last=name.charCodeAt(name.length-1)-0xac00,final=last>=0&&last<=11171?last%28:0;
+ const pair=['은는','이가','을를','과와'].find(p=>p.includes(particle));return name+(pair?pair[final?0:1]:final&&final!==8?'으로':'로');
+})}
+function available(s:State,i:Instance,away?:string,allowRoutine=false){return Object.values(i.bindings).every(id=>{
+ const p=byId(s,id);return p?.alive&&p.hp>0&&p.location===i.location&&!travelling(s,id)&&away!==id&&(allowRoutine||!s.autonomy?.schedules[id]?.task);
 })}
 function affordable(s:State,i:Instance,effects:SceneEffect[]){
  const balances=new Map<string,number>();
@@ -36,7 +41,8 @@ function apply(s:State,i:Instance,effects:SceneEffect[]){
    if(to==='sink')byId(s,from)[e.resource]-=e.amount;else transferAsset(s,from,to,e.resource,e.amount);
   }else if(e.op==='relation')changeTrust(s,i.bindings[e.who]??e.who,e.amount,i.bindings[e.toward]??e.toward);
   else {const p=byId(s,i.bindings[e.who]??e.who);if(!p?.alive||p.hp<=0)continue;
-   if(e.op==='health')p.hp=Math.max(1,Math.min(100,p.hp+e.amount));
+   if(e.op==='purpose'){p.goal=e.goal;if(e.profession)p.profession=e.profession;if(p.profile){p.profile.longGoal=e.goal;p.profile.shortGoal=e.motive}}
+   else if(e.op==='health')p.hp=Math.max(1,Math.min(100,p.hp+e.amount));
    else if(p.profile)p.profile.fatigue=Math.max(0,Math.min(100,p.profile.fatigue+e.amount));
   }
  }
@@ -68,13 +74,29 @@ export function observeEncounters(s:State,cmd:Command){
  const previous=s.lastResult;apply(s,i,t.onStart);
  const sign=emit(s,i,'encounter_sign',t.sign,true,i.source?[i.source]:[]);i.sign=sign.id;es.instances.push(i);s.lastResult=previous;
 }
-export function nextEncounter(s:State){return s.eventSystem.encounters.instances.reduce((n,i)=>i.status==='active'?Math.min(n,i.deadline):n,Infinity)}
+function untold(s:State,t:EncounterTemplate){return !instances(s).some(i=>i.template===t.id)&&!s.eventSystem.encounters.retired.includes(t.id)}
+function startEpisode(s:State,t:EncounterTemplate,bindings:Record<string,string>,visible:boolean){
+ const i:Instance={id:'scene-'+s.nextId++,template:t.id,bindings,location:t.followPrincipal?byId(s,bindings.principal).location:t.location,started:s.now,deadline:s.now+t.duration,sign:'',status:'active',progress:0,clues:{},done:[],attempts:[],intent:null,snoozedUntil:0,hidden:!visible,participation:'offered'};
+ if(!available(s,i)||!affordable(s,i,t.onStart))return null;
+ const predecessor=t.conditions.filter(c=>c.op==='episode').map(c=>instances(s).find(j=>j.template===c.id)?.result).find(Boolean)??(t.category==='campaign'?s.campaign?.resultFact:undefined);
+ if(predecessor)i.source=predecessor;
+ apply(s,i,t.onStart);const prior=s.lastResult;i.sign=emit(s,i,'encounter_sign',t.sign,visible,i.source?[i.source]:[],undefined,false).id;s.lastResult=prior;
+ s.eventSystem.encounters.episodes.push(i);return i;
+}
+/** World fronts share the existing scheduler. Inaccessible casts are retired, never resurrected. */
+function openFronts(s:State,away?:string){for(const t of expansionEncounters){
+ if(!t.worldAt||s.now<t.worldAt||!untold(s,t))continue;
+ const bindings=bindRoles(s,t.roles,0);
+ if(!bindings||!t.conditions.every(c=>matches(s,bindings.principal,c))||!startEpisode(s,t,bindings,away!=='player'&&s.player.location===(t.followPrincipal?byId(s,bindings.principal).location:t.location)))s.eventSystem.encounters.retired.push(t.id);
+}}
+export function nextEncounter(s:State){return Math.min(instances(s).reduce((n,i)=>i.status==='active'?Math.min(n,i.deadline):n,Infinity),...expansionEncounters.filter(t=>t.worldAt&&untold(s,t)).map(t=>Math.max(s.now,t.worldAt!)))}
 export function processEncounters(s:State,away?:string){
+ openFronts(s,away);
  const es=s.eventSystem.encounters;
- for(const i of es.instances){
+ for(const i of instances(s)){
   if(i.status!=='active')continue;
-  const t=catalog(i),valid=available(s,i,away),expired=s.now>=i.deadline;
-  if(!expired&&valid)continue;
+  const t=catalog(i),valid=available(s,i,away,!!t.category),expired=s.now>=i.deadline;
+ if(!expired&&valid)continue;
   const actor=i.bindings[t.independent.role];
   const canResolve=expired&&valid&&matches(s,actor,t.independent.conditions[0]??{op:'alive',who:'role'})&&t.independent.conditions.every(c=>matches(s,actor,c))&&affordable(s,i,t.independent.effects);
   if(canResolve){apply(s,i,t.independent.effects);i.progress=t.goal;i.status='resolved'}
@@ -99,9 +121,20 @@ function preparation(s:State,i:Instance,step:Step){
  const gifts=s.facts.filter(f=>f.kind==='gift'&&f.actorIds?.includes('player')&&f.actorIds.includes(i.bindings[step.role])).length;
  return [step.id,a,s.player.realm,gifts,step.check?.skill==='medicine'?s.player.medicine:0,...i.done.slice().sort(),...Object.keys(i.clues).sort()].join('|');
 }
-function parse(s:State,target?:string){const [id,choice]=target?.split(':')??[];return {i:s.eventSystem.encounters.instances.find(i=>i.id===id),choice}}
+function parse(s:State,target?:string){const [id,choice]=target?.split(':')??[];return {i:instances(s).find(i=>i.id===id),choice}}
 export function encounterOffer(s:State,target?:string):Offer{
  const q:Offer={action:'encounter',target,label:'상황에 응하다',minutes:0,fee:0,detail:'',reason:''};
+ if(target?.startsWith('discover:')){
+  const t=expansionEncounters.find(t=>t.id===target.slice(9));const bindings=t&&bindRoles(s,t.roles,0);
+  q.label=t?.discovery??'주변을 살핀다';q.minutes=15;
+  const existing=instances(s).find(i=>i.template===t?.id);
+  if(existing&&!known(s,existing.sign)){
+   if(s.player.location!==existing.location||!Object.values(existing.bindings).some(id=>s.npcs[id]?.alive&&s.npcs[id].hp>0&&s.npcs[id].location===s.player.location&&!travelling(s,id)&&!s.autonomy?.schedules[id]?.task&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===existing.sign)))q.reason='지금 현장의 사정을 전해 줄 사람이 없습니다.';
+   return q;
+  }
+  if(!t||!untold(s,t)||!bindings||s.player.location!==(t.followPrincipal?byId(s,bindings.principal).location:t.location)||!t.conditions.every(c=>matches(s,bindings.principal,c.op==='episode'?{...c,scope:'known'}:c))||s.eventSystem.encounters.episodes.some(i=>i.status==='active'&&!i.hidden))q.reason='지금 이 기회를 확인할 수 없습니다.';
+  return q;
+ }
  const {i,choice}=parse(s,target);if(!i||!known(s,i.sign)){q.reason='알고 있는 조우가 아닙니다.';return q}
  if(['resume','leave','defer','decline','finish_scene'].includes(choice)){
   q.label=({resume:'이 상황으로 돌아간다',leave:'자리를 떠나 내 일을 한다',defer:'하루 뒤 다시 살펴본다',decline:'이번 일은 맡지 않겠다고 말한다',finish_scene:'이야기를 마치고 다음 일을 한다'} as Record<string,string>)[choice];q.minutes=choice==='decline'?15:0;
@@ -123,7 +156,7 @@ export function encounterOffer(s:State,target?:string):Offer{
  }
  const step=t.steps.find(st=>st.id===choice);
  if(!step){q.reason='선택할 수 없는 접근입니다.';return q}
- q.label=step.label;q.minutes=step.minutes;q.fee=step.fee;q.detail=step.approach+' · '+step.effect+(step.herbs?' · 약초 '+step.herbs+'묶음':'');
+ q.label=step.label;q.minutes=step.minutes;q.fee=step.fee+(step.result?.effects.filter(e=>e.op==='asset'&&e.from==='player'&&e.resource==='money').reduce((n,e)=>n+(e.op==='asset'?e.amount:0),0)??0);q.detail=step.approach+' · '+step.effect+(step.herbs?' · 약초 '+step.herbs+'묶음':'')+(step.result?.effects.some(e=>e.op==='asset'&&e.from==='player'&&e.resource==='herbs')?' · 실제 약초 1묶음 필요':'');
  if(i.status!=='active'||s.now>=i.deadline||s.player.location!==i.location||!available(s,i))q.reason='장소·인물·일정 또는 기한이 달라졌습니다.';
  else if(!i.intent||step.kind!=='inspect'&&step.intent!=='any'&&step.intent!==i.intent)q.reason='먼저 이번 상황에서의 목적을 고르세요.';
  else if(step.requires.some(c=>!i.clues[c]))q.reason='먼저 현장의 준비와 단서를 확인하세요.';
@@ -133,11 +166,18 @@ export function encounterOffer(s:State,target?:string):Offer{
  else if(step.art&&s.player.martial[step.art]===undefined)q.reason='먼저 해당 무공을 배워야 합니다.';
  else if(s.player.money<step.fee||s.player.herbs<step.herbs)q.reason='실제로 낼 자원이 부족합니다.';
  else if((step.outcomes?Object.values(step.outcomes):step.result?[step.result]:[]).some(r=>!affordable(s,i,[...costs(step),...r.effects])))q.reason='필요한 자원을 지금 확보할 수 없습니다.';
- else if(step.kind==='social'||step.kind==='attack')q.reason=quote(s,'player',step.kind==='attack'?'hostile':'persuade',i.bindings[step.role]).reason;
+ else if(step.kind==='social'||step.kind==='attack'||step.kind==='spar')q.reason=quote(s,'player',step.kind==='attack'?'hostile':step.kind==='spar'?'spar':'persuade',i.bindings[step.role]).reason;
  return q;
 }
 export function performEncounter(s:State,cmd:Command):string{
  const q=encounterOffer(s,cmd.target);if(q.reason)return q.reason;
+ if(cmd.target?.startsWith('discover:')){const t=expansionEncounters.find(t=>t.id===cmd.target!.slice(9))!;
+  const existing=instances(s).find(i=>i.template===t.id);
+  if(existing){for(const id of [existing.sign,existing.result].filter((id):id is string=>!!id)){
+   if(!Object.values(existing.bindings).some(owner=>s.npcs[owner]?.alive&&s.npcs[owner].hp>0&&s.npcs[owner].location===s.player.location&&!travelling(s,owner)&&!s.autonomy?.schedules[owner]?.task&&s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===id)))continue;
+   const f=s.facts.find(f=>f.id===id)!;informPlayer(s,id,f.text,'현장 당사자의 증언');learnFact(s,'player',id,f.text,'received');
+  }existing.hidden=false;s.eventSystem.encounters.focus=existing.id;return ''}
+  const i=startEpisode(s,t,bindRoles(s,t.roles,0)!,true);if(!i)return '현장의 조건이 달라졌습니다.';s.eventSystem.encounters.focus=i.id;s.lastResult=fill(s,i,t.sign);return ''}
  const {i:i0,choice}=parse(s,cmd.target),i=i0!,t=catalog(i),es=s.eventSystem.encounters;
  if(choice==='finish_scene'||choice==='leave'||choice==='defer'||choice==='decline'){
   es.focus=null;i.hidden=true;i.snoozedUntil=choice==='defer'?s.now+1440:0;
@@ -154,14 +194,14 @@ export function performEncounter(s:State,cmd:Command):string{
  es.focus=i.id;i.hidden=false;i.participation='involved';
  if(choice!.startsWith('intent_')){i.intent=choice!.slice(7);return ''}
  const st=t.steps.find(st=>st.id===choice)!;
- if(st.kind==='social'&&getTrust(s,i.bindings[st.role],'player')<12||st.kind==='delegate'&&(getTrust(s,i.bindings[st.role],'player')<25||byId(s,i.bindings[st.role]).hp<30||(byId(s,i.bindings[st.role]).profile?.fatigue??0)>=75)){
+ if(t.category&&st.kind==='support'&&getTrust(s,i.bindings[st.role],'player')<25||st.kind==='social'&&getTrust(s,i.bindings[st.role],'player')<12||st.kind==='delegate'&&(getTrust(s,i.bindings[st.role],'player')<25||byId(s,i.bindings[st.role]).hp<30||(byId(s,i.bindings[st.role]).profile?.fatigue??0)>=75)){
   i.attempts.push(preparation(s,i,st));i.outcome='refused';emit(s,i,'encounter_refused','상대는 지금 그 부탁을 맡을 뜻이 없다고 말했다.',true);return '';
  }
  apply(s,i,costs(st));
  const ev=evidence(s,st),causes=ev?[ev]:[];
  let resolved=st.result!,outcome:Exclude<Instance['outcome'],'refused'>,check:State['facts'][number]['check'];
- if(st.kind==='social'||st.kind==='attack'){
-  const before=s.facts.length,error=performAction(s,{...cmd,action:st.kind==='attack'?'hostile':'persuade',target:i.bindings[st.role]},{scheduled:true});if(error)return error;
+ if(st.kind==='social'||st.kind==='attack'||st.kind==='spar'){
+  const before=s.facts.length,error=performAction(s,{...cmd,action:st.kind==='attack'?'hostile':st.kind==='spar'?'spar':'persuade',target:i.bindings[st.role]},{scheduled:true});if(error)return error;
   const f=s.facts.slice(before).find(f=>f.outcome);
   if(!f){i.outcome='refused';i.attempts.push(preparation(s,i,st));emit(s,i,'encounter_refused','상대는 제안을 받아들이지 않았다. 판정 실패와는 다른 거절이었다.',true);return ''}
   outcome=f.outcome;check=f.check;causes.push(f.id);resolved=st.outcomes![outcome!];
@@ -172,6 +212,7 @@ export function performEncounter(s:State,cmd:Command):string{
  }
  i.attempts.push(preparation(s,i,st));
  apply(s,i,resolved.effects);
+ if(st.shareSource&&i.source&&known(s,i.source)){const f=s.facts.find(f=>f.id===i.source)!;for(const owner of Object.values(i.bindings))if(!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===f.id))learnFact(s,owner,f.id,f.text,'received')}
  const result=emit(s,i,st.check?.skill==='medicine'?'scene_medicine':'encounter_step',resolved.text,true,causes,outcome);
  if(check)result.check=check;
  i.outcome=outcome;i.progress=Math.min(t.goal,i.progress+resolved.progress);
@@ -188,7 +229,7 @@ export function performEncounter(s:State,cmd:Command):string{
 }
 export function selectEncounterScene(s:State,id?:string){
  const es=s.eventSystem.encounters;
- const i=id?es.instances.find(i=>i.id===id):es.instances.find(i=>i.id===es.focus)??es.instances.filter(i=>!i.hidden&&i.snoozedUntil<=s.now&&known(s,i.sign)&&((i.status==='active'&&available(s,i))||!!i.result&&known(s,i.result))).sort((a,b)=>catalog(b).priority-catalog(a).priority||a.started-b.started)[0];
+ const i=id?instances(s).find(i=>i.id===id):instances(s).find(i=>i.id===es.focus)??instances(s).filter(i=>!i.hidden&&i.snoozedUntil<=s.now&&known(s,i.sign)&&((i.status==='active'&&available(s,i))||!!i.result&&known(s,i.result))).sort((a,b)=>catalog(b).priority-catalog(a).priority||a.started-b.started)[0];
  if(!i||!known(s,i.sign)||s.player.location!==i.location)return null;
  const t=catalog(i),ended=i.status!=='active';
  const result=i.result&&known(s,i.result)?s.facts.find(f=>f.id===i.result):undefined;
@@ -205,4 +246,4 @@ export function selectEncounterScene(s:State,id?:string){
    const st=t.steps.find(st=>st.id===q.target?.split(':')[1]);return {...q,intent:st?t.intents.find(j=>j.id===(st.intent==='any'?i.intent:st.intent))?.label:undefined,approach:st?.approach??'선택',risk:st?.risk??'',effect:st?.effect??''};
   }),recent:latest?.text};
 }
-export function encounterOpportunities(s:State){return s.eventSystem.encounters.instances.filter(i=>known(s,i.sign)&&i.snoozedUntil<=s.now&&s.player.location===i.location&&(i.status==='active'||!!i.result&&!known(s,i.result))).map(i=>({...encounterOffer(s,i.id+':resume'),label:catalog(i).title}))}
+export function encounterOpportunities(s:State){return [...instances(s).filter(i=>known(s,i.sign)&&i.snoozedUntil<=s.now&&s.player.location===i.location&&(i.status==='active'||!!i.result&&!known(s,i.result))).map(i=>({...encounterOffer(s,i.id+':resume'),label:catalog(i).title})),...expansionEncounters.filter(t=>t.discovery).map(t=>encounterOffer(s,'discover:'+t.id)).filter(q=>!q.reason)]}

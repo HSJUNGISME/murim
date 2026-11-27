@@ -1,0 +1,650 @@
+{
+  "milliseconds": 10553,
+  "rows": [
+    {
+      "seed": "확장1",
+      "days": 30,
+      "facts": 86,
+      "decisions": 86,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장1",
+      "days": 360,
+      "facts": 764,
+      "decisions": 1107,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "jin_reason",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장1",
+      "days": 1800,
+      "facts": 3568,
+      "decisions": 5568,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "jin_reason",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장2",
+      "days": 30,
+      "facts": 92,
+      "decisions": 89,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_ring",
+        "wuxia_escort",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장2",
+      "days": 360,
+      "facts": 725,
+      "decisions": 1106,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_ring",
+        "wuxia_escort",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장2",
+      "days": 1800,
+      "facts": 3445,
+      "decisions": 5550,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "qing_legacy",
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_debate",
+        "wuxia_ring",
+        "wuxia_escort",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장3",
+      "days": 30,
+      "facts": 91,
+      "decisions": 89,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장3",
+      "days": 360,
+      "facts": 777,
+      "decisions": 1109,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장3",
+      "days": 1800,
+      "facts": 3479,
+      "decisions": 5559,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장4",
+      "days": 30,
+      "facts": 90,
+      "decisions": 88,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "wuxia_stone",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장4",
+      "days": 360,
+      "facts": 791,
+      "decisions": 1114,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "jin_reason",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "wuxia_stone",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장4",
+      "days": 1800,
+      "facts": 3813,
+      "decisions": 5606,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "jin_reason",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_ring",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "wuxia_stone",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장5",
+      "days": 30,
+      "facts": 87,
+      "decisions": 87,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장5",
+      "days": 360,
+      "facts": 753,
+      "decisions": 1111,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    },
+    {
+      "seed": "확장5",
+      "days": 1800,
+      "facts": 3555,
+      "decisions": 5569,
+      "fronts": [
+        {
+          "template": "fracture_echo",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_lesson",
+          "status": "resolved"
+        },
+        {
+          "template": "fracture_ring",
+          "status": "cancelled"
+        },
+        {
+          "template": "fracture_dawn",
+          "status": "resolved"
+        },
+        {
+          "template": "tang_after",
+          "status": "resolved"
+        },
+        {
+          "template": "qing_legacy",
+          "status": "resolved"
+        },
+        {
+          "template": "seo_choice",
+          "status": "resolved"
+        },
+        {
+          "template": "han_last",
+          "status": "cancelled"
+        },
+        {
+          "template": "wuxia_debate",
+          "status": "resolved"
+        },
+        {
+          "template": "wuxia_escort",
+          "status": "cancelled"
+        }
+      ],
+      "retired": [
+        "jin_reason",
+        "wuxia_stone",
+        "wuxia_ring",
+        "wuxia_reunion"
+      ]
+    }
+  ]
+}

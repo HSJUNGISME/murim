@@ -84,15 +84,17 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(!other?.alive||other.hp<=0||other===p||other.location!==p.location||travelling(s,other.id))q.reason='이곳에서 만날 수 없는 상대입니다.';
     else if(action==='gift'&&!p.herbs)q.reason='건넬 약초 한 묶음이 필요합니다.';
     else if(action==='buy'){q.fee=50;if(other.herbs<1)q.reason='살 수 있는 약초가 없습니다.'}
-    else if(action==='spar'&&!Object.keys(p.martial).length)q.reason='먼저 무공을 배워야 합니다.';
+    else if(action==='spar'&&!Object.keys(p.martial).some(id=>content.martial.some(m=>m.id===id&&m.playable)))q.reason='먼저 무공을 배워야 합니다.';
     else if(['spar','hostile'].includes(action)&&p.realm-other.realm<=-3)q.reason='경지 차이로 정면 대항이 불가능합니다.';
     if(action==='gift')q.detail='약초 1묶음 · 직접 전달';
   }else if(def.target==='art'){
     const art=content.martial.find(x=>x.id===target);
     if(!art)q.reason='존재하지 않는 무공입니다.';
+    else if(!art.playable)q.reason='설정 등록 무공입니다. 현재 전수·수련·사용은 미개방입니다.';
     else if(action==='learn'){
       const teacher=s.npcs[art.teacher];
       if(p.martial[art.id]!==undefined)q.reason='이미 습득했습니다.';
+      else if(art.episode&&!s.eventSystem.encounters.episodes.some(i=>i.template===art.episode&&i.status==='resolved'&&!!i.result&&(actorId==='player'?s.claims.some(k=>k.factId===i.result):s.eventSystem.knowledge.some(k=>k.owner===actorId&&k.factId===i.result))))q.reason='전수자와 실제 후속 사연을 마치고 그 결과를 알아야 합니다.';
       else if(!teacher.alive||teacher.hp<=0||teacher===p||teacher.location!==p.location||travelling(s,teacher.id))q.reason='전수자를 만나야 합니다.';
     }else{
       if(p.martial[art.id]===undefined)q.reason='먼저 무공을 배워야 합니다.';

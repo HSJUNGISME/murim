@@ -1,10 +1,11 @@
+import {sceneArtwork} from './assets';
 import {visibleMemories} from './knowledge';
 import {publicText} from './publicText';
 import {goalsSchema,initialGoals,processGoals,selectGoals} from './goals';
 import {observeEncounters,processEncounters,encounterOpportunities} from './encounters';
-import {encounters} from './encounterContent';
+import {allEncounters} from './encounterContent';
 import {dialogueSchema,initialDialogue} from './dialogueSchema';
-import {dialogueTopics} from './dialogueContent';
+import {allDialogueTopics as dialogueTopics} from './dialogueContent';
 import {selectDialogue,reconcileDialogue} from './dialogue';
 import {campaignSchema} from './campaignSchema';
 import {campaignContent} from './campaignContent';
@@ -18,7 +19,7 @@ import {definitions,performAction,quote,breakthroughCondition,periods,routes} fr
 export {classify,attackOutcome,type Outcome} from './checks';
 import {invitations,stories} from './correspondence';
 import { z } from 'zod';
-import {content} from './content';
+import {content,martialCatalogue} from './content';
 export {content,validateContent} from './content';
 import {EventStateSchema, initialEvents, availableStorylets} from './events';
 
@@ -59,8 +60,10 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  s.eventSystem.knowledge.some(k=>!people.has(k.owner)||k.owner==='player'||k.at>s.now||!facts.has(k.factId)||facts.get(k.factId)!.at>k.at)||
  s.facts.some(f=>f.actorIds?.some(id=>!people.has(id))||f.causeIds?.some(id=>!facts.has(id)||facts.get(id)!.at>f.at)))error();
  const es=s.eventSystem.encounters;
- if(new Set(es.dismissed).size!==es.dismissed.length||[...es.dismissed,...Object.keys(es.deferred)].some(id=>!s.claims.some(c=>c.factId===id))||new Set(es.instances.map(i=>i.id)).size!==es.instances.length||es.focus&&!es.instances.some(i=>i.id===es.focus)||es.instances.some(i=>{
-  const t=encounters.find(t=>t.id===i.template);return !t||i.location!==t.location||i.started>s.now||i.deadline!==i.started+t.duration||facts.get(i.sign)?.kind!=='encounter_sign'||facts.get(i.sign)?.at!==i.started||i.source&&!facts.has(i.source)||i.result&&facts.get(i.result)?.kind!=='encounter_end'||
+ const sceneInstances=[...es.instances,...es.episodes];
+ if(new Set(es.retired).size!==es.retired.length||es.retired.some(id=>!allEncounters().some(t=>t.id===id&&t.worldAt)||sceneInstances.some(i=>i.template===id)))error();
+ if(new Set(es.dismissed).size!==es.dismissed.length||[...es.dismissed,...Object.keys(es.deferred)].some(id=>!s.claims.some(c=>c.factId===id))||new Set(sceneInstances.map(i=>i.id)).size!==sceneInstances.length||es.focus&&!sceneInstances.some(i=>i.id===es.focus)||sceneInstances.some(i=>{
+  const t=allEncounters().find(t=>t.id===i.template);return !t||!t.followPrincipal&&i.location!==t.location||i.started>s.now||i.deadline!==i.started+t.duration||facts.get(i.sign)?.kind!=='encounter_sign'||facts.get(i.sign)?.at!==i.started||i.source&&!facts.has(i.source)||i.result&&facts.get(i.result)?.kind!=='encounter_end'||
   i.progress>t.goal||Object.keys(i.bindings).length!==t.roles.length||t.roles.some(r=>!people.has(i.bindings[r.name])||r.person&&i.bindings[r.name]!==r.person)||new Set(Object.values(i.bindings)).size!==t.roles.length||
   new Set(i.done).size!==i.done.length||new Set(i.attempts).size!==i.attempts.length||i.done.some(id=>!t.steps.some(st=>st.id===id))||
   Object.entries(i.clues).some(([key,id])=>!t.steps.some(st=>st.clue===key)||!facts.get(id)?.causeIds?.includes(i.sign))||i.intent&&!t.intents.some(j=>j.id===i.intent)||i.status==='active'&&i.deadline<s.now;
@@ -137,7 +140,7 @@ export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:f
  }
  if(s.dialogue.session&&!s.dialogue.session.closed&&!['talk','dialogue','settings','goal'].includes(cmd.action))s.dialogue.session.closed='다른 행동으로 대화를 마쳤습니다.';
  reconcileDialogue(s);
- if((!cmd.actorId||cmd.actorId==='player')&&!['encounter','goal','settings','scene'].includes(cmd.action)){const previous=selectGameMaster(original);if(previous?.source==='encounter'){const i=s.eventSystem.encounters.instances.find(i=>i.id===previous.id);if(i&&i.status!=='active')i.hidden=true}}
+ if((!cmd.actorId||cmd.actorId==='player')&&!['encounter','goal','settings','scene'].includes(cmd.action)){const previous=selectGameMaster(original);if(previous?.source==='encounter'){const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===previous.id);if(i&&i.status!=='active')i.hidden=true}}
  if(cmd.action!=='goal')observeCampaignAction(s,cmd);
  if(cmd.action!=='encounter'&&cmd.action!=='goal'&&cmd.action!=='settings')s.eventSystem.encounters.focus=null;
  processCampaign(s);
@@ -194,7 +197,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const sentReply=!!reply&&reply.kind!=='delivery_returned';
  const knownDeath=s.facts.some(f=>known.has(f.id)&&f.deaths?.includes('tang_soyeon'));
  const publicRequest=!knownDeath&&requestDeadline!==null&&s.now<requestDeadline&&!sentReply&&s.request==='open';
- return {goals:selectGoals(s),opportunities:[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})],dialogue:selectDialogue(s),gm:selectGameMaster(s),revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
+ return {artwork:sceneArtwork(s,selectGameMaster(s)?.id??''),goals:selectGoals(s),opportunities:[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})],dialogue:selectDialogue(s),gm:selectGameMaster(s),revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
   requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,'player','trial').reason,
   people,relationships,chronicle,suggestions,newsSummary:s.newsSummary,
@@ -207,7 +210,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
   }),
   localActions:['work','rest','wait',...(s.player.location==='chengdu'?['explore','buy']:[])].map(id=>quote(s,'player',id,id==='buy'?'han_seok':s.player.location)),
   journeys:routes.filter(r=>r.ends.includes(s.player.location)).map(r=>quote(s,'player','travel',r.ends.find(h=>h!==s.player.location))),
-  arts:content.martial.map(m=>({...m,teacherName:content.npcs.find(n=>n.id===m.teacher)!.name,
+  arts:content.martial.map(m=>({...m,catalogue:martialCatalogue.find(c=>c.id===m.id)!,teacherName:content.npcs.find(n=>n.id===m.teacher)!.name,
    days:s.player.martial[m.id],lesson:quote(s,'player','learn',m.id),
    training:periods.map(days=>quote(s,'player','train',m.id,days))})),
   breakthrough:breakthroughCondition(s.player),

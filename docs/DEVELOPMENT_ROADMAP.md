@@ -11,7 +11,7 @@
 | P1.4A | Campaign & GM Foundation | P1.3 인과·공통 행동 기반 | 성도 갈등·단계 대화·단서·3접근·실제 결과·후속 장면·독립 진행·저장·회귀 검수 | IMPLEMENTED(세로 단면) / C14 자동 PASS, 사용자30분 NOT RUN·세부 DRAFT |
 | P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | IMPLEMENTED(이번 유한 화제 범위) / D14 자동 PASS·사용자30분 NOT RUN |
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
-| P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | PLANNED / NOT RUN |
+| P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
 | P1.5 | Playtest & Polish | P1.4D 실제 원고·경로 | 최초 5분·최소 30분 사용자 플레이, PC/모바일 사용성·재미, S03·U05 등 미검수 해결, P1 전체 검수 | PLANNED / NOT RUN |
 | P2.1 | Life & Family | P1.5 및 현재 저장 호환 기준 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | DEFERRED / NOT RUN |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | DEFERRED / NOT RUN |
@@ -29,8 +29,8 @@
 |---|---|---|---|
 | 지역·거점 | 사천 1개·3거점 | 세 거점·두 이동로 | Alpha 상세 지역 3, 장기 15개 이상은 기존 확장 목표 |
 | NPC | 고정 5·가변 15 | 5·15 | Alpha 고정 20·가변 80, 장기 수천 인물은 DRAFT 규모 |
-| 무공·특성 | 무공 12 데이터·4종 이상 사용, 특성 15 | 무공 4·특성 15 | Alpha 각각 40, 장기 수백은 DRAFT 수량 |
-| 사건/규칙 | 30 | 서사15편·등록정의33개 | 집계 기준 차이를 해소하며 30개 목표를 보존. Alpha 220은 DRAFT 편성 |
+| 무공·특성 | 무공 12 데이터·4종 이상 사용, 특성 15 | 무공12설정/6전수·특성15 | Alpha 각각 40, 장기 수백은 DRAFT 수량 |
+| 사건/규칙 | 30 | 서사34편·등록정의52개 | 집계 기준 차이를 해소하며 30개 목표를 보존. Alpha 220은 DRAFT 편성 |
 | 기간 | 자동 5년 | 5개 시드의 5년 표본 | P2.4 30년·Alpha 100년 검증 목표 |
 
 P1.4에서는33개 등록 정의를30편의 완성 서사로 환산하지 않는다. 기준 편성은 CONTENT_GUIDELINES와 PROTOTYPE_CONTENT에서 관리한다. 규모 수치와 밸런스는 사용자 확정과 개발 가안을 구분한다.
@@ -44,3 +44,9 @@ GitHub main 동기화는 코드 공개 작업이다. Cloudflare 연결, 도메�
 ## P1.4A 분할 근거
 
 2026-11-27 사용자 TRPG 재설계 요청으로 기존 P1.4 Content & Narrative를 A~D로 세분했다. 원래30개 사건/규칙·12무공·P1 전체 검수와 장기 목표를 유지한다. P1.4A 세로 단면은 P1.4 전체 완료가 아니며 사천 밖 확장·전체 Dynamic Dialogue·고급 전투·AI는 포함하지 않는다. CAMPAIGN_SYSTEM/GAME_MASTER/SCENE_SYSTEM/DIALOGUE_SYSTEM과 실제 IMPLEMENTATION_STATUS를 참조한다.
+
+## P1.4D 반영 및 P2.2 분할 (2026-11-27)
+
+P1.4D는 기존20+신규14=34편·유한 캠페인 후속4·고정5인 후속·12무공 설정과6실제 전수/수련·후속 화제/아트 연결의 구현 범위다. 전체 최초30목표와 플레이 깊이 검수는 PROTOTYPE_CONTENT의 항목별 상태를 유지하며 숫자로 완료를 대체하지 않는다. 실제 검증과 P1.5 선행 미검수는 IMPLEMENTATION_STATUS를 따른다.
+
+P2.2를 A Card Combat Prototype → B Martial Arts Collection → C Deck & Synergy → D Combat AI & Resolution → E Injury & Consequence → F Martial Arts Creation으로 세분한다. 사용자 확정 방향은 TRPG×CCG×WUXIA, 무공세트/초식카드·도감/편성/합·Contextual Hand 우선 검토·기존 D20/경지/독립 NPC·실제 결과다. 상세 산출/검증은 CARD_COMBAT_SYSTEM의 정본에 둔다. 여섯 단계 모두 PLANNED/NOT RUN이며 P1.4D에서 상세 카드 전투를 구현하지 않는다. Q03/Q05와 기존 후속 목표는 보존한다.

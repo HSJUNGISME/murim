@@ -96,6 +96,72 @@
       "kind": "검법",
       "teacher": "qing_mu",
       "description": "바람처럼 이어지는 청성의 기초 검법."
+    },
+    {
+      "id": "qing_breath",
+      "name": "청성심법",
+      "kind": "심법",
+      "teacher": "qing_mu",
+      "description": "청성의 호흡을 자신의 보폭과 맞추는 기초 심법. 현재는 전수·누적 수련 기록만 지원한다.",
+      "playable": true,
+      "episode": "qing_legacy"
+    },
+    {
+      "id": "plum_sword",
+      "name": "낙매검법",
+      "kind": "검법",
+      "teacher": "jin_mugyeol",
+      "description": "멈춤과 뒤늦은 변화를 함께 익히는 방문 무인의 검법. 상세 초식 운용은 미개방.",
+      "playable": false
+    },
+    {
+      "id": "tang_breath",
+      "name": "당가운기법",
+      "kind": "심법",
+      "teacher": "tang_soyeon",
+      "description": "섬세한 손끝과 고른 호흡을 맞추는 당가의 기초 운기. 현재 설정 등록.",
+      "playable": false
+    },
+    {
+      "id": "willow_step",
+      "name": "세류보",
+      "kind": "신법",
+      "teacher": "tang_soyeon",
+      "description": "좁은 공간에서 몸의 선을 흐트러뜨리지 않고 물러나는 보법. 현재 설정 등록.",
+      "playable": false
+    },
+    {
+      "id": "sleeve_art",
+      "name": "소매암기술",
+      "kind": "암기",
+      "teacher": "tang_soyeon",
+      "description": "손의 위치와 던지는 순간을 감추는 기초 암기술. 무기·암기 재고와 상세 전투 미구현으로 사용 불가.",
+      "playable": false
+    },
+    {
+      "id": "detox_breath",
+      "name": "벽독심법",
+      "kind": "심법",
+      "teacher": "tang_soyeon",
+      "description": "몸의 이상을 살피고 호흡을 고르는 당가 심법. 해독·독 내성 효과는 미구현.",
+      "playable": false
+    },
+    {
+      "id": "escort_blade",
+      "name": "표국도법",
+      "kind": "도법",
+      "teacher": "seo_yeon",
+      "description": "동행의 간격과 물러설 길을 남기는 표사의 도법. 현재 전수·누적 수련 기록만 지원한다.",
+      "playable": true,
+      "episode": "seo_choice"
+    },
+    {
+      "id": "road_guard",
+      "name": "강호호신술",
+      "kind": "외공",
+      "teacher": "seo_yeon",
+      "description": "싸우지 않고 돌아갈 틈을 찾는 낭인의 방어술. 상세 방어·회피 효과는 미구현.",
+      "playable": false
     }
   ],
   "events": {

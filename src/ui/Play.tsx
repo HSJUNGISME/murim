@@ -1,3 +1,4 @@
+import {Artwork} from './Artwork';
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {content,dateText,DAY,type selectPlayerView} from '../engine/game';
 import type {Offer} from '../engine/actions';
@@ -69,8 +70,8 @@ function Arts({v,act}:{v:View;act:Act}){
  return <><h1>무공</h1><div className="summary-line"><strong>{rank(v.player.realm)}</strong><span>내공 {v.player.qi} / {v.player.maxQi}</span></div>
  {[{label:'습득한 무공',rows:known},{label:'전수 목록',rows:unlearned}].map(g=><section key={g.label}><h2>{g.label}</h2>
  {g.rows.length?g.rows.map(a=><button key={a.id} className="pick-line" aria-pressed={m?.id===a.id} onClick={()=>select(a.id)}><b>{a.name}</b><small>{a.kind} · {a.days===undefined?(a.lesson.reason||'지금 배울 수 있음'):'수련 '+a.days+'일'}</small><i>→</i></button>):<p className="quiet">아직 습득한 무공이 없습니다. 아래에서 전수자를 확인하세요.</p>}</section>)}
- {m&&<section className="sheet-detail"><h2>{m.name}</h2><p>{m.description}</p><Facts values={[[ '계열',m.kind],['전수자',m.teacherName],['습득 조건','전수자와 같은 거점'],['누적 수련',m.days===undefined?'미습득':m.days+'일']]}/>
- {m.days===undefined?<Action q={m.lesson} label={m.name+' 배우기'} act={act}/>:<><label className="inline-label">수련 기간<select value={days} onChange={e=>setDays(+e.target.value)}>{[1,7,30,90].map(n=><option key={n} value={n}>{n}일</option>)}</select></label><Action q={m.training.find(q=>q.minutes===DAY*days)!} amount={days} act={act}/></>}</section>}
+ {m&&<section className="sheet-detail"><h2>{m.name}</h2><p>{m.description}</p><p>{m.catalogue.principle}</p><p className="quiet">{m.catalogue.limits}</p><Facts values={[[ '계열',m.kind],['전수자',m.teacherName],['등급',m.catalogue.grade],['습득 조건',m.catalogue.requirements],['누적 수련',m.days===undefined?'미습득':m.days+'일']]}/>
+ {m.days===undefined?m.playable?<Action q={m.lesson} label={m.name+' 배우기'} act={act}/>:<p className="quiet">설정 등록 · 전수/운용 미개방</p>:<><label className="inline-label">수련 기간<select value={days} onChange={e=>setDays(+e.target.value)}>{[1,7,30,90].map(n=><option key={n} value={n}>{n}일</option>)}</select></label><Action q={m.training.find(q=>q.minutes===DAY*days)!} amount={days} act={act}/></>}</section>}
  <section><h2>경지 돌파</h2><p>{v.breakthrough.detail}</p><button disabled={!v.player.alive||!v.breakthrough.ready||!!v.activity} onClick={()=>act('breakthrough')}>경지 돌파 시도 · 1일</button></section>
  <button className="simple" onClick={()=>act('settings')} disabled={!!v.activity}>중요 연락에서 수련 중단 · {v.stopOnNews?'켜짐':'꺼짐'}</button></>
 }
@@ -102,6 +103,7 @@ export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
  useLayoutEffect(()=>{if(tab==='현재'){panel.current?.focus({preventScroll:true});window.scrollTo(0,0)}},[v.revision,tab]);
  const meet=(id:string)=>{go('현재');setGroup('교류');setPerson(id)};
  const nearby=v.people.find(p=>p.id===personId),related=v.relationships.find(r=>r.id===relation);
+ useLayoutEffect(()=>{if(group==='교류'&&personId)panel.current?.querySelector<HTMLElement>('.choices .section-line')?.scrollIntoView({block:'start'})},[group,personId]);
  const place=content.hubs.find(h=>h.id===v.player.location)!;
  const world=<World v={v} person={meet} go={go} act={act}/>;
  const selectedScene=v.chronicle.find(c=>c.text===v.lastResult);
@@ -124,12 +126,12 @@ export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
  !v.player.alive?<section><h2>생애가 끝났습니다</h2><button onClick={()=>go('기록')}>생애 기록 보기</button></section>:
  <>{v.requestKnown&&<section className="request"><h2>당소연의 부탁</h2><p>약초가 필요하다는 소식을 받았다. {dateText(v.requestDeadline!)}까지.</p><div className="action-grid">{v.storylets.map(c=><button className="action-row" key={c.action} disabled={!!c.disabled} onClick={()=>act(c.action)}>{c.label}<small>{c.disabled||c.detail}</small></button>)}</div></section>}
  
- {!group&&(v.dialogue?<DialogueScene v={v} act={act}/>:<GMScene v={v} act={act}/>)}
+ {!group&&(v.dialogue?<DialogueScene v={v} act={act}/>:<><Artwork art={v.artwork}/><GMScene v={v} act={act}/></>)}
  <PersonalGoals v={v} act={act}/>{v.opportunities.length>0&&<details className="other-scenes"><summary>알고 있는 다른 기회</summary>{v.opportunities.map((q,i)=><Action key={i} q={q} act={act}/>)}</details>}<details className="free-actions" key={v.gm?.focused?'focused':'free'} open={!!group||!v.gm?.focused}><summary>자유 행동</summary><section className="choices"><h2>다음 행동</h2>{!group&&!v.requestKnown&&<div className="suggestions">{v.suggestions.map(q=><Action q={q} act={act} key={q.action}/>)}</div>}<div className="switcher">{groups.map(g=><button key={g} aria-pressed={g===group} onClick={()=>setGroup(g)}>{g}</button>)}<button onClick={()=>go('무공')}>수련 ↗</button><button onClick={()=>go('천하')}>이동 ↗</button></div>
  {group==='교류'&&(nearby?<><div className="section-line"><h3>{nearby.name} <small>{nearby.profession}</small></h3><button onClick={()=>setPerson('')}>다른 인물</button></div><div className="action-grid">{nearby.actions.map(q=><Action q={q} key={q.action} act={act}/>)}</div></>:
  <div className="targets">{v.people.map(p=><button className="pick-line" key={p.id} onClick={()=>setPerson(p.id)}><b>{p.name}</b><small>{p.affiliation}</small><i>→</i></button>)}{!v.people.length&&<p>지금 만날 수 있는 인물이 없습니다.</p>}</div>)}
  {group==='생활'&&<div className="action-grid">{v.localActions.map(q=><Action key={q.action} q={q} act={act}/>)}</div>}
- {group==='사연'&&(v.invitations.length?v.invitations.map(t=><button className="action-row" key={t.id} onClick={()=>act('story',t.id)}>{t.title}<small>{t.invitation} · 1시간</small></button>):<p>이곳에서 새로 들을 사연이 없습니다.</p>)}</section></details></>}</>}
+ {group==='사연'&&<>{v.opportunities.filter(q=>q.action==='encounter'&&q.target?.startsWith('discover:')).map(q=><Action key={q.target} q={q} act={act}/>)}{v.invitations.length?v.invitations.map(t=><button className="action-row" key={t.id} onClick={()=>act('story',t.id)}>{t.title}<small>{t.invitation} · 1시간</small></button>):<p className="quiet">주변 인물과 대화하거나 다른 거점을 찾아볼 수 있습니다.</p>}</>}</section></details></>}</>}
  {tab==='인물'&&<Sheet v={v}/>}
  {tab==='무공'&&<Arts v={v} act={act}/>}
  {tab==='인연'&&<><h1>인연</h1>{!v.relationships.length?<><p>아직 함께 겪은 일이 없습니다. 주변 인물과 대화를 나누면 첫 기억이 남습니다.</p><button onClick={()=>{setGroup('교류');go('현재')}}>주변 인물 보기</button></>:v.relationships.map(r=><button className="pick-line" key={r.id} onClick={()=>selectRelation(r.id)}><b>{r.name}</b><small>{r.affiliation} · {r.relation}</small><i>→</i></button>)}

@@ -126,3 +126,65 @@ P1 검수 시 이 아크와 입문/훈련/비무, 정보 지연, 시간 중단, 
 ## P1.4C 조우 카탈로그
 
 shop_shutter(약방 문짝의 값),unsteady_step(흔들린 발끝),road_promise(길목에 남은 약속)3편을 추가했다. 세부 원고는 encounters.json, 실제 조건/비용/복합 과제/독립 결과는 SCENE_SYSTEM을 따른다. 현재 총20편/38정의이며 위 P1.4A/B의15/17편 표기는 당시 이력이다. 이번3조우의20접근과 개인 목표8종은 별도 편수로 더하지 않는다.
+
+## P1.4D 실제 콘텐츠 편성 (설정 DRAFT)
+
+현재 **독립34편 = 기존20 + 신규14**, 등록 사건 정의 **52 = 기존38 + 신규14**다. 내부 처리9와 원래 대화 행동5 등 호환 정의를 독립 에피소드로 더하지 않는다. 대화42화제/84노드/184선택(신규14/28/56), 무공12카탈로그/6전수·수련(기존4+추가2)/6설정 전용, 고정5·가변15·특성15·사천3거점/2경로는 각각 다른 집계다. 신규46장면 접근과 판정별 원고도14편에 중복 가산하지 않는다.
+
+| 편성 | ID / 제목 | 실제 접근/후속 |
+|---|---|---|
+| 캠페인 | fracture_echo 두 번 묶인 매듭 | 증언·D20/품삯/실제 문답 증거 → 책임의 몫 |
+| 캠페인 | fracture_lesson 칼집 없는 가르침 | 제자 문답·규율/일손/실제 스승 문답 → 가르침의 부담 |
+| 캠페인 | fracture_ring 빈 마당의 차례 | 승패와 일손·협상/마당 정리/문답 → 자기 약속 |
+| 캠페인 | fracture_dawn 각자의 강호 | 당가 적격 인물·자기 이름/약초/문답 → 좁아지거나 이어진 약속 |
+| 당소연 | tang_after 손에 남은 약향 | 기존 진로 뒤 실제 거점·공동 진료/설득·목표/후속 대화 |
+| 청무 | qing_legacy 남겨 둘 빈자리 | 제자 자기 보폭/문답·목표·실제 청성심법 전수 조건 |
+| 진무결 | jin_reason 검을 내려놓는 까닭 | 사문/자기 약속·동료 일손·목표와 다음 만남 |
+| 서연 | seo_choice 돌아올 품삯 | 휴식/품삯·동료 부담·목표·표국도법 조건 |
+| 한석 | han_last 등잔을 옮기는 손 | 후회/후학·공동 확인·피로/목표·후속 대화 |
+| 기연/무학 | wuxia_stone 돌에 남지 않은 발자국 | 실제 배움 지식·보법 준비·D20/관찰·별도 수련 |
+| 논검 | wuxia_debate 칼날 밖의 문답 | 실제 검법 준비·D20/서로 다른 해석 기록·다음 수련 |
+| 소규모 대회/비무 | wuxia_ring 이름 없는 작은 대회 | 공통 spar/D20·실제 경지 gate·비전투 차례/휴식 역할 |
+| 강호행/표행 | wuxia_escort 돌아가는 길의 동행 | 성도 안 운반·D20/품삯·실제 동료 부담과 귀갓길 |
+| 은원/재회 | wuxia_reunion 갚지 않아도 남는 이름 | 당사자 양쪽이 실제로 아는 동일 gift·문답/기다림·인연 |
+
+각 편은 원인/현재 상황·준비·목적/접근·5결과(판정 시)·실제 비용/효과·기억·후속 화제·거절/이탈·독립 기한/종료를 가진다. 전투를 강요하지 않는다. 일반 생활 수련/노동이 바빠도 세계 시계는 흐르고 NPC의 이동/사망·자원 부족이 이야기를 닫을 수 있다. 설정 전용 무공/초식·대규모 대회·가족/승계·조직 AI를 실제 기능으로 세지 않는다.
+
+### 최초30개 사건/규칙 목표의 P1.4D 대응 (기존 목록 보존)
+
+| 최초 ID | 현재 대응과 남은 범위 |
+|---|---|
+| life_commoner | 기존 성도 시작 IMPLEMENTED, 가족/전체 과거 PARTIAL |
+| life_aspirant | 기존 청성 시작 IMPLEMENTED, 폭넓은 생성 PARTIAL |
+| sect_trial | 기존 입문/탈락과 이후 삶 IMPLEMENTED |
+| daily_inn | 휴식과 맥락 대화 PARTIAL, 객잔 고유 장면 PLANNED |
+| daily_market | 기존 실제 거래 PARTIAL, 유동 물가/시장 고유 원고 PLANNED |
+| daily_work | 실제 생업/수선 조우 PARTIAL, 최초 고유 일상 전체 아님 |
+| daily_family | 가족 서신·방문 DEFERRED/P2.1 |
+| travel_rain | 실제 이동/보법의 젖은 돌은 있으나 원래 우천 이동 지연 고유 사건 PLANNED |
+| medicine_patient | 기존 의술 도움 및 한석 후속은 있으나 별도 환자 인물/진료 에피소드 전체는 PARTIAL |
+| tang_first_meet | 기존 당소연 만남 IMPLEMENTED |
+| tang_pressure | 기존 가문 압력 IMPLEMENTED |
+| tang_request | 지원/직접 치료/제3자/거절/지연/만료 IMPLEMENTED |
+| tang_decision | 기존 진로/직업/소속 변화 IMPLEMENTED, 모든 장기 미래 PARTIAL |
+| tang_reunion | 기존 재회 및 새 후속 IMPLEMENTED, 전체 생애 만남 PARTIAL |
+| qing_teaching | 기존 전수와 새 심법 선행 서사 IMPLEMENTED, 상세 지도/XP PARTIAL |
+| qing_warning | 기존 부상 제자/새 문답은 있으나 원래 경고 조건 사건의 전용 편성은 PARTIAL |
+| qing_letter | 기존 문답 서신은 있으나 원래 청무 병환/연락의 고유 사건 PLANNED |
+| qing_succession | 실제 은퇴/권력 공백/승계 DEFERRED, 빈자리 문답을 승계 구현으로 치환하지 않음 |
+| jin_encounter | 기존 대화/개인 후속 PARTIAL, 최초 조우 전용 원고 전체 아님 |
+| jin_spar | 기존 간략 비무와 작은 교류회 IMPLEMENTED, 상세 전투 DEFERRED |
+| seo_escort | 새 성도 안 마지막 운반 PARTIAL, 원래 장거리 호송 전체는 미구현 |
+| seo_trouble | 운반의 실패/부분 진척 PARTIAL, 원래 호송 중 여행 위험 전체는 PLANNED |
+| debt_repay | 기존 약값 사연·실제 공유 gift 재회 PARTIAL, 원래 은원 원장/자발적 보답 전체 아님 |
+| conflict_secret | 실제 지식 경계·다른 증언 PARTIAL, 원래 비밀 목격 사건 고유 원고 PLANNED |
+| training_break | 기존 중단/남은 기간·재개 IMPLEMENTED |
+| breakthrough | 기존 삼류/이류 축약 성장 PARTIAL, Q05 유지 |
+| herb_discovery | 기존 탐색 실제 약초 PARTIAL, 새 보법 기연으로 원래 에피소드를 치환하지 않음 |
+| hermit_meeting | 적격 은거인 entity의 고유 만남 PLANNED, 청무 보법 관찰을 은거 고수 조우로 세지 않음 |
+| faction_tension | 캠페인의 개인 이해관계 PARTIAL, 실제 조직 긴장/역사/의결 전체 DEFERRED |
+| rumor_delivery | 실제 메시지/인지 시간차 PARTIAL, 모든 소문/확신도 모델 DEFERRED |
+
+목표30개를 삭제·완화하지 않는다. 독립34편을 달성해도 위 PARTIAL/PLANNED/DEFERRED가 모두 완료된 것은 아니다. 깊은 애정·질투·배신·상실과 가족/문파 장기 생애는 남아 있다.
+
+세계 개시: 캠페인16/24/32/40일, 나머지10편54일부터6일 간격(DRAFT). 적격 배역/자원이 없으면 retired/만료이며 같은 원고를 되살려 강제 진행하지 않는다. 미발견 개인 후속도 독립 종료할 수 있다.

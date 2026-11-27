@@ -33,10 +33,10 @@
 | 명령·시간·저장 RNG·D20 | IMPLEMENTED | 현재 행동과 정수 분 시간축. 판정 상세와 모든 상태 예외는 부분 구현 |
 | 행동·사건·정보 인과 | PARTIAL | 공통 행동, 배역, 기한·배송·효과 원장. 사건별 처리 경계와 일부 반복 정책 보완 필요 |
 | NPC 자율 활동 | PARTIAL | 고정 5명·가변 15명, Utility 후보·일정·지식. 종합 생애와 깊은 가치 판단은 확장 목표 |
-| 서사 콘텐츠 | PARTIAL | 집계상 20편(P1.4A 캠페인1·P1.4B 대화 기원2·P1.4C 조우3 포함). 원래 30개 사건/규칙 목표, 고정 인물별 충분한 깊이와 다양성은 미달 |
-| TRPG 장면·개인 목표 | IMPLEMENTED | 유한6제공자·3조우/과제·8목표. 전체 임의 GM/상세 충돌은 미구현 |
-| 맥락 대화 | IMPLEMENTED | P1.4B 유한28화제/56노드/128선택·기억/지식·후속·반복 제한. 자유 입력/전체 생애 원고는 아님 |
-| 무학·성장 | PARTIAL | 무공 4종과 이류까지 축약 성장. 원래 무공 12종과 상세 규칙 유지 |
+| 서사 콘텐츠 | PARTIAL | 집계상34편(P1.4D 신규14 포함). 원래 30개 사건/규칙 목표, 고정 인물별 충분한 깊이와 다양성은 미달 |
+| TRPG 장면·개인 목표 | IMPLEMENTED | 유한6제공자·기존3조우/신규14에피소드·8목표. 전체 임의 GM/상세 충돌은 미구현 |
+| 맥락 대화 | IMPLEMENTED | 유한42화제/84노드/184선택·기억/지식·후속·반복 제한. 자유 입력/전체 생애 원고는 아님 |
+| 무학·성장 | PARTIAL | 무공12종 설정·6종 전수/수련·이류까지 축약 성장. 상세 초식/CCG는PLANNED |
 | UI·저장 | PARTIAL | Pretendard 자체 호스팅, PC·모바일, IndexedDB·파일·v1/v2 이관. 접근성 전체와 장애 검수는 남음 |
 | 생애·가족·계승 | DEFERRED | P2.1. 출생·나이 증가·가족 독립 생애·제한 상속·열전 |
 | 세계·조직·희귀 운명 | DEFERRED | P2.3~Alpha. 현재 조직은 소속 문자열 중심 |
@@ -61,3 +61,7 @@
 ## P1.4A 플레이 루프
 
 **Situation → Intent → Approach → Resolution → Consequence → New Situation**을 중심에 둔다. 세계 시뮬레이션은 갈등·제약·시간·독립 인물·정보 전달을 제공하는 기반이다. 성도의 실제 문제를 발견하고 단계 대화에서 단서와 목적을 얻으며 다른 접근과 판정·비용으로 후속 상황을 만든다. 대형 서사는 선택적이며 방관·거절·실패·이탈·사망도 전개다. 캠페인 세계관과 수치는 DRAFT로 관리한다. [CAMPAIGN_SYSTEM](CAMPAIGN_SYSTEM.md), [GAME_MASTER](GAME_MASTER.md), [SCENE_SYSTEM](SCENE_SYSTEM.md), [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)이 각 상세 계약을 관리한다.
+
+## P1.4D 설정 상태와 확정 방향
+
+콘텐츠 설정 상태 DRAFT/REVIEW/CANON/DEPRECATED는 실행/검증 상태와 별개다. 새 원고·수치·계보/팔레트는 DRAFT다. 사용자 확정 CCG 무학공방 방향은 [CARD_COMBAT_SYSTEM](CARD_COMBAT_SYSTEM.md)의 CANON/구현PLANNED, 시각은 [ART_DIRECTION](ART_DIRECTION.md)의 Cinematic Lo-fi Pixel Art 방향CANON이다. P1.4D 실제 집계/최초30목표 대응은 PROTOTYPE_CONTENT, 검증은 IMPLEMENTATION_STATUS를 따른다. 카드 전투·독/내상·생애/조직·신규 지역·AI/배포는 이번에 구현하지 않는다.

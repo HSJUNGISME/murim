@@ -85,3 +85,9 @@ AUD-01의 once_pair 오류는 개시자 actorId와 고정 역할을 함께 비�
 공통 Condition/matches와 roleRule/bindRoles, weightedPick/no_event, 기존 절대 시간축/만료 우선 및 효과 원시 연산을 재사용한다. 복잡한 새 과제 계약은 SCENE_SYSTEM을 정본으로 둔다. 플레이어의 실제 이동/탐색/생업/전수·수련/등록 문답 완료가 발동점이며 메뉴 조회는 발동점이 아니다. 동시에1개·2일 간격·once_world3템플릿으로 초과 발생을 제한한다. NPC 자체17후보/기존 사건/서신은 유지한다.
 
 신규 정의3개는 약방 문짝/흔들린 발끝/길목 약속이다. Template/Instance/시도·완료 영수증/fact를 분리하고 단계마다 생존·위치·일정·기한·실제 비용·준비를 재검사한다. 조우마다 별도 TS 분기를 만들지 않는다. 독립 결말은 참가자/자원/조건에서 결정되며 원격 결과는 자동 인지가 아니다. 전용 캠페인 도메인을 이 새 Instance에 복사하지 않는다. 총38등록 정의와 서사20편 등의 서로 다른 집계는 CONTENT_GUIDELINES를 따른다.
+
+## P1.4D 원고 확장과 현장 전달
+
+기존3조우와 신규14에피소드는 동일 encounters 처리기를 쓴다. 등록 파일/저장 묶음만 구분하고 deadline·progress·done·attempts·bindings·clues·결과 fact는 같은 계약이다. 캠페인4편과 나머지10편의 세계 개시 시각을 nextEncounter가 단일 time.advance에 제공한다. 배역 부재는 retired로 기록하며 사망자를 살려 개시하지 않는다. 원격 개시/종료는 숨기고 생존한 실제 지식 보유자가 현장에서 전해 줄 때 discover/inquire로 claim을 만든다. 현재 수행 불가능한 비용은 지급/성공했다고 쓰지 않는다.
+
+새로 추가된 일반 조건/역할/목표 효과·데이터 계약은 DATA_SCHEMA, 고유 원고/집계는 PROTOTYPE_CONTENT를 따른다. 모든 에피소드 전용 TypeScript 분기를 추가하지 않았다. 문답 전달은 shareSource에서 플레이어가 실제 아는 원인만 현장 인물에게 학습시키며, 그래프 참조가 있다는 이유로 NPC가 미리 안다고 처리하지 않는다.

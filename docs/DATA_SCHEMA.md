@@ -128,3 +128,15 @@ GM 읽음/보류는 dismissed fact ID[]와 deferred fact ID→게임 분이다. 
 개인 목표 active는 id/started/baseline, records는 id/started/ended/status(completed/abandoned)/factId다. 목표는 realm/learning/practice/medicine/work/wealth/bonds/campaign8종만 허용한다. 생업은 설정 시 기존 횟수를 baseline으로 잡으며 다른 목표는 실제 절대 상태를 조회한다. 완료는 목표별1회·영수증 fact ID 고유·완료 기록 시각/참조를 검사한다. 장면/과제/목표/기한/기존 예약의 왕복 및 불량 참조는 X14 검수에 포함한다.
 
 원시 판정 check는 유지하되 상대의 숨은 modifier/DC를 직접 투영하지 않는다. publicText는 구형 저장에 남은 해당 형식의 렌더링 문자열도 가린다. 원고 내용이나 세계의 사실/RNG를 마이그레이션 명목으로 바꾸지 않는다. 미래 DRAFT 수치/템플릿 계약 변경 시에는 저장·콘텐츠 이관을 별도로 검토해야 한다.
+
+## P1.4D 콘텐츠 팩과 호환 저장
+
+schema/contentVersion은 기존2를 유지하며 v1/v2 이관을 보존한다. `eventSystem.encounters.episodes`는 확장 에피소드 Instance 배열, `retired`는 세계 개시 시 적격 배역/조건이 없어 종료된 템플릿 ID 목록이다. 둘 다 누락 시 빈 배열 기본값이다. 기존 instances와 같은 Instance schema·공통 실행기·판정/효과/단일 scheduler를 사용한다. 두 배열을 합쳐 ID/배역/단서/진척/시도/기한/결과/원인 참조를 검증하고 retired의 미등록/중복/동시 실행을 거부한다. 기존 콘텐츠 묶음/저장 계약은 삭제하지 않는다.
+
+`expansion.json`14정의에는 category·discovery·선택적worldAt·followPrincipal(실제 주체 위치 추종), 기존 roles/conditions/intents/steps/independent/next가 있다. 새 조건 episode(실제 결과 상태/known 또는world)·campaign_closed·value·resource_at_least, 배역 sharedWith/sharedKind/receivedFrom(도움 방향 확인)(양쪽 actorIds와 실제 knowledge), 효과 purpose(실제 goal/profile.longGoal/shortGoal, 선택적profession), 단계 shareSource(현재 known 원인 fact를 현장 대화에서 전달)를 추가했다. 임의 실행 코드/평가 가능한 문자열은 없다. worldAt과 deadline은 같은 정수 분 시간축이며 만료가 같은 분의 배송/행동보다 먼저다. 일반 수련/노동 때문에 확장 장면을 즉시 파기하지 않지만 현장 응답에는 idle을 재검사한다. 이동/사망/행동불능은 유효성을 끊는다.
+
+`expansion_dialogue.json`14화제와 원래28화제를 전체42화제로 합친다. scene_known은 실제 sign claim, episode는 실제 result claim/허용 상태를 요구한다. 기회는 기존 encounter command를 반환하고 조회는 상태/RNG를 변경하지 않는다. end/topics 예약어를 원고 선택 ID로 금지한다. 공개되지 않은 원격 fact는 명시적 증언 전 자동 공개하지 않는다.
+
+content.martial의12종은 playable(default true)와 선택적episode 전수 선행 조건을 가진다. martial_catalogue.json은12항목의 계보/등급/원리/전수/수련/6단계/초식ID/전술/한계/호환/CCG·설정 상태를 검증한다. 설정 전용6종은 배우기/수련/해당 항목만으로 비무 권한을 얻지 못한다. 기존 저장4종의 ID/누적일/효과는 보존한다. 상세 카드/무기/독/내상 저장 모델은 PLANNED다.
+
+assets.json/엔진 projection 계약은 ASSET_GUIDELINES, 출처/권리 정본은 루트 ASSET_REGISTRY다. 현재 manifest는0항목. artwork projection은 인지한 실제 장면에만 연결하고 미등록/실패는 텍스트 fallback이다. 월드 사실을 에셋이나 UI 상태에 따로 저장하지 않는다.
