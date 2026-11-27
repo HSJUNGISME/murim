@@ -12,13 +12,13 @@
 | P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | IMPLEMENTED(이번 유한 화제 범위) / D14 자동 PASS·사용자30분 NOT RUN |
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
-| P1.5 | Playtest & Polish | P1.4D 실제 원고·경로 | 최초 5분·최소 30분 사용자 플레이, PC/모바일 사용성·재미, S03·U05 등 미검수 해결, P1 전체 검수 | PLANNED / NOT RUN |
-| P2.1 | Life & Family | P1.5 및 현재 저장 호환 기준 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | DEFERRED / NOT RUN |
+| P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | PLANNED / NOT RUN |
+| P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | PLANNED(우선 개발 대기) / NOT RUN |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | DEFERRED / NOT RUN |
 | P2.3 | Character & Fate | P2.1 인물·이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | DEFERRED / NOT RUN |
 | P2.4 | World Dynamics | 생애·관계·조직 모델 | 경제·조직 권한·갈등·승계/멸망·위임, 30년 자동 정합성 | DEFERRED / NOT RUN |
-| Alpha | World Expansion | P2 시스템·품질 검수 | 추가 상세 지역·원거리/근거리 차등·다세대·100년 검증, 기존 기록과 상태 보존 | DEFERRED / NOT RUN |
-| Beta | Public Release | Alpha 안정성·플레이 검수 | 실제 공개 웹게임 준비, 모바일·복구·세이브 호환·크레딧·운영 검수와 별도 배포 승인 | DEFERRED / NOT RUN |
+| Alpha | World Expansion & Quality | P2 시스템·관련 핵심 경계 검수 | 추가 상세 지역·원거리/근거리 차등·다세대·100년 검증·기존 기록/상태 보존, 고급 최적화·전체 접근성·브라우저 호환성·종합 품질 집중 검수 착수 | DEFERRED / NOT RUN |
+| Beta | Public Release & Quality | Alpha 안정성·플레이 검수 | 공개 준비·모바일/복구·저장 호환·크레딧/운영과 종합 품질 집중 검수, 별도 배포 승인 | DEFERRED / NOT RUN |
 | P3 | Advanced AI Game Master | 검증된 규칙 엔진과 권한·정보 경계 | 자유 입력 해석·제한된 명령·서술 fallback, 사실 결정 권한 제한·비용·실패 검수 | DEFERRED / NOT RUN |
 
 ## 보존한 수량·품질 목표
@@ -36,6 +36,10 @@
 P1.4에서는33개 등록 정의를30편의 완성 서사로 환산하지 않는다. 기준 편성은 CONTENT_GUIDELINES와 PROTOTYPE_CONTENT에서 관리한다. 규모 수치와 밸런스는 사용자 확정과 개발 가안을 구분한다.
 
 ## 완료와 배포
+
+최신 우선순위는 [AGENTS](../AGENTS.md)와 DECISION_LOG DEV-01~04를 따른다. P1.5A~C를 필수 순차 단계로 만들지 않는다. 치명적인 문제가 없으면 P2.1 이후 기능/콘텐츠 개발을 우선하며, 이번 정책 조정 자체가 P2.1 구현 착수를 의미하지는 않는다.
+
+기존 P1.5의 최초5분·30분 사용자 플레이·PC/모바일 사용성/재미·S03/U05·전체 P1 검수 목표는 삭제하지 않는다. 관련 시스템의 중요 변경/마일스톤과 Alpha~Beta 집중 검수 계획으로 유지한다. 장기 시뮬레이션·모든 분기·다중 브라우저·실기기·저속망/극단적 장애도 같은 기준으로 배치한다. 미실행 항목은 NOT RUN이며 수행 시 실제 결과를 갱신한다. 데이터 손실/저장 파괴/진행 불능/정보 노출/핵심 규칙 위반을 이 일정 때문에 미루지 않는다. 종합 검수를 뒤로 배치해도 개별 검수의 통과 조건과 실제 공개 전 품질 목표는 그대로다.
 
 검수 ID별 조건·실제 플레이·미구현 항목을 함께 대조한다. 기능의 구현·검증·이야기의 연속성과 재미를 각각 평가한다. 30분 플레이는 PLAYTEST_PROTOCOL에 따라 실제로 수행한 경우에만 완료로 기록한다.
 

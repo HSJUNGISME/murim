@@ -25,6 +25,8 @@ npm run test:e2e
 
 Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 남으며 수동 슬롯·직전 백업·파일 가져오기와 내보내기를 지원한다. 기존 v1·v2는 검증과 이관을 거친다. 기기를 옮기거나 브라우저 데이터를 지우기 전에 저장 파일을 내보낸다.
 
+개발 작업의 기본 검수는 typecheck/test/build이며 주요 UI·게임 진행 변경에는 관련 E2E를 추가한다. 집중 검수와 우선순위는 [AGENTS](AGENTS.md) 및 [로드맵](docs/DEVELOPMENT_ROADMAP.md)을 따른다.
+
 ## 문서 지도
 
 | 문서 | 관리 범위 |
