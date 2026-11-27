@@ -73,3 +73,9 @@ repeatPolicy: once_world/once_character/once_pair/cooldown/repeatable. pair의 �
 기존7서신 원고에 캠페인 문맥의 road_parcel/road_report 2개를 추가해 총9개다. 레거시24정의는 유지한다. 캠페인은 실제 인수증 갈등·증언/조건을 만들고, 발송/수신/기한/환원/다중 배역/Clock/receipt effect는 기존 correspondence를 호출한다. 원인 fact를 첫 발송에 연결하고, 서연에게 약초가 도착하기 전 지식·재고·신뢰를 바꾸지 않는다. 수결을 못 받으면 인지 가능한 실제 당사자에게 확인할 수 있다.
 
 프런트의 다음 경계를 기존 advance에 합쳤으며 별도 경쟁 시간 시스템은 없다. 같은 분의 캠페인 기한을 배송보다 먼저 만료시킨다. 새 원고는 일반 초대나 NPC의 임의 화제로 자동 실행하지 않는다. 실제 생성/검증은 CAMPAIGN_SYSTEM, 공개 장면은 GAME_MASTER가 관리한다. 서사 수량과 처리 정의는 CONTENT_GUIDELINES에서 구분한다.
+
+## P1.4B 대화와 공통 반복 제한
+
+AUD-01의 once_pair 오류는 개시자 actorId와 고정 역할을 함께 비교하도록 수정했다. 누락된 과거 actorId는 player로 해석한다. 재현/회귀 D14-16이 동일 쌍 차단·다른 쌍 허용을 검사한다. 다른 반복 정책과 기존 전용 사건을 변경하지 않는다.
+
+신규 dialogue_clinic/dialogue_lesson은 기존 다중 역할/Message/Clock/효과로 실행되는 문맥 서신이다. 대화 고유 TS 사건 분기를 추가하지 않는다. 고정5명의 옛 repeatable talk 정의는 저장 참조용으로 남기고 일반 대화 실행 경로에서 우회한다. 당소연 만남·압력·재회는 계속 우선 실행한다. 정본 원고 계약과2후속의 실제 비용은 [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)에 둔다.

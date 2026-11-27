@@ -1,0 +1,1905 @@
+[
+  {
+    "id": "tang_medicine",
+    "label": "약과 사람 사이",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“같은 약이라도 삼키는 사람은 다르지요. 병명부터 묻는 버릇을 고치려 합니다.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "“보내 준 약초는 기억하고 있어요. 약이 닿는 일과 마음이 닿는 일은 늘 같은 속도는 아니더군요.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "처방 밖에서 무엇을 묻는지 물어본다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“앓는 동안 누가 곁을 지킬 수 있는지도 물어야 해요. 처방 한 장에 그 품까지 적을 수는 없으니까.”",
+        "choices": [
+          {
+            "id": "care",
+            "label": "도울 일이 있는지 확인한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "지금 받은 부탁이 있는지부터 함께 확인했다.",
+            "effects": [
+              {
+                "op": "campaign"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "그녀는 빈 약봉투를 접었다. 답을 재촉하지 않는 손이었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "tang_soyeon"
+  },
+  {
+    "id": "tang_freedom",
+    "label": "머물 곳을 고르는 일",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“떠날 자유만 이야기하면 남는 사람의 선택은 없어져요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "남는 선택도 자유인지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“어디에 속하는가보다 그곳에서 무엇을 감당할지가 제게는 더 어렵습니다. 대신 정해 주지는 마세요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "그녀는 답 대신 자리를 조금 비켜 주었다. 곁에 앉을지 역시 이쪽 몫이었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "tang_soyeon"
+  },
+  {
+    "id": "tang_family",
+    "label": "가문의 이름",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“당이라는 글자는 약봉투보다 무거울 때가 있어요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "이름과 기술을 떼어 생각할 수 있는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“가문의 기술로 사람을 돌보면서 가문의 방식을 의심할 수도 있겠지요. 둘 중 하나만 진심이라고 할 필요는 없어요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "그녀는 가문 이야기를 거기서 멈췄다. 더 말하지 않을 권리까지 남겨 두었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "tang_soyeon"
+  },
+  {
+    "id": "tang_worry",
+    "label": "쉬는 날의 빚",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“쉬는 날을 정하면 꼭 그날 아픈 사람이 떠올라요. 그렇다고 제가 안 쉬면 모두 나을까요?”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "어떤 도움이 부담스럽지 않은지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“제 걱정을 칭찬으로 돌려주지 않았으면 해요. 오늘은 다만 밥을 식히지 않고 먹고 싶네요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "밥 이야기로 끝나는 대화도 있었다. 오늘의 고민을 큰 맹세로 바꾸지는 않았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "tang_soyeon"
+  },
+  {
+    "id": "jin_practice",
+    "label": "한 수를 익힌다는 것",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“일곱 번 이겼다고 여덟 번째 발끝이 저절로 놓이지는 않더군.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "기본을 다시 익히는 이유를 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“기본 주먹부터 다시 볼 생각이면 시간을 내겠네. 말로 세운 자세는 몸으로 확인해야 하니까.”",
+        "choices": [
+          {
+            "id": "lesson",
+            "label": "기초권법 전수 조건을 확인한다",
+            "intent": "배움 청하기",
+            "approach": "question",
+            "reply": "진무결이 지금 전수할 수 있는지 살폈다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "learn",
+                "target": "fist"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "무공의 이름보다 발 디딜 자리가 먼저 기억에 남았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "jin_mugyeol"
+  },
+  {
+    "id": "jin_rival",
+    "label": "겨루는 까닭",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“이기는 건 좋지. 그런데 상대가 없는 날은 누구를 이겼다고 해야 하나?”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "승부와 수련은 어떻게 다른지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“비무를 원하면 몸부터 살피게. 다친 사람을 이기는 걸 수련이라 부를 생각은 없네.”",
+        "choices": [
+          {
+            "id": "spar",
+            "label": "비무 가능 여부를 살핀다",
+            "intent": "경쟁하기",
+            "approach": "question",
+            "reply": "두 사람의 상태와 의사를 먼저 확인한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "spar"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "승패를 약속하지 않은 채 서로의 거리를 재었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "jin_mugyeol"
+  },
+  {
+    "id": "jin_loyalty",
+    "label": "의리의 뒷값",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“좋은 말은 가벼워. 그 말을 지키느라 놓친 품삯은 가볍지 않고.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "손해까지 각오해야 의리인지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“남이 낼 값을 내 의리라 부르지는 않으려 하네. 자네 생각은 다른가?”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "대답은 같지 않았다. 그래도 다음 말을 할 자리는 남았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          },
+          {
+            "id": "persuade",
+            "label": "서로 감당할 약속을 지키자고 설득한다",
+            "intent": "상대의 응답 이끌기",
+            "approach": "persuade",
+            "reply": "약속의 범위를 함께 정할 수 있을지 살폈다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "jin_mugyeol"
+  },
+  {
+    "id": "jin_school",
+    "label": "사문의 이름을 빌릴 때",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“사문의 명예를 말하고 나면 내가 틀렸다는 말을 하기가 더 힘들어져.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "스승에게도 반론할 수 있는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“청무 어른께 여쭐 문답이 있네. 내 생각을 보내고 답을 기다릴 수는 있지. 가르침을 강요할 수야 없고.”",
+        "choices": [
+          {
+            "id": "letter",
+            "label": "청무에게 문답을 청하는 서신을 부탁한다",
+            "intent": "전수 기회 찾기",
+            "approach": "question",
+            "reply": "진무결은 자신의 문답을 정리해 보낼 뜻을 밝혔다.",
+            "effects": [
+              {
+                "op": "story",
+                "id": "dialogue_lesson"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "편지를 보내는 일과 답을 소유하는 일은 달랐다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "jin_mugyeol"
+  },
+  {
+    "id": "qing_teacher",
+    "label": "가르치는 사람의 빚",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“제자가 묻지 않으면 스승이 옳은 줄로만 알기 쉽지.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "질문을 받는 스승의 책임을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“내 답을 외우기보다 네 몸으로 확인해라. 다만 다치면 틀린 답을 고칠 시간도 잃는다.”",
+        "choices": [
+          {
+            "id": "steps",
+            "label": "청성보법을 배울 수 있는지 살핀다",
+            "intent": "배움 청하기",
+            "approach": "question",
+            "reply": "청무의 현재 전수 조건을 확인했다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "learn",
+                "target": "steps"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "가르침은 허락이면서 책임이었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "qing_mu"
+  },
+  {
+    "id": "qing_rules",
+    "label": "규율의 쓰임",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“문을 닫는 규율도 있고, 돌아올 문을 남기는 규율도 있다.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "규율과 사람의 사정이 어긋나면 어떻게 하는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“규율을 어길 때의 사정만큼 지킬 때 누가 곤란해지는지도 보아라. 답이 늘 같지는 않을 게다.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "청무는 정답을 적어 주지 않았다. 다음 판단은 스스로 해야 했다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "qing_mu"
+  },
+  {
+    "id": "qing_sword",
+    "label": "검을 들기 전의 문답",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“검끝이 곧다고 뜻까지 곧은 것은 아니다.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "기술을 배운 뒤의 책임을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“빈터에서 검을 배울 수는 있다. 그것을 어디에 겨눌지는 내게 맡길 수 없다.”",
+        "choices": [
+          {
+            "id": "sword",
+            "label": "청성검 전수 조건을 확인한다",
+            "intent": "배움 청하기",
+            "approach": "question",
+            "reply": "검을 배울 수 있는 실제 조건을 살폈다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "learn",
+                "target": "sword"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "배울 기회와 판단할 책임이 함께 남았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "qing_mu"
+  },
+  {
+    "id": "qing_student",
+    "label": "먼 곳에 있는 제자",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“가르친 사람이 보이지 않는다고 배운 것이 사라지지는 않지.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "소식을 기다리는 태도를 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“누군가의 소식을 대신 말할 때는 언제, 누구에게 들었는지 붙여라. 걱정은 소식을 만들어 낼 권한이 아니다.”",
+        "choices": [
+          {
+            "id": "news",
+            "label": "직접 알고 있는 소식이 있는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "청무가 실제로 알고 있는 이야기만 청했다.",
+            "effects": [
+              {
+                "op": "share"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "전해 듣지 않은 안부를 지어내지는 않기로 했다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "qing_mu"
+  },
+  {
+    "id": "seo_escort",
+    "label": "표물과 사람",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“짐은 무게를 달면 되는데 사람 약속은 저울에 안 올라가요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "표행에 필요한 도움을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“길에서 약 하나가 아쉬울 때가 있어요. 한석에게 구급 약재를 부탁해 볼 만은 하죠. 재고까지 제가 약속하지는 못해요.”",
+        "choices": [
+          {
+            "id": "waybill",
+            "label": "약방에 확인을 청하는 장부를 함께 본다",
+            "intent": "다른 인물에게 연결",
+            "approach": "question",
+            "reply": "빠진 이름을 확인하는 일에 동행하기로 했다.",
+            "effects": [
+              {
+                "op": "story",
+                "id": "waybill"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "서연은 약방 쪽으로 시선을 돌렸다. 다음 말은 한석에게 들어야 했다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "seo_yeon"
+  },
+  {
+    "id": "seo_work",
+    "label": "한 끼의 품삯",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“강호를 떠돈다는 말은 멋있죠. 끼니를 어디서 사는지도 같이 적으면 덜 멋있고요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "돈과 약속을 함께 묻는 까닭을 듣는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“늦게 받은 품삯으로는 어제 굶은 걸 고칠 수 없어요. 약속할 때 날짜를 묻는 건 야박해서가 아니에요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "서연은 빈손으로도 할 수 있는 약속이 무엇인지 되물었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "seo_yeon"
+  },
+  {
+    "id": "seo_journey",
+    "label": "길을 안다는 말",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“같은 길을 두 번 갔다고 같은 길인 건 아니에요. 돌아올 때는 짐도 마음도 다르니까.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "경험이 있어도 확인해야 하는 것을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“모르는 길은 모른다고 말해요. 아는 길이라도 오늘 갈 수 있는지는 출발 전에 다시 보고요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "지도에서 가까운 곳과 지금 닿을 수 있는 곳을 구분하게 되었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "seo_yeon"
+  },
+  {
+    "id": "seo_bargain",
+    "label": "값을 깎는 말",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“공짜라는 말을 들으면 누가 값을 내는지부터 찾아요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "거래에서 양보할 수 있는 것을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“서로 조건을 아는 흥정은 괜찮아요. 제 몫을 대신 내라는 말까지 호의라고 부르지만 않으면.”",
+        "choices": [
+          {
+            "id": "negotiate",
+            "label": "서로의 부담을 줄일 수 있다고 설득한다",
+            "intent": "조건 협의",
+            "approach": "negotiate",
+            "reply": "합의의 범위를 다시 살폈다.",
+            "effects": []
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "합의할 수 없는 부분도 서로 알게 되었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          },
+          {
+            "id": "threaten",
+            "label": "손해를 들먹여 위협한다",
+            "intent": "상대의 응답 이끌기",
+            "approach": "threaten",
+            "reply": "위협은 말한 사람의 의도와 다른 흔적을 남겼다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "seo_yeon"
+  },
+  {
+    "id": "han_patients",
+    "label": "환자의 다음 끼니",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“약을 먹고 나면 밥을 먹어야지. 약값을 받느라 밥값까지 받아 버리면 처방이 반쪽이야.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "약방 밖에서 필요한 일을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“서연에게 길에서 쓸 구급 약재를 한 묶음 보낼 생각은 있네. 내 재고가 있고 서로 받을 수 있을 때의 이야기지.”",
+        "choices": [
+          {
+            "id": "parcel",
+            "label": "서연에게 구급 약재를 보내 달라고 부탁한다",
+            "intent": "전달 돕기",
+            "approach": "question",
+            "reply": "한석은 재고와 받을 사람을 확인하고 꾸러미를 마련한다.",
+            "effects": [
+              {
+                "op": "story",
+                "id": "dialogue_clinic"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "약 한 묶음의 행선지를 실제로 정할 기회가 생겼다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "han_seok"
+  },
+  {
+    "id": "han_shop",
+    "label": "약방 문을 여는 값",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“약장만 채우면 의원 노릇이 되는 줄 알았지. 문짝 수리도 의원 일일 줄은 몰랐어.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "문을 계속 열어 두는 데 드는 값을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“약초가 필요하면 지금 가진 재고부터 보세. 없는 걸 판다고 장부가 채워지지는 않으니까.”",
+        "choices": [
+          {
+            "id": "buy",
+            "label": "약초 거래 조건을 확인한다",
+            "intent": "거래하기",
+            "approach": "question",
+            "reply": "실제로 살 수 있는 수량과 값을 확인한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "buy"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "치료와 생계는 같은 문으로 드나들었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "han_seok"
+  },
+  {
+    "id": "han_breath",
+    "label": "숨 고르는 법",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“남의 숨을 세는 사람이 제 숨은 자꾸 잊어. 자네도 그렇지 않나?”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "호흡부터 배우는 까닭을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“기초토납을 배울 뜻이면 하루를 내게. 한마디 듣고 내공이 생기는 법은 없네.”",
+        "choices": [
+          {
+            "id": "breathing",
+            "label": "기초토납을 배울 수 있는지 확인한다",
+            "intent": "배움 청하기",
+            "approach": "question",
+            "reply": "전수자의 상태와 하루의 시간을 확인한다.",
+            "effects": [
+              {
+                "op": "opportunity",
+                "action": "learn",
+                "target": "breathing"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "배움에는 말보다 긴 시간이 필요했다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "han_seok"
+  },
+  {
+    "id": "han_life",
+    "label": "살린다는 말의 무게",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“할 수 없는 일에 약속부터 하면 다음 날 약이 아니라 변명부터 찾게 돼.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "실패한 치료 뒤에도 문을 여는 이유를 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“끝내 고치지 못한 일도 기억해야지. 그 기억으로 다른 사람의 사정을 대신 정해서도 안 되고.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "대답을 다 들었어도 쉽게 위로할 수 없는 이야기가 있었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          },
+          {
+            "id": "deceive",
+            "label": "궁한 사정을 꾸며 은전을 얻으려 한다",
+            "intent": "상대의 응답 이끌기",
+            "approach": "deceive",
+            "reply": "거짓 사정에 상대가 어떻게 대응하는지 확인했다.",
+            "effects": []
+          }
+        ]
+      }
+    ],
+    "speaker": "han_seok"
+  },
+  {
+    "id": "daily_work",
+    "label": "오늘의 일과",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“{affiliation}에서 {profession} 일을 합니다. 보이는 일만 있는 게 아니지요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "busy"
+              }
+            ],
+            "text": "“지금은 하던 일을 마무리해야 해요. 짧게라면 듣겠습니다.”"
+          },
+          {
+            "when": [
+              {
+                "op": "hurt"
+              }
+            ],
+            "text": "“오늘은 몸이 먼저 말을 하네요. 긴 이야기는 어렵겠어요.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "일하며 가장 신경 쓰는 것을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“매일 같은 일을 해도 오늘 쓸 힘은 오늘 벌어야 해요. 이야기는 고맙지만 일까지 대신 끝나지는 않으니까.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "짧은 이야기를 마치고 각자의 할 일로 돌아갈 수 있었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_values",
+    "label": "지키려는 것",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“제게는 {value} 이야기가 남 일 같지 않아요.”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "affiliation",
+                "includes": "청성"
+              }
+            ],
+            "text": "“청성의 이름과 제가 지키려는 {value} 사이에서 생각할 일이 많아요.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "그 가치를 지키기 어려웠던 순간을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“좋은 말이라고 모두 같은 값을 치르는 건 아니겠지요. 제 사정은 제 몫이고, 당신 몫은 또 다르니까.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "같은 단어가 다른 무게를 가질 수 있다는 것을 알았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_memory",
+    "label": "함께 겪은 일",
+    "when": [
+      {
+        "op": "shared",
+        "kind": "gift"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“지난번 일은 기억하고 있어요. 당신은 어떻게 기억하나요?”",
+        "variants": [
+          {
+            "when": [
+              {
+                "op": "helped"
+              }
+            ],
+            "text": "“그때 손을 보태 준 일은 잊지 않았어요. 다음 선택까지 빚으로 묶고 싶지는 않지만요.”"
+          }
+        ],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "함께한 일을 다시 짚는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“같이 있었다고 같은 뜻으로 남는 건 아니더군요. 그래도 기억하는 사람이 둘이라는 건 다행이지요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "둘이 실제로 함께 겪은 기억만 되짚었다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_dispute",
+    "label": "어긋난 말의 자리",
+    "when": [
+      {
+        "op": "conflict"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“좋게 끝났다는 말로 덮을 생각이라면 긴 이야기는 하지 맙시다.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "무엇이 아직 남았는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“사과를 받아 주는 일과 전처럼 믿는 일은 같지 않아요. 오늘은 이만큼만 말하겠어요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "갈등을 없던 일로 돌리지는 않았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_news",
+    "label": "전해 줄 만한 소식",
+    "when": [],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“제가 직접 겪었거나 전해 들은 것만 이야기하지요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "새로 전할 수 있는 소식이 있는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“이야기를 옮길 때 누구에게 들었는지도 함께 옮겨 주세요. 모르는 뒷일까지 제 말로 만들지는 말고요.”",
+        "choices": [
+          {
+            "id": "share",
+            "label": "아직 듣지 못한 사실을 전해 듣는다",
+            "intent": "정보 확인",
+            "approach": "question",
+            "reply": "상대가 실제로 아는 소식을 청했다.",
+            "effects": [
+              {
+                "op": "share"
+              }
+            ]
+          },
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "확인되지 않은 부분은 빈칸으로 남았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_study",
+    "label": "배우는 사람의 체면",
+    "when": [
+      {
+        "op": "goal",
+        "value": "study"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“모르는 걸 묻는 날이 제일 길어요. 아는 척한 다음 날은 더 길고요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "배움에서 창피했던 일을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“스승이 보는 앞에서만 고친 자세는 습관이 아니겠지요. 돌아서서도 해 봐야죠.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "대단한 비결 대신 내일 다시 해 볼 일이 남았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_humor",
+    "label": "밥값과 체면",
+    "when": [
+      {
+        "op": "personality",
+        "axis": "sociability",
+        "minimum": 50
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“체면으로 국수를 살 수 있다면 저는 벌써 부자일 겁니다.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "국수집 주인은 뭐라고 했는지 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“아직은 주인이 은전 쪽을 좋아하더군요. 웃었다고 외상 장부가 줄어들지는 않았어요.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "웃음은 작았고 계산은 정확했다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily_medicine",
+    "label": "남을 돕고 난 뒤",
+    "when": [
+      {
+        "op": "goal",
+        "value": "aid"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "opening",
+        "text": "“돕겠다는 말보다 오늘 건넬 수 있는 게 무엇인지 먼저 보려 해요.”",
+        "variants": [],
+        "choices": [
+          {
+            "id": "ask",
+            "label": "도움을 오래 이어 가는 방법을 묻는다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "말을 재촉하지 않고 다음 이야기를 기다렸다.",
+            "effects": [],
+            "next": "detail"
+          },
+          {
+            "id": "decline",
+            "label": "이 화제는 여기까지 듣는다",
+            "intent": "이야기 이해",
+            "approach": "decline",
+            "reply": "말을 아끼기로 했다.",
+            "effects": []
+          }
+        ]
+      },
+      {
+        "id": "detail",
+        "text": "“제 몫을 비워야만 돕는 건 아니겠지요. 계속할 수 있는 만큼이 더 오래 가기도 하니까.”",
+        "choices": [
+          {
+            "id": "listen",
+            "label": "그 뜻을 기억한다",
+            "intent": "이야기 이해",
+            "approach": "question",
+            "reply": "더 큰 희생을 약속하지 않아도 대화는 끝나지 않았다.",
+            "effects": [
+              {
+                "op": "trust",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "rebut",
+            "label": "다른 생각을 이야기한다",
+            "intent": "관점 나누기",
+            "approach": "rebut",
+            "reply": "의견은 부딪혔지만 대화의 자리는 남았다.",
+            "effects": []
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -29,3 +29,5 @@ GM은 무조건 주사위를 요구하지 않는다. 관찰·증언·확정 비�
 ## 이후 범위
 
 장면 유형별 일반 우선도·지역별 Front 조합·다양한 일상 사건 발견·반복 문장 교체·사용자 목적 자유 구성은 P1.4B~D 목표다. 이 구현을 전체 Dynamic Dialogue/Oracle/고급 전투로 표시하지 않는다. 독립 서술기와 AI 권한은 [NARRATIVE_ENGINE](NARRATIVE_ENGINE.md)의 경계를 따른다. 참고 개념·출처는 [REFERENCE_ANALYSIS](REFERENCE_ANALYSIS.md), 검증 결과는 [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md)에 둔다.
+
+P1.4B에서는 일반 반복 대화의 맥락/기억/지식·응답/후속을 DIALOGUE_SYSTEM으로 구현했다. 활성 세션은 중앙에서 캠페인 GM을 대신 표시하고 종료하면 원래 GM으로 돌아간다. 새로운 인과 사실을 GM이 임의로 만들지는 않는다. 위 일반 확장 목표 전체를 완료한 것은 아니다.

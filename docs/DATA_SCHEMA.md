@@ -106,3 +106,13 @@ S01/S02/S04 회귀는 PASS, 저장 실패 주입 S03 전체는 NOT RUN이다. �
 공통 correspondence의 manuscript에 선택 `context:'campaign'`, run에 선택 `expiresBy`, `causes`를 추가했다. 일반 초대·자율 원고 선별에서 context 원고는 제외하고 캠페인 도메인이 기존 beginStory를 호출한다. 실제 deadline은 원고 종료와 expiresBy의 최솟값이며 기존 만료 우선/환원/수신 효과 규칙을 그대로 쓴다. causes는 첫 발신자가 알고 있는 원인 fact만 받으며 첫 발송 fact의 causeIds와 저장 검증에서 대조한다. 기존7원고/구형run은 선택 필드 없이 같은 동작이다.
 
 `selectGameMaster`는 공개 상황·선택·단서·알려진 기한·자신의 판정 결과만 반환한다. 세계 phase·진행·원장·미도착 인수/사망·NPC 목표는 projection에 넣지 않는다. 원시 연산 getTrust/changeTrust/changeHerbs/learnFact/recordWorldFact/transferAsset을 effects.ts로 모으고 기존 import 경로의 re-export를 유지했다. 새로운 IDB store·서버·AI 의존성은 없다.
+
+## P1.4B 대화 저장 계약 — IMPLEMENTED
+
+봉투/State 버전은2를 유지한다. 선택 필드 `dialogue` 누락은 `{version:1,session:null,receipts:[],encounters:{}}`로 마이그레이션한다. 세션은 id/speaker/location/openedAt/topic/node/speech/result/closed를 보존한다. receipt는 actor/speaker/topic/choice/at/factId이고 조합 키는 고유하다. encounters는 `actor>speaker`→마지막 게임 분이다. 세션 인물·화제/노드·영수증 사실·시각·플레이어 claim 참조를 검증한다. 정적 원고는 dialogueContentSchema가 인물/무공/사건·후속 노드·변수와 허용 조건/효과를 검사한다. 상세 실행은 [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)을 따른다.
+
+공통 Contest fact의 선택 필드 `check`는 die1..20/modifier정수/dc정수다. 과거 fact에 필수화하지 않는다. 실제 저장된 outcome과 함께 이번 판정을 설명한다. NPC 내부 신뢰·성격·목표를 공개 projection에 포함하지 않는다.
+
+legacy Event Instance에는 선택 `actorId`를 추가했다. 신규 trigger는 실제 개시자를 저장한다. once_pair는 `(templateId, role, actorId)`의 방향성 있는 쌍으로 제한한다. 과거 actorId 없는 기록은 player가 개시한 것으로 해석하며 기존 once_world/once_character/cooldown 범위를 바꾸지 않는다. 종료·취소/효과 원장과 v1/v2 참조를 그대로 보존한다.
+
+Correspondence의 선택 context에 `dialogue`를 추가한다. 신규2서신은 autonomous:true이지만 해당 문맥의 명시적 대화 선택에서만 시작한다. 일반 자율 후보/사연 목록에 자동 노출되지 않는다. 진행 중 run/message/clock은 기존 구조 그대로 저장한다. 만료 우선/반환/수신1회 규칙을 별도 대화 타이머로 구현하지 않는다.

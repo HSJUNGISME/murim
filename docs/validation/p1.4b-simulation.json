@@ -1,0 +1,320 @@
+{
+  "milliseconds": 12806,
+  "runs": [
+    {
+      "seed": 0,
+      "days": 30,
+      "decisions": 86,
+      "facts": 81,
+      "people": 20,
+      "completed": {
+        "talk": 32,
+        "work": 23,
+        "train": 12,
+        "learn": 10,
+        "aid": 1,
+        "spar": 2,
+        "persuade": 3,
+        "wait": 1
+      },
+      "living": 20,
+      "privateRuns": 5
+    },
+    {
+      "seed": 0,
+      "days": 360,
+      "decisions": 1100,
+      "facts": 688,
+      "people": 20,
+      "completed": {
+        "talk": 498,
+        "work": 76,
+        "train": 88,
+        "learn": 43,
+        "aid": 1,
+        "spar": 12,
+        "persuade": 54,
+        "wait": 264,
+        "travel": 41,
+        "rest": 21
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 0,
+      "days": 1800,
+      "decisions": 5540,
+      "facts": 3341,
+      "people": 20,
+      "completed": {
+        "talk": 2732,
+        "work": 308,
+        "train": 434,
+        "learn": 51,
+        "aid": 1,
+        "spar": 91,
+        "persuade": 218,
+        "wait": 1372,
+        "travel": 205,
+        "rest": 122,
+        "breakthrough": 4
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 1,
+      "days": 30,
+      "decisions": 86,
+      "facts": 79,
+      "people": 20,
+      "completed": {
+        "work": 22,
+        "learn": 12,
+        "train": 10,
+        "aid": 1,
+        "talk": 30,
+        "wait": 4,
+        "spar": 5
+      },
+      "living": 20,
+      "privateRuns": 4
+    },
+    {
+      "seed": 1,
+      "days": 360,
+      "decisions": 1102,
+      "facts": 713,
+      "people": 20,
+      "completed": {
+        "work": 79,
+        "learn": 49,
+        "train": 74,
+        "aid": 1,
+        "talk": 513,
+        "wait": 249,
+        "spar": 41,
+        "persuade": 29,
+        "travel": 41,
+        "rest": 25
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 1,
+      "days": 1800,
+      "decisions": 5549,
+      "facts": 3425,
+      "people": 20,
+      "completed": {
+        "work": 367,
+        "learn": 62,
+        "train": 353,
+        "aid": 184,
+        "talk": 2509,
+        "wait": 1261,
+        "spar": 269,
+        "persuade": 128,
+        "travel": 211,
+        "rest": 184,
+        "gift": 6,
+        "deceive": 11,
+        "breakthrough": 2
+      },
+      "living": 20,
+      "privateRuns": 10
+    },
+    {
+      "seed": 2,
+      "days": 30,
+      "decisions": 86,
+      "facts": 87,
+      "people": 20,
+      "completed": {
+        "talk": 33,
+        "work": 20,
+        "train": 11,
+        "aid": 1,
+        "learn": 11,
+        "persuade": 7,
+        "wait": 1,
+        "spar": 2
+      },
+      "living": 20,
+      "privateRuns": 5
+    },
+    {
+      "seed": 2,
+      "days": 360,
+      "decisions": 1119,
+      "facts": 758,
+      "people": 20,
+      "completed": {
+        "talk": 546,
+        "work": 58,
+        "train": 72,
+        "aid": 1,
+        "learn": 32,
+        "persuade": 81,
+        "wait": 249,
+        "spar": 46,
+        "travel": 13,
+        "rest": 20
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 2,
+      "days": 1800,
+      "decisions": 5609,
+      "facts": 3667,
+      "people": 20,
+      "completed": {
+        "talk": 2833,
+        "work": 251,
+        "train": 331,
+        "aid": 1,
+        "learn": 43,
+        "persuade": 392,
+        "wait": 1254,
+        "spar": 232,
+        "travel": 105,
+        "rest": 143,
+        "gift": 19,
+        "breakthrough": 3
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 3,
+      "days": 30,
+      "decisions": 85,
+      "facts": 80,
+      "people": 20,
+      "completed": {
+        "talk": 29,
+        "work": 25,
+        "train": 10,
+        "aid": 1,
+        "learn": 11,
+        "spar": 4,
+        "persuade": 2,
+        "wait": 1
+      },
+      "living": 20,
+      "privateRuns": 5
+    },
+    {
+      "seed": 3,
+      "days": 360,
+      "decisions": 1108,
+      "facts": 728,
+      "people": 20,
+      "completed": {
+        "talk": 512,
+        "work": 81,
+        "train": 63,
+        "aid": 1,
+        "learn": 40,
+        "spar": 45,
+        "persuade": 53,
+        "wait": 248,
+        "travel": 38,
+        "rest": 25
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 3,
+      "days": 1800,
+      "decisions": 5574,
+      "facts": 3587,
+      "people": 20,
+      "completed": {
+        "talk": 2783,
+        "work": 327,
+        "train": 287,
+        "aid": 1,
+        "learn": 55,
+        "spar": 252,
+        "persuade": 245,
+        "wait": 1272,
+        "travel": 205,
+        "rest": 137,
+        "gift": 4,
+        "breakthrough": 3
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 4,
+      "days": 30,
+      "decisions": 90,
+      "facts": 87,
+      "people": 20,
+      "completed": {
+        "talk": 38,
+        "work": 23,
+        "learn": 8,
+        "train": 10,
+        "aid": 1,
+        "spar": 3,
+        "wait": 2,
+        "persuade": 4
+      },
+      "living": 20,
+      "privateRuns": 5
+    },
+    {
+      "seed": 4,
+      "days": 360,
+      "decisions": 1110,
+      "facts": 735,
+      "people": 20,
+      "completed": {
+        "talk": 531,
+        "work": 80,
+        "learn": 34,
+        "train": 60,
+        "aid": 1,
+        "spar": 50,
+        "wait": 247,
+        "persuade": 40,
+        "travel": 39,
+        "rest": 24,
+        "gift": 1
+      },
+      "living": 20,
+      "privateRuns": 8
+    },
+    {
+      "seed": 4,
+      "days": 1800,
+      "decisions": 5570,
+      "facts": 3564,
+      "people": 20,
+      "completed": {
+        "talk": 2597,
+        "work": 326,
+        "learn": 49,
+        "train": 289,
+        "aid": 194,
+        "spar": 241,
+        "wait": 1307,
+        "persuade": 210,
+        "travel": 218,
+        "rest": 125,
+        "gift": 11,
+        "breakthrough": 2
+      },
+      "living": 20,
+      "privateRuns": 10
+    }
+  ]
+}

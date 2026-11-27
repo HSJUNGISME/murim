@@ -50,3 +50,7 @@ E01/E04/E05/E08과 공통 행위자 비용·판정·효과, S01/S02 일정 복�
 새 등록 `campaign`은 기존 event 대상의 선택 ID를 받는다. 현재 정의25개=공통18+기존 사건6+캠페인1, dispatch 제어3은 별도다. NPC의 Utility 후보17종은 유지한다. campaignOffer/performCampaign도 공통 quote/performAction/최종검증 경로를 거친다. 중재는 기존 persuade를 완료 문맥으로 실행해 D20·의사·관계 효과를 재사용하고, 물량 지원은 gift, 담보와 독립 정산은 공통 transferAsset을 쓴다. 비용/시간은 한 번만 적용한다.
 
 성도·현재 화자·증언·재고·기한·중복 접근은 제출 때 재검사한다. 불가능한 명령은 원본/RNG 불변이고, 적법한 부탁의 거절은 시간과 실제 경험을 남긴다. 확정적 관찰/지원/담보에 주사위를 강요하지 않는다. 상세는 CAMPAIGN_SYSTEM/SCENE_SYSTEM을 따른다. 기존 once_pair 결함과 전체 성장/사망 정책 결정은 이 기능 추가로 해결되었다고 간주하지 않는다.
+
+## P1.4B 맥락 대화
+
+공통 talk의60분과 NPC 사용을 유지하고 전용 사건 외의 고정 반복 문구를 [DIALOGUE_SYSTEM](DIALOGUE_SYSTEM.md)의 세션으로 대체한다. `dialogue`는 플레이어의 응답 명령이며 조회·목록 복귀·종료와 실제 청취/응답의 비용을 구분한다. 판정 접근은 기존 persuade/deceive/threaten 처리기를 재사용하며 중복 판정을 영수증으로 제한한다. 전수/비무/거래 기회는 quote 후 별도 실제 명령이다. dialogue는 NPC 자율 후보에 무조건 추가하지 않는다. NPC talk는 같은 최초 인사 보상·현재 상태·기억 규칙을 쓰되 플레이어 세션을 소유하지 않는다.

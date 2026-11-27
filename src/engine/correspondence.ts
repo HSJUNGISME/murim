@@ -28,7 +28,7 @@ const step = z.object({
   delay: minute.positive(), remoteDelay: minute.default(0), text: z.string().min(1), threshold: minute, effects:z.array(receiptEffect)
 }).strict();
 const manuscript = z.object({
-  context:z.literal('campaign').optional(),autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
+  context:z.enum(['campaign','dialogue']).optional(),autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
   roles: z.array(roleRule).min(2), steps: z.array(step).min(1),
   cooldown: minute.positive().optional()
 }).strict().superRefine((t, ctx) => {
@@ -163,7 +163,7 @@ function post(s:State,t:Story,r:Run,observerAway=false){
   }
   r.messages.push({...route(s,from,to,spec.delay,spec.remoteDelay),kind:spec.kind,status:'pending',factId:f.id});
 }
-export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean;context?:'campaign';expiresBy?:number;causes?:string[]}={}){
+export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean;context?:'campaign'|'dialogue';expiresBy?:number;causes?:string[]}={}){
   const t=stories.find(t=>t.id===id);
   if(!t||options.expiresBy!==undefined&&options.expiresBy<=s.now||t.context!==options.context||t.autonomous!==!!options.initiator||!repeatAllowed(s,t,options.initiator))return false;
   const draw=nextRandomWord(s.rng);

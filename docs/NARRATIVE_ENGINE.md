@@ -35,3 +35,7 @@ P3 AI는 검증된 action intent 제안과 공개 사실의 서술만 맡는다.
 ## P1.4A GM/장면 적용
 
 규칙 기반 GAME_MASTER와 SCENE_SYSTEM은 확정한 캠페인 결과·단서·인지 범위에서 상황과 다음 선택을 만든다. 중재의 실제 결과 문장을 발송 문장에 가리지 않고 함께 보여 주며, 결과 fact→발송 fact→수신→후속 정보의 원인을 연결한다. 본문/원고는 평문이고 캠페인 주요 원고는 JSON에 둔다. 일부 도메인 문장은 여전히 TypeScript에 있으므로 독립 범용 서술기 완료로 보지 않는다. 세계의 미인지 인수를 장면 선정으로 먼저 공개하지 않는다. AI는 연결하지 않았다.
+
+## P1.4B 발언과 실제 결과
+
+대화 원고는 dialogue.json, 검증은 dialogueContent.ts, 세션/처리는 dialogue.ts, 공개 표시는 selectDialogue다. 서술을 읽는 것과 사건을 해결하는 것을 구분한다. fact/claim/기억/관계/배역/배송/전수는 기존 엔진 효과만 바꾸고 원고가 사실을 만들어 대신하지 않는다. 현재 발언/최근 판정·새 정보/과거 대화 기록을 UI에서 분리한다. 주사위의 실제 die/modifier/dc/outcome과 독립적인 상대 의사를 함께 표시한다. 문학적 제작 원칙과 출처 범위는 [DIALOGUE_GUIDELINES](DIALOGUE_GUIDELINES.md), [LITERARY_REFERENCE](LITERARY_REFERENCE.md)를 참조한다.

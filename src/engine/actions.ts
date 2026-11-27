@@ -1,3 +1,4 @@
+import {dialogueOffer,performDialogue,openDialogue} from './dialogue';
 import {campaignOffer,performCampaign,observeCampaignDialogue} from './campaign';
 import {recordWorldFact,transferAsset} from './effects';
 import {travelling} from './autonomy';
@@ -28,6 +29,7 @@ const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
 export const definitions:Record<string,Definition>={
+  dialogue:{label:'대화 응답',target:'event',minutes:0},
   campaign:{label:'상황에 응하다',target:'event',minutes:0},
   story:{label:'사연에 참여',target:'event',minutes:60},trial:{label:'입문 시험에 응하다',target:'event',minutes:1440},
   ...Object.fromEntries(['help','decline','care','ask_help'].map(id=>[id,{label:id,target:'event',minutes:60} as Definition])),
@@ -56,6 +58,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
   else if(def.target==='event'){
     if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
+    else if(action==='dialogue')return dialogueOffer(s,target);
     else if(action==='campaign')return campaignOffer(s,target);
     else if(action==='story'){
       const invitation=invitations(s).find(x=>x.id===target);
@@ -98,11 +101,11 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   if(!q.reason&&p&&p.money+(options.prepaid??0)<q.fee)q.reason='은량이 부족합니다.';
   return q;
 }
-function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,outcome?:ReturnType<typeof classify>){
+function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,outcome?:ReturnType<typeof classify>,check?:State['facts'][number]['check']){
   if(p!==s.player&&!other&&['work','rest','train','explore','wait'].includes(kind))return;
   const actors=other?[p,other]:[p];
   const deaths=actors.filter(a=>!a.alive).map(a=>a.id);
-  const {id}=recordWorldFact(s,{kind,text,actorIds:actors.map(a=>a.id),outcome,...(deaths.length?{deaths}:{})});
+  const {id}=recordWorldFact(s,{kind,text,actorIds:actors.map(a=>a.id),outcome,...(check?{check}:{}),...(deaths.length?{deaths}:{})});
   if(deaths.length){
     const witness=Object.values(s.npcs).filter(n=>n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id)&&!actors.includes(n))
       .sort((a,b)=>a.id<b.id?-1:1)[0];
@@ -127,11 +130,12 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest){
   const physical=id==='spar'||id==='hostile';
   const willingness=Math.max(-4,Math.min(4,Math.floor((trust-30)/10)+(n.affiliation===p.affiliation?1:0)
     +(id==='aid'&&n.goal.includes('환자')?2:0)));
-  const margin=roll(s)+p.insight+(physical?4*(p.realm-n.realm):willingness)-(11+n.insight);
+  const check={die:roll(s),modifier:p.insight+(physical?4*(p.realm-n.realm):willingness),dc:11+n.insight};
+  const margin=check.die+check.modifier-check.dc;
   const result=classify(margin);
-  applyContest(s,p,n,id,result);
+  applyContest(s,p,n,id,result,check);
 }
-function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typeof classify>){
+function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typeof classify>,check:NonNullable<State['facts'][number]['check']>){
   const e=social[id].outcomes[result];
   const cash=Math.min(e.cash,n.money);
   p.money+=cash;n.money-=cash;p.herbs+=e.herbs;n.herbs-=e.herbs;
@@ -142,12 +146,12 @@ function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typ
   let text=e.cash>0&&cash===0?'건넬 은전이 없어 두 사람은 빈손으로 헤어졌다.':e.text;
   if(cash)text+=` 은량 ${cash/100}량이 오갔다.`;
   if(!p.alive||!n.alive)text+=` ${p.alive?n.name:p.name}의 생애가 여기서 끝났다.`;
-  record(s,p,n,id,`${p.name} · ${n.name}\n${text}`,result);
+  record(s,p,n,id,`${p.name} · ${n.name}\n${text}`,result,check);
 }
 function narrate(key:keyof typeof prose,values:Record<string,string>={}){
   return prose[key].replace(/\{(actor|target|art|place|fare)\}/g,(_,field:string)=>values[field]??'');
 }
-export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}){
+export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{
   const actorId=cmd.actorId??'player';
   const target=cmd.target??(cmd.action==='buy'?'han_seok':cmd.action==='spar'?'jin_mugyeol':undefined);
   const q=quote(s,actorId,cmd.action,target,cmd.amount,{completing:options.scheduled,prepaid:options.prepaid});
@@ -162,6 +166,9 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='dialogue'){
+    const error=performDialogue(s,cmd);if(error)return error;finish(q.minutes);return '';
+  }
   if(q.action==='campaign'){
     const error=performCampaign(s,cmd);if(error)return error;finish(q.minutes);return '';
   }
@@ -175,8 +182,8 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'help':case 'decline':sendResponse(s,q.action==='help'?'item':'decline');break;
     case 'ask_help':askThirdParty(s);break;
     case 'talk':
-      if(p===s.player&&n!.id!=='player'&&triggerEvent(s,'talk',n!.id))break;
-      changeTrust(s,n!.id,1,p.id);text=narrate('talk',{actor:p.name,target:n!.name});break;
+      if(p===s.player&&n!.id!=='player'&&availableEvents(s,'talk',n!.id).some(t=>!t.id.startsWith('talk_'))&&triggerEvent(s,'talk',n!.id))break;
+      openDialogue(s,p.id,n!.id);break;
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;

@@ -2,7 +2,7 @@
 
 한국어 텍스트 기반 싱글 플레이 ABSOLUTE SANDBOX TRPG. 사천에서 인물의 행동과 인연이 실제 세계와 다른 인물의 미래에 영향을 준다. 핵심 독자는 20대 남성 무협 웹소설 독자이며 무료 공개 웹게임을 목표로 한다.
 
-통합 개발 명세는 v1.1이다. 현재 앱은 P1.3 기반과 P1.4A 캠페인 세로 단면을 가진 부분 시제품이며 package 버전은 0.1.0이다. 전체 P1 검수 완료와 실제 웹게임 공개는 후속 작업이다. 핵심 게임은 계정·서버·AI API 없이 로컬에서 실행한다.
+통합 개발 명세는 v1.1이다. 현재 앱은 P1.3 기반·P1.4A 캠페인·P1.4B 맥락 대화를 가진 부분 시제품이며 package 버전은 0.1.0이다. 전체 P1 검수 완료와 실제 웹게임 공개는 후속 작업이다. 핵심 게임은 계정·서버·AI API 없이 로컬에서 실행한다.
 
 ## 실행과 검증
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-터미널에 표시된 주소를 연다. 직접 만들기 또는 무작위 생성으로 성도 약방 보조·청성 입문 후보 중 하나를 시작한다. 성도에서는 ‘수레와 장부를 살핀다’에서 첫 갈등과 한석·서연의 증언을 따라가거나 자유 행동을 선택한다. 무작위/청성 시작은 실제 성도에 도착한 뒤 조건에 맞을 때 참여한다. 대화를 모은 뒤 중재·약초 분담·품삯 담보를 선택할 수 있다. 교류·생활·수련·이동·기존 사연도 계속 사용할 수 있다. 모바일에서는 상단 메뉴와 주변 소식 버튼을 사용한다.
+터미널에 표시된 주소를 연다. 직접 만들기 또는 무작위 생성으로 성도 약방 보조·청성 입문 후보 중 하나를 시작한다. 성도에서는 ‘수레와 장부를 살핀다’에서 첫 갈등과 한석·서연의 증언을 따라가거나 자유 행동을 선택한다. 무작위/청성 시작은 실제 성도에 도착한 뒤 조건에 맞을 때 참여한다. 대화를 모은 뒤 중재·약초 분담·품삯 담보를 선택할 수 있다. 교류·생활·수련·이동·기존 사연도 계속 사용할 수 있다. 일반 대화에서는 화제→질문→응답을 선택한다. 한석의 구급 약재와 진무결의 문답 서신은 실제 전달 시간이 필요하며 전수/거래는 별도 행동이다. 모바일에서는 상단 메뉴와 주변 소식 버튼을 사용한다.
 
 ```sh
 npm run typecheck
@@ -46,7 +46,8 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 | [CAMPAIGN_SYSTEM](docs/CAMPAIGN_SYSTEM.md) | 계층적 갈등·사천의 균열·참여/독립 진행 |
 | [GAME_MASTER](docs/GAME_MASTER.md) | 규칙 기반 상황·징후·기회·후속 장면 선정 |
 | [SCENE_SYSTEM](docs/SCENE_SYSTEM.md) | 장면 유형·목적/접근·전이·중단/이탈 |
-| [DIALOGUE_SYSTEM](docs/DIALOGUE_SYSTEM.md) | 증언·단서·화제 그래프와 동적 대화의 범위 |
+| [DIALOGUE_SYSTEM](docs/DIALOGUE_SYSTEM.md) | 맥락 화제·세션·판정·기억·반복·후속 행동 |
+| [LITERARY_REFERENCE](docs/LITERARY_REFERENCE.md) · [NARRATIVE_PATTERNS](docs/NARRATIVE_PATTERNS.md) · [DIALOGUE_GUIDELINES](docs/DIALOGUE_GUIDELINES.md) | 공개 문학 근거·독자 원고 패턴·인물 목소리 |
 | [GAME_DESIGN](docs/GAME_DESIGN.md) | 시작·장면·선택·기록·종료의 플레이 흐름 |
 | [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md) | Pretendard·UI V2·반응형·접근성 |
 | [DATA_SCHEMA](docs/DATA_SCHEMA.md) | 실제 타입·Zod·저장·이관과 목표 데이터 |
