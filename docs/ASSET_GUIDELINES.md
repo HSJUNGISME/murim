@@ -4,17 +4,19 @@
 
 | 유형 | 권장 비율 | 용도 |
 |---|---|---|
-| portrait | 1:1 | 대화/인물 정보 |
+| portrait | 원본 비율(현재1122:1402)·contain | 대화/인물 정보 |
 | character | 4:5 | 첫 등장/인물 소개 |
 | scene | 16:9 | 현재 사건 |
 | key_visual | 4:5 또는16:9 | 캠페인 |
 | martial_card | 2:3 | P2.2 무학공방 카드 |
 | location | 16:9 | 장소 |
 
-현재 `src/data/assets.json`은 빈 목록이다. `assets.ts` Zod가 ID, 인물/장소/사건/장면 단계/무공/초식 참조, 유형, `/art/` 안의 로컬 이미지 경로(webp/avif/png/jpg), 버전, DRAFT/REVIEW/CANON/DEPRECATED, 출처·제작자·라이선스·권리 기록, 생존/현장 조건을 검사한다. 필수 고지가 없거나 알려지지 않은 연결 ID·외부 URL·상위 경로는 거부한다.
+현재 실제 파일/권리/수량·증분 등록 운영은 루트 ASSET_REGISTRY의 Artwork v1.1을 따른다. 입력 원본 메타데이터(artwork/Asset_Registry.json)와 사용 조건(artwork/mappings.json)을 조합하여 src/data/assets.json을 생성하며 이 파일을 직접 이중 관리하지 않는다.
 
-현재 실행 연결은 **초상화(주변 인물/대화/인연), 대표 이미지(인물 시트/인연 상세), 장소(현재 장면/지도), 서사 장면(인지한 사건/캠페인 장면), 캠페인 Key Visual**이다. 유형별 타깃을 분리하며 `campaignId`, `campaignNode`, 소속/직업 조건을 검증한다. 같은 이미지를 잘못된 유형의 화면에서 재사용하지 않는다. 실제 인지·장소·생존/이동·사건 단계가 맞는 CANON 등록만 선택한다. 무공/카드 참조는 메타데이터만 검증하며 카드 UI는 PLANNED다. JSON의 CANON 표기는 실제 디자인 확인·권리 기록과 함께 유지해야 하며 코드가 권리 검토를 대신하지 않는다.
+assets.ts의 Zod는 ID·인물/장소/사건/캠페인 노드/무공·초식 참조, 유형, 안전한 /art/ 경로, 출처·권리 기록, 생존/현장·소속/직업·시간대 조건을 검사한다. 검수 상태 DRAFT/REVIEW/CANON/DEPRECATED와 표시 허용 usage:enabled/candidate를 구분한다. 기존 CANON manifest는 호환되며 명시적인 candidate는 표시하지 않는다. 이번 REVIEW 그림은 명시적 매핑과 권리 근거로만 활성화하며 CANON으로 승격하지 않는다. 메타데이터 검수 등급만으로 활용 후보를 제외하지 않는다.
 
-원본 등록용 `asset-inbox/`는 Git에서 제외한다. 최적화·권리 확인한 파생 파일은 `public/art/characters/`, `locations/`, `scenes/`, `martial-arts/`, `key-visuals/`에 유형대로 두고 기존 assets.json에 등록한다. 원본 이미지가 제공되지 않아 실제 등록0이며 fixture는 검수 전용이다.
+초상/대표 그림은 실제 인지·생존·위치·이동/직업과 낮·밤 조건을 따르고, 장소 그림은 현재 실제 거점, 배경 그림은 인지한 사건/캠페인의 실제 노드·단계에만 표시한다. 비공개 결말이나 미활성 NPC·미구현 장소를 이미지로 만들지 않는다. EVENT에 인물이 그려져 있다는 이유로 임의의 플레이어/배역을 대입하지 않는다. source의 event_scene_key는 분류 키이며 실제 엔진 eventId가 아니다. 후속 실제 장면과 얼굴/복식/행위/장소가 맞을 때 매핑한다.
 
-UI Artwork는 projection의 선택만 받고 lazy/async 로드한다. 미등록이면 아무 이미지 영역도 만들지 않으며 로드 실패는 해당 이미지를 감추고 원래 서술·선택을 보존한다. 미발생 사건이나 미인지 원격 결말을 장면 그림으로 출력하지 않는다. 텍스트 대비/모바일 크기·용량·캐시·디코드 비용을 도입 때 확인한다. 최적화 전후 파일과 가공 조건은 REGISTRY에 남긴다. 현재 도입 이미지0, 미래 아트 대화 제작물도 파일·확정 근거·권리 확인 전에는 실제 사용으로 세지 않는다.
+public/art/characters, locations, scenes, martial-arts, key-visuals 구조는 유지한다. 등록은 원본 WebP 바이트 복사이며 재압축/리사이즈/크롭/색보정0이다. 현재5표시 슬롯과 P2.2 martial_card 슬롯은 실행 가능하지만 실제 Key Visual·무공 카드 그림은 아직 등록0이다. artwork의 유형과 runtime의 표시 슬롯은 구분한다. 예를 들어 MAP 약방 그림은 인지한 약방 대화의 scene 배경으로 사용할 수 있지만 인물 초상으로 사용하지 않는다.
+
+UI Artwork는 projection만 받고 lazy/async 로드한다. 조회는 시간/RNG/세계 상태를 바꾸지 않는다. 미등록이면 이미지 영역을 만들지 않고 실패 시 원래 서술·선택을 보존한다. 원본 종횡비·전 영역을 contain/height:auto로 유지한다. 큰 화면은 최대420px, 모바일은260px로 공간을 제한한다. 초상도 사각형 cover 크롭을 사용하지 않는다. 모든 그림 일괄 preload나 갤러리로 비공개 세계 정보를 노출하지 않는다. 실기기/저속망·세부 화질/성능 검수는 실제 실행 여부를 별도 기록한다.

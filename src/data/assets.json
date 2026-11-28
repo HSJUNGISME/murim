@@ -1,1 +1,399 @@
-[]
+[
+  {
+    "id": "m005_0",
+    "type": "location",
+    "locationId": "tang",
+    "path": "/art/locations/m005/97c93377515cdabc672fb1e0944198c669088753bfee48a8a2ca3335424b0ac4.webp",
+    "alt": "세가형 건물과 정원 연못 및 다리",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m008_0",
+    "type": "location",
+    "locationId": "chengdu",
+    "path": "/art/locations/m008/885014b19345eb6115cb650d5b203e609b407168437b63cda7a855d126526c5d.webp",
+    "alt": "수로와 시장, 성문이 함께 보이는 도시",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m010_0",
+    "type": "scene",
+    "eventId": "sichuan_fracture",
+    "campaignNode": "han",
+    "locationId": "chengdu",
+    "sceneId": "active",
+    "path": "/art/locations/m010/d4d30bce37466239126565eab23bad2d5e99ab76e145ae97eb2940354995df09.webp",
+    "alt": "약재 서랍과 약재 저울이 있는 약방 실내",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m010_1",
+    "type": "scene",
+    "eventId": "sichuan_fracture",
+    "campaignNode": "han_detail",
+    "locationId": "chengdu",
+    "sceneId": "active",
+    "path": "/art/locations/m010/d4d30bce37466239126565eab23bad2d5e99ab76e145ae97eb2940354995df09.webp",
+    "alt": "약재 서랍과 약재 저울이 있는 약방 실내",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m010_2",
+    "type": "scene",
+    "eventId": "han_last",
+    "locationId": "chengdu",
+    "sceneId": "active",
+    "path": "/art/locations/m010/d4d30bce37466239126565eab23bad2d5e99ab76e145ae97eb2940354995df09.webp",
+    "alt": "약재 서랍과 약재 저울이 있는 약방 실내",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m010_3",
+    "type": "scene",
+    "eventId": "tang_after",
+    "locationId": "tang",
+    "sceneId": "active",
+    "path": "/art/locations/m010/d4d30bce37466239126565eab23bad2d5e99ab76e145ae97eb2940354995df09.webp",
+    "alt": "약재 서랍과 약재 저울이 있는 약방 실내",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m011_0",
+    "type": "scene",
+    "eventId": "wuxia_ring",
+    "locationId": "chengdu",
+    "sceneId": "active",
+    "path": "/art/locations/m011/821b4100bf9f54b608b291cc56a787226d0ba46acb7598427b82510646cbb4a9.webp",
+    "alt": "무기 거치대와 연무장 건물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m013_0",
+    "type": "location",
+    "locationId": "qingcheng",
+    "path": "/art/locations/m013/49930f05164508dda5dae0ccb48e7c45e9a7ff83678299d1386cdf3b6facac18.webp",
+    "alt": "폭포와 산악 문파 건축물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p001_0",
+    "type": "portrait",
+    "characterId": "seo_yeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        18,
+        6
+      ]
+    },
+    "path": "/art/characters/p001/5ecbce3e7d9019540b04c16efc7aae3e883a26363ab97700fc03dd946b71cc2f.webp",
+    "alt": "어두운 수레 주변에 앉아 잔을 든 표사형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p002_0",
+    "type": "character",
+    "characterId": "seo_yeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        18,
+        6
+      ]
+    },
+    "path": "/art/characters/p002/00221822276e4c637833fcb418d8de59b7a626cca6aa5d8d6f4ae6fe2d6a0479.webp",
+    "alt": "어두운 수레 위에 한쪽 다리를 올리고 앉은 표사형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p004_0",
+    "type": "character",
+    "characterId": "han_seok",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/characters/p004/59bc9f5ed716c1b6c6d2fe00a3f801df489074d3a99309088f92e07dc7c8515d.webp",
+    "alt": "햇살 아래 약재를 살피는 백발 노인",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p009_0",
+    "type": "character",
+    "characterId": "tang_soyeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "의원 견습"
+    },
+    "path": "/art/characters/p009/a378484e59969e9bbc0f54f7919236511ead201687ef01b57b89583a44dd7fb2.webp",
+    "alt": "암부가 넓은 약방에서 다리를 교차하고 앉은 여성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p010_0",
+    "type": "portrait",
+    "characterId": "tang_soyeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/characters/p010/60b02f4220ca14884a15f505406fe0c7fc5aa9289481ddf403a86921e9a3d42e.webp",
+    "alt": "녹색과 미색 의복을 입고 서 있는 여성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p011_0",
+    "type": "portrait",
+    "characterId": "tang_soyeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        18,
+        6
+      ]
+    },
+    "path": "/art/characters/p011/d4d99722adc638c0a1f552905d432c5c85f7eedac108df6f0c2224d9ddb4388e.webp",
+    "alt": "약방 등불 옆에서 턱을 괴고 앉은 여성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p017_0",
+    "type": "portrait",
+    "characterId": "seo_yeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/characters/p017/09cc7768a5729fab81f4eda493020d47d50b16acd7eba7cb227b5cd1fbda9d53.webp",
+    "alt": "낮의 수레 주변에 앉은 표사형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p017_1",
+    "type": "character",
+    "characterId": "seo_yeon",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/characters/p017/09cc7768a5729fab81f4eda493020d47d50b16acd7eba7cb227b5cd1fbda9d53.webp",
+    "alt": "낮의 수레 주변에 앉은 표사형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p028_0",
+    "type": "portrait",
+    "characterId": "jin_mugyeol",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        18,
+        6
+      ]
+    },
+    "path": "/art/characters/p028/4f3840f7f49d698852dcc3cade8d131f27b33255c2424d7133680d42ed59ba73.webp",
+    "alt": "붉은 달 아래 어두운 배경에서 앉은 무인",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p028_1",
+    "type": "character",
+    "characterId": "jin_mugyeol",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "hours": [
+        18,
+        6
+      ]
+    },
+    "path": "/art/characters/p028/4f3840f7f49d698852dcc3cade8d131f27b33255c2424d7133680d42ed59ba73.webp",
+    "alt": "붉은 달 아래 어두운 배경에서 앉은 무인",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p030_0",
+    "type": "portrait",
+    "characterId": "qing_mu",
+    "path": "/art/characters/p030/bbf8feb3d471ef1bd7880fc0d98806429152568ead4dcacdfd093593cd1000f1.webp",
+    "alt": "어두운 실내에서 두루마리를 펼쳐 읽는 백발 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p030_1",
+    "type": "character",
+    "characterId": "qing_mu",
+    "path": "/art/characters/p030/bbf8feb3d471ef1bd7880fc0d98806429152568ead4dcacdfd093593cd1000f1.webp",
+    "alt": "어두운 실내에서 두루마리를 펼쳐 읽는 백발 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p031_0",
+    "type": "portrait",
+    "characterId": "han_seok",
+    "path": "/art/characters/p031/5c8b90b51bdf15febf05684498b4434aacd074fe313ac548464952778b46653c.webp",
+    "alt": "어두운 약방에서 저울을 다루는 백발 노인",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p031_1",
+    "type": "character",
+    "characterId": "han_seok",
+    "path": "/art/characters/p031/5c8b90b51bdf15febf05684498b4434aacd074fe313ac548464952778b46653c.webp",
+    "alt": "어두운 약방에서 저울을 다루는 백발 노인",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  }
+]

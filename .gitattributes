@@ -1,0 +1,3 @@
+# Preserve supplied evidence byte-for-byte, including its original CRLF/EOF spacing.
+docs/artwork/source-v1.1/Asset_Registry.csv -text whitespace=cr-at-eol
+docs/artwork/source-v1.1/Artwork_Review.md -text whitespace=-blank-at-eof

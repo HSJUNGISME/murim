@@ -1,6 +1,6 @@
 # MURIM — ASSET REGISTRY
 
-외부 시각·음향 에셋의 선정 기준과 실제 사용 목록의 정본이다. 기준일 2026-11-27. 운영 결정은 [ART-01 / ASSET-01~02](docs/DECISION_LOG.md), 화면 기준은 [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md)을 따른다. 개발 라이브러리는 package.json/lockfile에서 관리하며 이 목록의 게임 에셋 수량과 구분한다.
+외부 시각·음향 에셋의 선정 기준과 실제 사용 목록의 정본이다. 기준일 2026-11-28. 최신 이미지 도입 결과는 아래 Artwork v1.1을 따른다. 운영 결정은 [ART-01 / ASSET-01~02](docs/DECISION_LOG.md), 화면 기준은 [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md)을 따른다. 개발 라이브러리는 package.json/lockfile에서 관리하며 이 목록의 게임 에셋 수량과 구분한다.
 
 ## 디자인 기준과 권한
 
@@ -37,7 +37,7 @@
 
 이번 정책 작업에서 기존 폰트와 OFL 파일을 변경하지 않았다. 웹 사용·재배포·가공 조건은 위 공식 라이선스에 근거한다. 2026-11-27 공식 v1.3.9 배포본과 기존 바이너리·고지를 각각 바이트/해시 대조하여 일치를 확인했다. 검증 결과는 IMPLEMENTATION_STATUS에도 기록한다.
 
-## 수량과 비외부 항목
+## 수량과 비외부 항목 (2026-11-27 이력)
 
 현재 게임에 포함된 외부 에셋은 **폰트 1종**, 해당 바이너리 1개·라이선스 고지 1개다. 외부 이미지·아이콘·텍스처·애니메이션·BGM·효과음은 각각 0종이다. 새 도입은 0종이다.
 
@@ -50,3 +50,29 @@
 ## P1.5 적용 환경 (2026-11-28)
 
 5개 표시 유형(초상/대표/장소/서사 장면/Key Visual)의 실제 UI 슬롯과 생존·장소·인지·유형 조건, 로딩 실패 텍스트 fallback을 연결했다. asset-inbox는 Git 제외, public/art 유형별 폴더를 준비했다. 이번 전달 자료는 WORLD & LORE 문서이며 실제 이미지 파일은 제공되지 않아 assets.json 등록0, 신규 외부 에셋0을 유지한다. 테스트의 인라인1픽셀 PNG/manifest는 화면 연결 확인용이며 확정 디자인/실제 도입 이미지로 집계하지 않는다.
+
+
+## Artwork v1.1
+
+**2026-11-28 사용자 제공 173개 WebP 전체를 활용 후보로 등록했다.** 이전 등록0 기록은 각 단계의 이력이다. EVENT124 / MAP14 / PORTRAIT35, 총90,193,768bytes(86.02MiB). 제작자명·제작 도구·별도 라이선스 원문은 미제공이다. 사용자는 이173개의 **MURIM 웹게임 사용 및 Public GitHub 원본 파일 재배포 허용** 질문에 “응”으로 확인했다. 이 사용자 확인을 권리 근거로 기록하며 외부 플랫폼의 특정 라이선스나 프로젝트 전체 오픈소스 라이선스를 추정하지 않는다. 이번 가공은 **WebP 무변환 바이트 복사**뿐이며 추가 편집/가공 권한은 확인하지 않았다. 후속 새 이미지에 이 확인을 자동 확장하지 않는다.
+
+- 원본 출처/이전 경로/Asset ID/검수 등급·이력/해시/크기/해상도의 정본: [artwork/Asset_Registry.json](artwork/Asset_Registry.json). 원본 파일은 asset-inbox에 그대로 보존하며 Git 제외한다.
+- 권리 확인 상세/대상 ID: [artwork/rights.json](artwork/rights.json). 이 절이 선정·권리 정책의 정본이며 JSON은 확인 범위를 기계적으로 검사한다. 제작자/도구 미제공과 사용자 확인에 의한 재배포를 구분한다.
+- 실제 바인딩과 콘텐츠 의존성: [artwork/mappings.json](artwork/mappings.json). 검수 등급을 이유로 후보에서 제외하지 않는다. `auto_apply:false`와 REVIEW를 유지한 채 이번 명시적 통합에서 선택한 연결만 `usage:enabled`로 생성한다. 최종 외형의 CANON 승격이나 성별·소속 변경이 아니다.
+- 보존 이력: artwork/imports의 SHA-256 이름 JSON은 입력의 바이트 그대로인 불변 스냅샷이다. [입력 CSV](docs/artwork/source-v1.1/Asset_Registry.csv)와 [제공 검수 원문](docs/artwork/source-v1.1/Artwork_Review.md)도 수정하지 않는 근거 자료다. 편집할 두 번째 Registry로 운영하지 않는다. 이전 HOLD라는 **이력 문자열**은 보존하지만 HOLD 폴더를 만들지 않는다.
+- 생성물: src/data/assets.json, [개별 매핑 보고서](docs/artwork/MAPPING_REPORT.md), [파일 대조 결과](docs/artwork/verification.json). 직접 이중 편집하지 않는다. public/art/{scenes,locations,characters}/{Asset ID}/{SHA-256}.webp는 콘텐츠 주소 경로이며 충돌 시 덮어쓰기를 거절한다. 기존 martial-arts/key-visuals 경로를 유지한다.
+
+실제 표시 연결은 **15이미지/22바인딩**이다. MAP5개(3거점 전경, 약방·교류회 배경)와 기존5인에 대한 PORTRAIT10개(시간대별 초상·대표 그림)를 사용한다. 초상은 source의 ID 후보를 사용하는 REVIEW 표현이며 최종 identity lock을 대신하지 않는다. 당소연의 의원 견습 대표 그림에는 실제 직업 조건을 둔다. 서연은 낮/밤, 진무결의 붉은 달 그림은 밤에만 선택한다. 현재 생존·이동·위치·인지/사건 단계도 재검사한다. 원본 초상1122×1402의 전 영역을 contain으로 표시하여 정사각형 강제 크롭을 제거했다.
+
+나머지 **158개(EVENT124 / MAP9 / PORTRAIT25)**는 파일도 배포 경로에 준비된 활용 후보다. 개별 요구 조건은 매핑 보고서에 기록했다. EVENT124개는 특정 얼굴/복식·장소·상황을 포함하므로 현 사건에 무조건 덮어씌우지 않는다. 실제 배역과 이미지의 정체성/행위가 맞는 장면 바인딩 또는 콘텐츠 확장이 필요하다. 미활성 인물24장과 미배정 인물1장을 기존 가변 NPC에 임의 배정하지 않았다. 인질/강요/친밀/미성년/사망 장면은 실제 상태·상호 의사·인지·표현 정책과 함께 검토한다. 새 인물/새 거점/사건을 구현했다고 집계하지 않는다. 신규 Key Visual0, 원본 폰트/OFL 변경0.
+
+### 증분 운영
+
+1. 새 WebP를 asset-inbox/event, map, portrait 아래에 추가한다. 원본을 삭제·덮어쓰기·재압축하지 않는다.
+2. `npm run assets:discover`로 미등록 파일의 다음 ID/해시/해상도 제안을 asset-inbox/Registration_Proposal.json에 만든다. 이는 자동 세계관 배정/권리 승인이 아니다. 기존 ID는 재발급하지 않는다.
+3. 제작 출처·설명·검수 이력·권리 확인을 보충한 입력 Registry(JSON, assets 배열)를 준비하고 `npm run assets:import -- 입력경로`를 실행한다. 기존 레코드는 그대로 유지하며 신규 ID만 병합한다. 동일 ID의 메타데이터/바이트 변경은 거부한다. 변경판은 새 ID와 별도 이전 ID 참조/이력으로 추가한다. 입력의 원래 필드는 스냅샷에 보존한다. 원본 Registry에 없는 신규 파일도 제안→메타데이터 보완→import 순서로 등록 가능하다.
+4. 새 자료에 대한 별도 권리 근거와 대상ID를 rights.json에 기록한다. 최초173개 확인을 새 자료의 권리로 간주하지 않는다. 권리 대상에서 빠진 파일은 sync가 공개 경로로 복사하기 전에 거절한다. 실제 타깃/상황 바인딩은 mappings.json에서만 편집한다. 신규 항목은 기본적으로 바인딩 없는 활용 후보로 추가된다.
+5. `npm run assets:sync`로 검증 후 바이트 복사/manifest/보고서를 재생성한다. `npm run assets:verify`로 원본·배포본을 대조한다. inbox 없는 checkout도 배포본으로 검증 가능하며 명시적으로 `npm run assets:verify -- --public`을 사용할 수 있다. Node 기본 모듈만 쓰며 신규 의존성0이다.
+6. 기본 검수/관련 E2E와 공개 전 민감정보·권리/변경 범위를 확인하고 의미 단위 commit/push한다. 이력/원본을 초기화하지 않는다.
+
+메타데이터 점검에서 EXIF0·XMP1(e056, 방향 속성)을 확인했으며 해당 XMP의 회사/이메일/개인 경로/토큰 패턴0이다. 원본 메타데이터를 제거하거나 변환하지 않았다. 전체 디코드/PC·모바일 표시의 실제 결과는 IMPLEMENTATION_STATUS 및 [브라우저 디코드 집계](docs/artwork/browser-decode.json)에 기록한다. 모든 파일을 배포 가능한 경로에 두되 게임에서173개를 preload하지 않는다. 현재 선택된 그림만 lazy/async 로드하고 실패 시 원래 텍스트·선택을 유지한다. 원본 PNG 부재로 PNG→WebP 화질·ICC 일치/변환 손실의 독립 재검증은 NOT RUN이다. 연락 시트 수준 전체 구도 검토와 전 해상도 픽셀별 미세 검수는 구분한다. 저속망·실기기·종합 메모리/성능은 NOT RUN이며 원본90MB의 배포 용량 비용이 있다.

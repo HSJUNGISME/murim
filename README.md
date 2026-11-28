@@ -73,3 +73,6 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 개인 Public 저장소는 [HSJUNGISME/murim](https://github.com/HSJUNGISME/murim)이다. 프로젝트 전용 인증과 noreply 작성자 정보를 유지한다. 민감정보 검사·의미 있는 commit·HEAD 대조를 거쳐 동기화하며 배포 연결은 별도 작업이다. Pretendard 고지는 [OFL](public/fonts/OFL.txt)에 있다.
 
 P1.4D에서는 현재 거점의 자유 행동→사연 또는 알려진 다른 기회에서 새 이야기를 찾는다. 청성은 남겨 둘 빈자리에서 가르침과 실제 심법 전수, 성도는 검을 내려놓는 까닭/돌아올 품삯과 동행·생업, 기존 인수 갈등 뒤에는 두 번 묶인 매듭으로 이어진다. 인물이 바쁘면 실제 시간이 지난 뒤 다시 만날 수 있다. 무공12종 중6종은 설정 전용이며 미개방 표시를 따른다. 1대1 무학공방·편성/초식·제한 창안/전승을 사용할 수 있다. 나머지6종과 새 이미지는 미개방이다.
+
+
+이미지 증분 등록은 [ASSET_REGISTRY의 Artwork v1.1 운영 절차](ASSET_REGISTRY.md#artwork-v11)를 따른다. `npm run assets:discover`, `assets:import`, `assets:sync`, `assets:verify`로 관리하며 inbox 없는 checkout도 `npm run assets:verify -- --public`으로 배포본을 검증한다. 전체 개별 활용 후보/현재 바인딩은 [매핑 보고서](docs/artwork/MAPPING_REPORT.md)에 구분한다.

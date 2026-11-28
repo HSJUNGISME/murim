@@ -1,0 +1,19 @@
+import {test,expect,type Page} from '@playwright/test';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const catalog=JSON.parse(readFileSync('artwork/Asset_Registry.json','utf8')) as {assets:{asset_id:string;asset_type:string;output_sha256:string;width:number;height:number}[]};
+async function start(page:Page){await page.goto('/');await page.getByRole('button',{name:/직접 만들기/}).click();await page.getByText('고급 설정',{exact:true}).click();await page.getByLabel('세계 시드').fill('회담0');await page.getByRole('button',{name:/이야기 시작하기/}).click();await expect(page.getByRole('status')).toHaveText('자동 저장됨')}
+async function choose(page:Page,label:string){await page.getByRole('region',{name:'현재 상황',exact:true}).getByRole('button',{name:new RegExp('^'+label)}).click();await expect(page.getByRole('status')).toHaveText('자동 저장됨')}
+test('ART11-B01 실제173개 WebP 디코딩·기본 전경/인물/인지한 약방·저장 복원',async({page})=>{
+ test.setTimeout(60000);await start(page);
+ const location=page.getByRole('main').locator('.location-artwork img');await expect(location).toBeVisible();await expect(location).toHaveAttribute('data-asset','m008_0');await expect(page.locator('img[data-asset^="p031_"]:visible').first()).toBeVisible();
+ const rows=[];for(let offset=0;offset<catalog.assets.length;offset+=10){const batch=catalog.assets.slice(offset,offset+10).map(a=>({id:a.asset_id,path:`/art/${a.asset_type==='EVENT'?'scenes':a.asset_type==='MAP'?'locations':'characters'}/${a.asset_id}/${a.output_sha256}.webp`,width:a.width,height:a.height}));
+ rows.push(...await page.evaluate(async list=>Promise.all(list.map(async a=>{const image=new Image();image.src=a.path;await image.decode();const result={id:a.id,width:image.naturalWidth,height:image.naturalHeight,pass:image.naturalWidth===a.width&&image.naturalHeight===a.height};image.src='';return result})),batch));}
+ expect(rows).toHaveLength(173);expect(rows.every(r=>r.pass)).toBe(true);mkdirSync('docs/artwork',{recursive:true});writeFileSync('docs/artwork/browser-decode.json',JSON.stringify({browser:'Chromium',count:rows.length,passed:rows.filter(r=>r.pass).length,rows},null,2)+'\n');
+ await choose(page,'수레와 장부를 살핀다');await choose(page,'한석에게 인수증을 묻는다');await expect(page.locator('img[data-asset="m010_0"]')).toBeVisible();await page.screenshot({path:'docs/screenshots/artwork-v1.1/desktop-apothecary.png',fullPage:true});
+ await page.reload();await page.getByRole('button',{name:'이어하기',exact:true}).click();await expect(page.locator('img[data-asset="m010_0"]')).toBeVisible();
+});
+test('ART11-B02 모바일 실제 이미지 종횡비/초상 무크롭·행동 접근·404 fallback',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await start(page);const location=page.getByRole('main').locator('.location-artwork img');await expect(location).toBeVisible();
+ await page.getByRole('main').getByRole('button',{name:/한석 · 이야기/}).click();const portrait=page.locator('.dialogue-scene .portrait-artwork img');await expect(portrait).toBeVisible();expect(await portrait.evaluate(i=>getComputedStyle(i).objectFit)).toBe('contain');expect(await portrait.evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBe(1122);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:'docs/screenshots/artwork-v1.1/mobile-dialogue.png',fullPage:true});
+ await page.getByRole('main').getByRole('button',{name:/^대화 종료/}).click();await page.route('**/art/**/*.webp',route=>route.fulfill({status:404,body:''}));await page.reload();await page.getByRole('button',{name:'이어하기',exact:true}).click();await expect(page.getByRole('status')).toHaveText('자동 저장을 불러왔습니다.');await expect(page.getByRole('main').getByRole('heading',{name:'수레를 다시 움직이려면'})).toBeVisible();await choose(page,'비어 있는 수결 칸을 묻는다');await expect(page.getByRole('main').locator('.scene-artwork img')).toHaveCount(0);await expect(page.getByRole('main').getByRole('button',{name:/^서연에게 운송 사정을 묻는다/})).toBeVisible();
+});
