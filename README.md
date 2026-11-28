@@ -35,6 +35,7 @@ Chromium과 로컬 포트 실행 권한이 필요하다. 저장은 IndexedDB에 
 | [PROJECT_SPEC](docs/PROJECT_SPEC.md) | 통합 명세 v1.1, 핵심 목표·철학·상태 정의 |
 | [DECISION_LOG](docs/DECISION_LOG.md) | 최초 33개와 후속 결정, 근거·SUPERSEDED 연결 |
 | [WORLD_BIBLE](docs/WORLD_BIBLE.md) | 지리·시대·세력·무학 세계관 |
+| [WORLD & LORE](docs/world_lore/README.md) | 원본204파일·DRAFT 저작 색인552개·충돌/후속 의존성. 런타임 미적용 |
 | [CHARACTER_SYSTEM](docs/CHARACTER_SYSTEM.md) | 인물 생성·능력·성격·관계·생애 목표 |
 | [TRPG_RULEBOOK](docs/TRPG_RULEBOOK.md) | 판정·전투·성장 규칙과 현 구현의 차이 |
 | [ACTION_SYSTEM](docs/ACTION_SYSTEM.md) | 명령·대상·비용·판정·공통 행동 처리 |

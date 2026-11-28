@@ -1,0 +1,1124 @@
+{
+  "date": "2026-11-28",
+  "baseline": "1e0aa839a437baf9b62d7745b655e9693ba1f953",
+  "archiveSha256": "0189f4869d894030ae74fb25cf6e7eea406f2bd4ac662a8564e3731ffc479f01",
+  "originalFiles": 204,
+  "originalBytes": 6356703,
+  "sourceManifestVerified": 195,
+  "registryStatus": "DRAFT",
+  "runtimeCompatible": false,
+  "counts": {
+    "characters": 100,
+    "traits": 200,
+    "factionsOrCategories": 42,
+    "martialArts": 88,
+    "eventsByKind": {
+      "main": 12,
+      "sub": 120,
+      "personal": 100,
+      "romance": 20,
+      "encounter": 300
+    }
+  },
+  "duplicateCharacterIds": 0,
+  "duplicateEventIds": 0,
+  "registryReferenceErrors": [],
+  "unknownNpcTokens": [],
+  "w12IdTitleMatches": 300,
+  "runtimeMappings": [
+    {
+      "authoringId": "NPC-001",
+      "runtimeId": "tang_soyeon"
+    },
+    {
+      "authoringId": "NPC-002",
+      "runtimeId": "qing_mu"
+    },
+    {
+      "authoringId": "NPC-003",
+      "runtimeId": "jin_mugyeol"
+    },
+    {
+      "authoringId": "NPC-004",
+      "runtimeId": "seo_yeon"
+    },
+    {
+      "authoringId": "NPC-005",
+      "runtimeId": "han_seok"
+    }
+  ],
+  "markdownLinks": {
+    "localFileReferences": 582,
+    "brokenOccurrences": 8,
+    "uniqueBrokenPairs": 7,
+    "mappedOccurrences": 8,
+    "anchorValidation": "NOT RUN"
+  },
+  "verificationLimits": [
+    "semantic duplicates and full literary review NOT RUN",
+    "original research TXT and external-source revalidation NOT RUN",
+    "new lore runtime/save/play verification NOT RUN; not implemented"
+  ],
+  "files": [
+    {
+      "path": "00_ARCHIVE/MURIM_CHARACTER_BIBLE_v1.0.md",
+      "bytes": 29887,
+      "sha256": "fefbe8e07d825d9329a2ce59bd4a5904cf7d96b008ed27f20ef4f3d18b5e5308"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_BIBLE.md",
+      "bytes": 29148,
+      "sha256": "be9d0fcaa174114ce4377f4c74ed4ca2690b016a3fcb6024572c0524547cbe1c"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_INDEX.md",
+      "bytes": 83167,
+      "sha256": "f3cfe7ac93be420e4af4810db01753fe9f93a010c1a27c47e9468f744c2aab5b"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_ALL_100.md",
+      "bytes": 698216,
+      "sha256": "d8a760d21db1ccca4f1418e7c30cfe9fae2a74ad824f3f541c393b7d50155383"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_GANSU.md",
+      "bytes": 39180,
+      "sha256": "fb5709999b4f47a558878a46373364186ac25d3b049ec1f7303801db225e3d7b"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_HEBEI.md",
+      "bytes": 45700,
+      "sha256": "c695d1cab2f398c508bfc7b19c30d00d98c5434c5957e40c23fa9d696d23556f"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_HENAN.md",
+      "bytes": 78069,
+      "sha256": "1e464aa09b9f9dc1363bcdd2eca78722dca7e4e5b4e5a6757e7d423347382ddc"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_HUBEI.md",
+      "bytes": 76536,
+      "sha256": "0b2c571644b979d1db6ed5e640b969f7d910706a2ba88c3f91709b50bbdc1067"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_HUNAN.md",
+      "bytes": 45617,
+      "sha256": "66d409cb12c7c122cfb672edcf27da70f0db16770d58e892839854d796cdf895"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_JIANGNAN.md",
+      "bytes": 77456,
+      "sha256": "d11c4b9ea87c8293dc8110d6ead2ffe14923f770369e7c139b1e0d1c169774b9"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_NORTHERN.md",
+      "bytes": 38886,
+      "sha256": "6c2b8899b69cc435668a7b0ebd01db4afc46d7ca789c540181942f17ea5da830"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_SHAANXI.md",
+      "bytes": 74170,
+      "sha256": "a3735969f44814fcdbdb0e38042ad571f4f643e10065ab369f9d15d9ecc6f82e"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_SHANDONG.md",
+      "bytes": 37986,
+      "sha256": "58f2caa5923a76bf61ad6a60161ba0ba5786257debfe8388e15082f93cec7ddd"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_SICHUAN.md",
+      "bytes": 82456,
+      "sha256": "ce4b7222710698bbfa70e280b32f6b50413dec35caa80f63a091ffc4f6292046"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_WESTERN.md",
+      "bytes": 62565,
+      "sha256": "68553e730196ef6feba4592b6a7689a4175e36f655f80654a8718c2e06dc8244"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_PROFILES_YUNNAN.md",
+      "bytes": 38723,
+      "sha256": "4de4f148a84edfbc72baed41ae21106130c8156addf49ab954b07d05376d914b"
+    },
+    {
+      "path": "01_CHARACTERS/CHARACTER_TEMPLATE.md",
+      "bytes": 2191,
+      "sha256": "3a449c0a3715acdbc92fbc17258095a45fa53dcd76c194bea0a28718f5fba724"
+    },
+    {
+      "path": "01_CHARACTERS/README.md",
+      "bytes": 3314,
+      "sha256": "acd89e6f0279652901875a81864a341e5ae28a868021db702f6685598e07609d"
+    },
+    {
+      "path": "01_CHARACTERS/TRAIT_LIBRARY.md",
+      "bytes": 62950,
+      "sha256": "861232aff5b4f6d36c54c845998c502f5a09b33213a0c5c3c8bd24076c69b770"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-001.md",
+      "bytes": 6788,
+      "sha256": "e2a8ebea9faa482b794eb9484e4b50f9bda3fec1d7d2cbb839c0c9954fcbb00d"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-002.md",
+      "bytes": 6296,
+      "sha256": "11e14735385c495f5172f2d22c3f24f89bb08dbe483ddabf04bf1f0b01c83bb6"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-003.md",
+      "bytes": 6205,
+      "sha256": "b025cf5097139eb5db9130b8dbcccdf1bcea72271fb8dd5761650c53f3d80fd0"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-004.md",
+      "bytes": 6267,
+      "sha256": "d6869b31622c7810af29b76bcb9a551b4e72626403ba216a8e2c7a2bcba1cbf9"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-005.md",
+      "bytes": 6218,
+      "sha256": "d19aa12a731ee4b93e85d357c54c01e65ed35361427f3d961094d4bcbf853845"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-006.md",
+      "bytes": 3329,
+      "sha256": "9f29dc4a935204e5fac6e7f87821164aeb50fde0f833509b3d21ce433285571f"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-007.md",
+      "bytes": 7140,
+      "sha256": "aea473d13edf39068ac432083f63d03ac64c38f3897094a9c317247585f40e26"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-008.md",
+      "bytes": 3101,
+      "sha256": "21ce2d3a8bbbe39639267844dcde299e84e0cea219eb7b5b918b09dc5133b8e3"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-009.md",
+      "bytes": 7083,
+      "sha256": "529cc837952688e2979b8b997d3f0667272d37a4df283fba42a647aff244abb9"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-010.md",
+      "bytes": 7159,
+      "sha256": "43be22932bf334a7b89537def5ececd4e581903b52ad3d68ce0b8e59bb995377"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-011.md",
+      "bytes": 6933,
+      "sha256": "ef9de57349df81b4768a3e708012b14707c86cc2ac14ada9f5eb7940682bb393"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-012.md",
+      "bytes": 7078,
+      "sha256": "6321bc0b0466d1e1ee78ecf374efc6b4efe342523400b0260efecc50cc5de69a"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-013.md",
+      "bytes": 7176,
+      "sha256": "dd94476a7ae8632ad3ec4a28f501d6ed07a55c335c57a09dd36042adae757ba6"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-014.md",
+      "bytes": 7396,
+      "sha256": "a3c4d5e148ef2d0d7ec6fe598fd8448c6d43745848c4c9be34360a0b5b45d74f"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-015.md",
+      "bytes": 7233,
+      "sha256": "bc2a70d49099e64f9d23f5a554a42bd79e88dcc6be4ab0cc55f181c4b97d6a31"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-016.md",
+      "bytes": 6616,
+      "sha256": "69f911dde98e2a1234545d28e50111986b64138c939fe775c719ebe2f59a75ab"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-017.md",
+      "bytes": 7059,
+      "sha256": "d8cbe940a2f19c7881cfdece8d86ded9544d8b62eb2665866ac62b040f4c8129"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-018.md",
+      "bytes": 3051,
+      "sha256": "1a2fe80581789448cfb91da49c0681a92000c59e046f067066f71a01c46ad411"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-019.md",
+      "bytes": 6741,
+      "sha256": "59dca286a050ea77605308986a52cab3672688e410e187ff3bac7b1e4f4fb272"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-020.md",
+      "bytes": 7438,
+      "sha256": "6e922d8500b364634b46be52efaaf14b18e29ad6b913dd349184bb333a8600ab"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-021.md",
+      "bytes": 2996,
+      "sha256": "d1cf661580d50aeb31eeb9d44e8f1ac5d21402e5a3d36a46b942fae668602185"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-022.md",
+      "bytes": 7480,
+      "sha256": "3f787b824f1ddc71da322589638247d7c2960c0ad7478d5dbbca711e9e4eb182"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-023.md",
+      "bytes": 6987,
+      "sha256": "b65592e9699906a4019cf84985a00f9e78c3eb4a1ea05a4e4b182f6f629a3ccc"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-024.md",
+      "bytes": 7156,
+      "sha256": "a527ccd97cda417f71e5ba37a7e61ef58b585b52ac70a31ade24ca97bb86e421"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-025.md",
+      "bytes": 7092,
+      "sha256": "f4c24b95fa3db058fb85d2e40460cc184e04f57cab201720f9eefcabb7ae8f88"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-026.md",
+      "bytes": 7174,
+      "sha256": "e2f4ce7e96372f5509eb6e4b48d28bac6aa174673c349cbddfd6181b36b74a78"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-027.md",
+      "bytes": 6144,
+      "sha256": "c143bbd5dd667ce29aba65002ad6cfb0bc8bc5eb668565336ca4d2b54811a6b2"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-028.md",
+      "bytes": 7083,
+      "sha256": "a665b8edf03d8b66756576be99d74d9276ea3d635c45e7113ee93758f26e64c4"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-029.md",
+      "bytes": 3023,
+      "sha256": "1ba89b9203daefa32825ac5e2ce546798b509b4a01c99573172c1b0bb26eb8ef"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-030.md",
+      "bytes": 7047,
+      "sha256": "a97f53689637d27c2c0ca3d66bf52ed522f4f5d4ee414de0af6038696cd2b95a"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-031.md",
+      "bytes": 3285,
+      "sha256": "3fc0edbcf4738a20335a3b24a3cf592c9ec640b6a85a23d86894b333772e1a88"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-032.md",
+      "bytes": 7360,
+      "sha256": "2dcdc22eca6f2fc781286000f1c363f590adad1a327cf49b7fb6d88a4cd6d976"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-033.md",
+      "bytes": 7156,
+      "sha256": "27d0cee0f54e95763cfdcfff31d6ef1cbc0f8bed5e851fc55433ceefe725cab5"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-034.md",
+      "bytes": 7434,
+      "sha256": "591726c3738a51339054ce87fb129e89d825035c20c83eb7fbd11367d4993fe8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-035.md",
+      "bytes": 7544,
+      "sha256": "d2695c7e3833aa90bbdf0a414a90b7e7572691f2de8ba9dec4bb29e6ef3748d8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-036.md",
+      "bytes": 3384,
+      "sha256": "8688c9a7f14daf97bfe7ed9cc4cbfe502e02f1deedfd3a59bd0859b915635bdc"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-037.md",
+      "bytes": 3290,
+      "sha256": "6abe11dacc133fcc4131f28f4ca846b8997fc60d7df61709faf8ff8987eb8876"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-038.md",
+      "bytes": 2955,
+      "sha256": "b12fce9ed4fcdc5e2d761b9129cdc9264f3ff5afdcc271a1017791cdc016b3b6"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-039.md",
+      "bytes": 3055,
+      "sha256": "0847dd8d447ce5030808f5d3561b0b6ddd5b6f15b92149ef54dd189c9397d7c8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-040.md",
+      "bytes": 3140,
+      "sha256": "0d8e2274460c761688703bfc09f81266728c3a8d5e0d7f379535a75522091e53"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-041.md",
+      "bytes": 3173,
+      "sha256": "11c61fe066fcd40e097341ebb6b5cbf1980e6688b6d1e64218ee179dd3859cae"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-042.md",
+      "bytes": 3153,
+      "sha256": "74e882a4fb6dc1f36f84ee6d524d8ae24ea7fd9f259e47e8a1331df21a152ad8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-043.md",
+      "bytes": 2975,
+      "sha256": "74c3dd77a729c9012bf08b6e2fed035ed0ed69b362448caf9095a786e462706d"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-044.md",
+      "bytes": 3093,
+      "sha256": "74b367150353a9124a1edf8526084083b84c4e055bf91670c9403da9070c6a58"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-045.md",
+      "bytes": 5988,
+      "sha256": "fc5fde0f36d0217e0ebca3a643f029e6d872f4a34328d4b02ee34d6842627c19"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-046.md",
+      "bytes": 6313,
+      "sha256": "914aee63b09d5d105b5850fbeaac025a0648d84ab5c6539fc70190d6528ef7c2"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-047.md",
+      "bytes": 6173,
+      "sha256": "e60fdb545b4d17785cb4ddd56ad7eaa8fe6a6830c0c85f1ffeacfda41cd7bf21"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-048.md",
+      "bytes": 5632,
+      "sha256": "d126d63bdc0af308da9b4cc7f9a104557cf364d6efc8fab22ad7494699652d39"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-049.md",
+      "bytes": 6147,
+      "sha256": "7a7712ef913b7deee3b862c9ca4ff9c0519ddf87c687dfa764406a832bb9b0de"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-050.md",
+      "bytes": 5934,
+      "sha256": "0567263da35b7bbf6ac8c9ebe7fc2ee3260f7f298779067d0ffa4cda6888d80e"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-051.md",
+      "bytes": 5951,
+      "sha256": "fc202d8ce4e28e115fab73f88624afefd55aa862e0cb9f7f819f7993ab99a295"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-052.md",
+      "bytes": 5799,
+      "sha256": "dca00c80f852a534ba035c4a860900b8514899c136a67567092c0052f0dc5849"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-053.md",
+      "bytes": 5836,
+      "sha256": "42fe19c28293a59160190a08b6c6c82bbbe95dced5fb5a9e6d5e6ab0a469a5cf"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-054.md",
+      "bytes": 6078,
+      "sha256": "7b129243da097d22b2913bb792232b1a9aa89254d0c4981481ac8d59d249516d"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-055.md",
+      "bytes": 6873,
+      "sha256": "03647bf3a37bc90a7b03df2822358cfb7af004157284566f22f770aaad86a0d9"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-056.md",
+      "bytes": 6782,
+      "sha256": "3fd5632227277e5da8120dfb527dc3d6936003e26d597e029c6ccacf5a993ad3"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-057.md",
+      "bytes": 6757,
+      "sha256": "19cf8a6c05ed6ee5a519d92065d618009c6f745f80d7305f971c36dff162a5cb"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-058.md",
+      "bytes": 6481,
+      "sha256": "c1d15abb28c35c9d011bb5ef1695a3544bda91523b86dd9753f5fd5e9b67f3ad"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-059.md",
+      "bytes": 6703,
+      "sha256": "a753d660dc6296c01421d0014d27d1e00aae726ff801fc852bc2170dc52d6130"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-060.md",
+      "bytes": 6690,
+      "sha256": "163f90b6dfd56c07ba0c3227311d152a462a746d5e522b967af0e2d64c26b2b4"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-061.md",
+      "bytes": 6713,
+      "sha256": "46446fc24b8184ed859d3053f5aee452550b12b278c0a284fc33fb5eb793e2f9"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-062.md",
+      "bytes": 7401,
+      "sha256": "296805d1c106c3626ebedae32cdc0177dbde7f8ffe093fbd64c168fa8fab2615"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-063.md",
+      "bytes": 7194,
+      "sha256": "a0810fe31dbc6716dc734036b5f36f037db2d097cb0f1e1ea4f49b9e6fc9b261"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-064.md",
+      "bytes": 7281,
+      "sha256": "29474ba29e8760cf47c599f3c1008cdac59f6775a38a70f529e1a596b6423bd2"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-065.md",
+      "bytes": 7141,
+      "sha256": "aa784b27ec118a0f7ce9cd39929a8a08f8bab5d43d5ce12f975459f48de19148"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-066.md",
+      "bytes": 7238,
+      "sha256": "1d3dc78b243c6dcff0ddcf053ba2b2ef0ba463197d5eeb2870a3a77b0206713a"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-067.md",
+      "bytes": 7070,
+      "sha256": "3cb7c41f1d55d549281449cb033d304f073d1f0c6690e9226a4c8aabef146342"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-068.md",
+      "bytes": 7093,
+      "sha256": "e2cb1c902650a7c304ac5d05adf5ff513f542b3287662d2d8e949554ad9d6d84"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-069.md",
+      "bytes": 8757,
+      "sha256": "28ad84d0e892a29ec5e23e7629a48dc4500a9f554cc836d9c56b5d447e6e23ce"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-070.md",
+      "bytes": 8727,
+      "sha256": "797d2a9ad0c0b780ea4e8e4ae18a9d97ce7b86911c3b072c836a4defef4b3699"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-071.md",
+      "bytes": 8543,
+      "sha256": "c5b5f340f95b826de243bb4c5174913d2cdee4bf1970985d65cfe8bb69beaddc"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-072.md",
+      "bytes": 8633,
+      "sha256": "bdd333bd2ec97aef1f61da175d3ce683462636f1153997e4834e55247ac4cdae"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-073.md",
+      "bytes": 9049,
+      "sha256": "6af2c62f3286611b0c285282717eccd5be3fbe9a932fd400bb2d98bdccb08b34"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-074.md",
+      "bytes": 9095,
+      "sha256": "fd7af1195e9b955aff01cb68a0a4caccddc0841b62ab8ac33bf31e1004f013a5"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-075.md",
+      "bytes": 8753,
+      "sha256": "803662375818a0fffb9bac68b55c1dddfc561b186fdfbafeee00d75cac71ade2"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-076.md",
+      "bytes": 8885,
+      "sha256": "bf9520b32fecacad39c0c3fc7ef5acfa3e7ed040f29c8ec62760b4da6634d296"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-077.md",
+      "bytes": 7459,
+      "sha256": "24ba0fc903a5bb98cfd54d6d1934e349826955f5b373a37b27156d76ca0073b9"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-078.md",
+      "bytes": 7612,
+      "sha256": "2e61ecbf85cd31414b3809138b4d96a4d63ed6c75cde8fe6de7761de39d0fd73"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-079.md",
+      "bytes": 7245,
+      "sha256": "0d959ab03d14ca76d76b69b0f997eca697f7ecb49695c99979f9890ab0f7f539"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-080.md",
+      "bytes": 7325,
+      "sha256": "5cdad6660bdf39fb7d71240fc3319c0fb4af25c351a2e8882d56c9d67fb87d30"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-081.md",
+      "bytes": 7369,
+      "sha256": "38bd7711239c0f8a6bc5ed3a4a040efd01a962f901744f128a4e1f73ecc30af5"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-082.md",
+      "bytes": 7378,
+      "sha256": "16abc467512a71767be268059440683a8002cff3e84f1487f8a139329b98c3ca"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-083.md",
+      "bytes": 7242,
+      "sha256": "710c7ae9c8244acee72624e47ad28dade05e7ecf2daf16233f8b92d0aece573b"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-084.md",
+      "bytes": 7139,
+      "sha256": "0658e9db6e7f1161e4a9e728a8e4525f0c5372e695a2d9f40084e6b960510c6c"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-085.md",
+      "bytes": 7110,
+      "sha256": "35e2d483d7289be38878fac1cedd9d5bc2907b173523c31b8b8bc290d09e967d"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-086.md",
+      "bytes": 7174,
+      "sha256": "ea38fcaf88f4b79c2751301961de20d5b0c854247370a2fa4dcbae231add08d8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-087.md",
+      "bytes": 7231,
+      "sha256": "1c2cc03ddc13ad6221273b738ed1346366351fdf9c3dfed188a0c77f244bb227"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-088.md",
+      "bytes": 7100,
+      "sha256": "4b51108a3f05df630c4861c2dd6db21d18c1716bbf2474b760f69db6d5f47628"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-089.md",
+      "bytes": 7102,
+      "sha256": "b62780d8de8263a662770e2191e36e691ce559d9b61edb204aa2c43a5e8fe006"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-090.md",
+      "bytes": 7024,
+      "sha256": "cfab3e6074e45c0c1edbe9c9974345baa98bf01090bb87383b7ba14b87fb37c8"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-091.md",
+      "bytes": 6986,
+      "sha256": "50f17cd92b4a49c95dd206789fe19a92f0566f628cb2c4af359a202734cfc7ac"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-092.md",
+      "bytes": 7109,
+      "sha256": "baba7854d1af6287ec1e4ee283410e76c08993528dca821f85ae9978eeda85cb"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-093.md",
+      "bytes": 7029,
+      "sha256": "a145027e4bee31b729d58a2fd05ba012dc0f15e7b8a924589a982900147e9e7a"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-094.md",
+      "bytes": 7253,
+      "sha256": "6c9607071d22bf0376a4fd35f888f0033904dee91eefc517d486359d127ec1e5"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-095.md",
+      "bytes": 7386,
+      "sha256": "6ce299901be7e1c147ed7ecfc0f6ed2d79e690afa48e3f392044d7df26013173"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-096.md",
+      "bytes": 7308,
+      "sha256": "d0fdc8bcc17b8c38b2822ea8f1605049f666f6774e98717fb6c7cb2266aba68e"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-097.md",
+      "bytes": 7138,
+      "sha256": "85cebc25480b168974489d4a328d0dc76802aa6f8b486c3dab253da191f7c7ac"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-098.md",
+      "bytes": 7049,
+      "sha256": "2b9376b6dbcdf858472c082712cdc88d5061d498ff568af69a92f0d3ccc3ba53"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-099.md",
+      "bytes": 7163,
+      "sha256": "bfe0540b47fa197626cf3c3270421825e3c0a3e96e349b41db8d41fd5523524b"
+    },
+    {
+      "path": "01_CHARACTERS/profiles/NPC-100.md",
+      "bytes": 7370,
+      "sha256": "32d7a2e69c106ce45c8af13ea5587e93d91f1e3def504886ba4ae98a591aebd2"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/CHARACTER_MARTIAL_ASSIGNMENT.md",
+      "bytes": 32923,
+      "sha256": "76b6da9edd92021f1200c6159549f57dd11e58da5e4f9f2edbb72d20d042fa93"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/FACTION_INDEX.md",
+      "bytes": 5949,
+      "sha256": "6c3dac638aa53279bbdaee95e84f7c059f30ed40533c2b870df771ed47337aff"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/FACTION_PROFILES.md",
+      "bytes": 33175,
+      "sha256": "078d03dc7e4c4cad6a5cd3c99ee76dd66c3ec42cecd4e0879f65134350b1fffc"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/MARTIAL_ARTS_LIBRARY.md",
+      "bytes": 52297,
+      "sha256": "ea67c4bd9958c247c03ec492a379648e0a0caf41f9b11ed5e4b252f81ec304bc"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/MARTIAL_LINEAGE.md",
+      "bytes": 11729,
+      "sha256": "b92a240c5dd50375c0b04b46f8918519b5b7d56982bacebc258181a5e4017263"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/REGIONAL_NARRATIVE_FOUNDATION.md",
+      "bytes": 11932,
+      "sha256": "655c1b2b867b07269695fbbe26883ec4d67c1e1ab4acc4e285351e73f0608ffe"
+    },
+    {
+      "path": "02_FACTIONS_MARTIAL/W05_INTEGRATION_REVIEW.md",
+      "bytes": 5513,
+      "sha256": "2e02b88daeb719c243cbd339816f748983697759d490100b2ef0aa3838e53e2a"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/CHARACTER_RELATIONS.md",
+      "bytes": 35836,
+      "sha256": "9e4a1aea1f80acee77332c15f717c83cfe440e9314d858508dc78c89df3d9192"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/DEBT_AND_GRUDGE.md",
+      "bytes": 3126,
+      "sha256": "a3edd43db760bc05a3ac5ea0555ef485fb3ffb06e27605e1d16e449aaa629792"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/FACTION_RELATIONS.md",
+      "bytes": 2857,
+      "sha256": "bb8a9b7a8b6350941e8c6dd462840bec242226b5e428222216c1ea67c47245b4"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/FAMILY_LINEAGE.md",
+      "bytes": 2172,
+      "sha256": "f68d6127705bbdf12f1ba7ef7bc386a5b90a757c7504f65bea583484a2a5fd67"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/LITERARY_CORPUS_ANALYSIS.md",
+      "bytes": 4971,
+      "sha256": "662d133f4a487ca6b12e833b97a8ccf2723d36ee62fa9cea48a77d4865163e2e"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/MASTER_DISCIPLE.md",
+      "bytes": 2871,
+      "sha256": "2ed6cbcecfa93cf29ed3de89dfc6ce3cc1b8607917299ea9d3429838f54b6f48"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/NARRATIVE_STYLE_GUIDE_DRAFT.md",
+      "bytes": 4458,
+      "sha256": "606dfda901317f9d55bf5cf079dac0bd259ea4aceacf6d4b30190676bfbb3f65"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/ROMANCE_LIBRARY.md",
+      "bytes": 17860,
+      "sha256": "619bb828e29b1f60234a025aabeb5127aa09a9534b38370e991d82cdb037ea36"
+    },
+    {
+      "path": "03_RELATIONS_RESEARCH/W06_W07A_INTEGRATION_REVIEW.md",
+      "bytes": 1574,
+      "sha256": "44e04eac81640a1f86ddb10d74bef2866b3b6f36b96ef85717545883564982f3"
+    },
+    {
+      "path": "04_NARRATIVE_METHOD/LITERARY_RESEARCH.md",
+      "bytes": 8719,
+      "sha256": "c92d932c34c6d978afc2e36e3ae12103655ae1a9e57d3d8894f992aca9ca59bb"
+    },
+    {
+      "path": "04_NARRATIVE_METHOD/NARRATIVE_MASTER_PLAN.md",
+      "bytes": 8974,
+      "sha256": "eff0b9c9c7d701bc18a60f8836154310568457efa793d7c2c229bac10cc76293"
+    },
+    {
+      "path": "04_NARRATIVE_METHOD/NARRATIVE_STYLE_GUIDE.md",
+      "bytes": 9057,
+      "sha256": "f1c608527061e73e1afaf04a3f73c1e4aa45d77dff4e6ad3c2ee65a016cd60dd"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/GANSU_MAIN_CAMPAIGN.md",
+      "bytes": 10383,
+      "sha256": "93ce5b84831ea7ff44837b338a682c6bc7ecef907d433faf6062907e0eb1caa7"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/HEBEI_MAIN_CAMPAIGN.md",
+      "bytes": 10177,
+      "sha256": "c3309e0a70b317b0e08df0454098fe33c05af9add548247af692ee7eaa778bed"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/HENAN_MAIN_CAMPAIGN.md",
+      "bytes": 11851,
+      "sha256": "3d502182d83709de953134c1ba2f3057266901b53120d41aa89a3adab6158049"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/HUBEI_MAIN_CAMPAIGN.md",
+      "bytes": 10584,
+      "sha256": "bbbdc7b0253b13a160eda1babd24d37ca42390d39b91f1913e393a86432ec61c"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/HUNAN_MAIN_CAMPAIGN.md",
+      "bytes": 10319,
+      "sha256": "0f9635d7762fa1ff5711d11fab043e114b53d0206248f59556915ba8a86d8a43"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/JIANGNAN_MAIN_CAMPAIGN.md",
+      "bytes": 10944,
+      "sha256": "19afd38e090076096db55119ef9f99e815426f27c3e6a64f630993c6b48fd508"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/NORTHERN_MAIN_CAMPAIGN.md",
+      "bytes": 10167,
+      "sha256": "ec58866b23f2f4642a692c7161721c108af2e8fbfaa6caf7317809c2cc8a32c7"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/SHAANXI_MAIN_CAMPAIGN.md",
+      "bytes": 11045,
+      "sha256": "a3f34ebca985710d6b7f822db6b4706c0d4baaad4a7ce43fd6c8dd95f841868f"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/SHANDONG_MAIN_CAMPAIGN.md",
+      "bytes": 9819,
+      "sha256": "b38765e04ae0bf3be71a911040b92de386bddc8f223d4d2f0e431eb43fb727f4"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/SICHUAN_BRANCHES_AND_OUTCOMES.md",
+      "bytes": 19145,
+      "sha256": "ccb3dadb7acbc9d6c473297a8d0b32fb34ab099f66bde7472ad36371adf0f1f4"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/SICHUAN_MAIN_CAMPAIGN.md",
+      "bytes": 30980,
+      "sha256": "a9056bfb54b8d123b248f7b6c7f197f02b5d8e51d2d423c39fae55ae5eb7e72d"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/W09_INDEX_REVIEW.md",
+      "bytes": 3157,
+      "sha256": "5b4dcc2425e7f94b77e9aeeb9f58c3ba311724c70200934454bc4fa6288a7e67"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/W09_SHARED_CONTRACT.md",
+      "bytes": 4014,
+      "sha256": "cbf193a8578931c7eb9244cd60f90ff9fe18ee545225746492825e03b594c119"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/W09_SICHUAN_REVIEW.md",
+      "bytes": 4303,
+      "sha256": "ed96944ab6dae2e44e8f5abbd2d9c0cf3a3ded880fd10ee902b42806af8acc9e"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/WESTERN_MAIN_CAMPAIGN.md",
+      "bytes": 10759,
+      "sha256": "874fbde17183f4a900365a5f8736ce8ec991f454d2cb694a5e2fb2b898be7536"
+    },
+    {
+      "path": "05_MAIN_CAMPAIGNS/YUNNAN_MAIN_CAMPAIGN.md",
+      "bytes": 10028,
+      "sha256": "84a2b6f5d1be6a09cab37b8d5cf3539f2b0e5e0be13e77cc4f8f8b4ef6bfcb1c"
+    },
+    {
+      "path": "06_SUB_EVENTS/GANSU_SUB_EVENTS.md",
+      "bytes": 13162,
+      "sha256": "bb577cb8f76f5abf2ded16a5b3c70f9f4b6e20e999364e735c6e1bab5fa3c50c"
+    },
+    {
+      "path": "06_SUB_EVENTS/HEBEI_SUB_EVENTS.md",
+      "bytes": 13294,
+      "sha256": "ae7e8f9c52cab076b88c4e9acf71c0fc0df370ae510d3887613ea01304c1f73f"
+    },
+    {
+      "path": "06_SUB_EVENTS/HENAN_SUB_EVENTS.md",
+      "bytes": 13726,
+      "sha256": "b2bd512a6f52e750052abfe3d3e310d2f32e3cb8e2a29b14e7b5f5cf6d1fd54d"
+    },
+    {
+      "path": "06_SUB_EVENTS/HUBEI_SUB_EVENTS.md",
+      "bytes": 13436,
+      "sha256": "fe4158110a16455ae8709dd7d78e7aeb0bbedc4b423dbd291d09938e232b755e"
+    },
+    {
+      "path": "06_SUB_EVENTS/HUNAN_SUB_EVENTS.md",
+      "bytes": 13112,
+      "sha256": "032ae9264f20ea01ec646bfa3573a85aff816250dfa8c432a450b4f765fbdf25"
+    },
+    {
+      "path": "06_SUB_EVENTS/JIANGNAN_SUB_EVENTS.md",
+      "bytes": 13571,
+      "sha256": "94fb0cc89c2b8ae1c7dc8a38c5f6b177dc1533490459d4820782c399c47c958c"
+    },
+    {
+      "path": "06_SUB_EVENTS/NORTHERN_SUB_EVENTS.md",
+      "bytes": 13036,
+      "sha256": "8f23df63277bf7935493801f5c95c8b5da6684a6705a075080c1750d56a21292"
+    },
+    {
+      "path": "06_SUB_EVENTS/SHAANXI_SUB_EVENTS.md",
+      "bytes": 13950,
+      "sha256": "d57b693c0d24398add8342d6a48209542f63380b6f259ecc263f035b10e673a4"
+    },
+    {
+      "path": "06_SUB_EVENTS/SHANDONG_SUB_EVENTS.md",
+      "bytes": 13172,
+      "sha256": "26970410ec91d8aea771433a5440a918ce271e8599bcb648681645f1b5ee20a6"
+    },
+    {
+      "path": "06_SUB_EVENTS/SICHUAN_SUB_EVENTS.md",
+      "bytes": 14682,
+      "sha256": "0decd939b7c5ed64508f4399337d882beaff6978b4d0bbd646e203b5c15e6305"
+    },
+    {
+      "path": "06_SUB_EVENTS/W10_INDEX_REVIEW.md",
+      "bytes": 12825,
+      "sha256": "69e9c2c217d400f8d1cb065fd8badd635f1c688cdb254eb6f2bc81bcc39bc734"
+    },
+    {
+      "path": "06_SUB_EVENTS/W10_SHARED_CONTRACT.md",
+      "bytes": 5097,
+      "sha256": "1a855dc09aad1fdf4149c6ffb9631ffec71edae0922918b04c753ed67917c30e"
+    },
+    {
+      "path": "06_SUB_EVENTS/WESTERN_SUB_EVENTS.md",
+      "bytes": 13359,
+      "sha256": "e3b85a9579e00e370d3898f6a49b31a577a697efe0ab8580cf81529a905dc6cc"
+    },
+    {
+      "path": "06_SUB_EVENTS/YUNNAN_SUB_EVENTS.md",
+      "bytes": 13231,
+      "sha256": "b2051890181c7220aed2b839884cefe60d83cdda50383fcbfae4861905011c34"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/GANSU_PERSONAL_ARCS.md",
+      "bytes": 8760,
+      "sha256": "418e540a5982f0a0e1beb4d8be9e4be086589db00282fdf237fb1ea40c7c677a"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/HEBEI_PERSONAL_ARCS.md",
+      "bytes": 9134,
+      "sha256": "d320a317574130349d256eb87a56fc0c240b7caaeccc379059c8a26025686504"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/HENAN_PERSONAL_ARCS.md",
+      "bytes": 21005,
+      "sha256": "a43b8dc7a7a8c1bba5f34ec17d9aae67a622e935417bd5e37a37c9bc316a09e3"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/HUBEI_PERSONAL_ARCS.md",
+      "bytes": 13142,
+      "sha256": "401184c81c097d7a8a4ff6c3463cf007553d50015033ba0e2098a5b06ea231d8"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/HUNAN_PERSONAL_ARCS.md",
+      "bytes": 11069,
+      "sha256": "29da26d9c95185c85f3fca14ea8ed00079fe328aee8eb823539c7a2976268d0e"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/JIANGNAN_PERSONAL_ARCS.md",
+      "bytes": 16446,
+      "sha256": "e45cff5e3148af497846e56b9a9998d35dfcd5e91ccf75d8d5df0b0242d487a6"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/NORTHERN_PERSONAL_ARCS.md",
+      "bytes": 9737,
+      "sha256": "43fa354d1badaa960886c55f5578723907b17d5f8cf0c2cb535962aba46fa436"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/ROMANCE_ARCS_20.md",
+      "bytes": 45174,
+      "sha256": "b54dc2f2d2446e70b5bf021cc5ad0dfeaf17e832cf0422af7b71e9d2ac0b9b87"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/SHAANXI_PERSONAL_ARCS.md",
+      "bytes": 16867,
+      "sha256": "2d07b11a3102d2f08715795176afdef839ffd2220dbf31c4b05bcc46c5f8fe7b"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/SHANDONG_PERSONAL_ARCS.md",
+      "bytes": 7494,
+      "sha256": "77f3bf196c7e7081692f1e3e7c7536a0ad9d069ddd827ee5b8d8325e70ff2a72"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/SICHUAN_PERSONAL_ARCS.md",
+      "bytes": 37921,
+      "sha256": "64c26d35b6bfd99b3395e9b47056dafc1d4c95a0f0e98fca7a137d7f8265fdcd"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/W11_INDEX_REVIEW.md",
+      "bytes": 9515,
+      "sha256": "8577303ff48fb5a26d342ed8b3a0adb45153ee951f3dc028f7ab0d4df9531a3b"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/W11_SHARED_CONTRACT.md",
+      "bytes": 6381,
+      "sha256": "2f168b38076dc58ea9501debeabbcc337de403dcbfdd4f9fd0a61dd477b4d11e"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/WESTERN_PERSONAL_ARCS.md",
+      "bytes": 14958,
+      "sha256": "499fc1aee86952f517266a13e92f70e219b109ce0f820a59b4232311c60e51cb"
+    },
+    {
+      "path": "07_PERSONAL_ROMANCE/YUNNAN_PERSONAL_ARCS.md",
+      "bytes": 9198,
+      "sha256": "b68dbd4677ebc19658ae29c9ad7097213dea6105c8a6a9d3d659d60d51541ed7"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/COMEDY_ENCOUNTERS.md",
+      "bytes": 31033,
+      "sha256": "dba191dc74a1290973925c87bcf02dd316a6d05a9f946c4cc8cab698c7d3ea10"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/COMMERCE_ENCOUNTERS.md",
+      "bytes": 24642,
+      "sha256": "e98dcc7b307ad889d47da37d5f020bbe311946729b9241d103e6f63b474f001c"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/FORTUNE_ENCOUNTERS.md",
+      "bytes": 29516,
+      "sha256": "f7365c150aacbf4fde9b5b7e9dde34f8a6b0c7ee2b25f9937f590562f27bf24c"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/MYSTERY_ENCOUNTERS.md",
+      "bytes": 26932,
+      "sha256": "8bcbab24ba519afe161cdf8ae1b821bfa8e0708e1b76656a92d6cb4d6816bd37"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/NATURE_ENCOUNTERS.md",
+      "bytes": 26858,
+      "sha256": "35c6523a6b6b57c5f71d6693c1e0eb8b0db708d3863174bd5c3dbc15d31ee0cb"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/PRACTICE_ENCOUNTERS.md",
+      "bytes": 24997,
+      "sha256": "a5c0494f174cb5c1352e20dbe60edb31da17fe4e662f85c421ffe79e2ab43a07"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/RELATION_ENCOUNTERS.md",
+      "bytes": 23572,
+      "sha256": "07a850c7600d2cc67f459467abf644feb80b1757dc22cb8cd2791849a5f8f8ea"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/THREAT_ENCOUNTERS.md",
+      "bytes": 34813,
+      "sha256": "99523dbfa234f23f071ddb73f38a54807e40daebacf32fb77fa052ca28bc394c"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/TRAVEL_ENCOUNTERS.md",
+      "bytes": 32571,
+      "sha256": "b7fb7b075009dfa8da25a685c5bd9a3c8b40b40d1d454fafb96ef998aef0cae8"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/W12_AUTHORING_DATA.json",
+      "bytes": 402524,
+      "sha256": "0fda75363d641a97b02697069e61b25a5ca11cafb509a718a12029b02cf53269"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/W12_INDEX_REVIEW.md",
+      "bytes": 29583,
+      "sha256": "eca21d6c84ad3ef57622bebd8b1b5cda5ef3019ab20916f0b7af5884ec58f0f1"
+    },
+    {
+      "path": "08_RANDOM_ENCOUNTERS/W12_SHARED_CONTRACT.md",
+      "bytes": 8533,
+      "sha256": "00ae2f543815406ba9f6f0acdad07cc63bbb3a023fffcd1908c54be77204b1ca"
+    },
+    {
+      "path": "09_INTEGRATION/CONTENT_INDEX.md",
+      "bytes": 81452,
+      "sha256": "38d9fcd7e916434b26a0ce083b6881d2828ee36a94ad509b1455a528e9a63dfe"
+    },
+    {
+      "path": "09_INTEGRATION/REFERENCE_CHECK.json",
+      "bytes": 1083,
+      "sha256": "77e57b57f3a2a9d1a4b4eb46d2dfe058a880eab33608f574e7bab8ea77e9d9cc"
+    },
+    {
+      "path": "09_INTEGRATION/SOURCE_MANIFEST.json",
+      "bytes": 44610,
+      "sha256": "7bdef627ee4450188a494562f97c2a00ac18cbab6963679bc80578984bbac4e7"
+    },
+    {
+      "path": "09_INTEGRATION/W13_EDITORIAL_PATCHES.md",
+      "bytes": 6909,
+      "sha256": "232587b8d3731fa2f522174e49f758303a68d87b4f6d5b6b49e7d043d9557db9"
+    },
+    {
+      "path": "09_INTEGRATION/W13_REVIEW.md",
+      "bytes": 5916,
+      "sha256": "cb9f88417da9f261e1eed2a40c177eff3f0d85ead27cd3235258b8cfda0e4c2c"
+    },
+    {
+      "path": "09_INTEGRATION/W14_HANDOFF.md",
+      "bytes": 5002,
+      "sha256": "cd84d21c04aab332e8382f127f8d5e70bed117ded12aaebf00b1fdd0dad4933f"
+    },
+    {
+      "path": "09_INTEGRATION/WORLD_LORE_REGISTRY.json",
+      "bytes": 324498,
+      "sha256": "628e7085ef30b18873a691472c74801ddd5c039c0c6ee51695333637c7378626"
+    },
+    {
+      "path": "MURIM_WORLD_LORE_MASTER.md",
+      "bytes": 2080063,
+      "sha256": "e3d1304405ed1c9f95ed58554fc8f409bbb5484acdec1d435bbb3fd84f30832a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4760,
+      "sha256": "9af9285be25060c49ae1f40a96c298e76ff301fc03d50e7c1534e6368bf9480f"
+    }
+  ],
+  "zipCrc": "PASS",
+  "pathSafety": "PASS",
+  "registryMartialAndFactionReferences": "PASS",
+  "exactDuplicateEventTitles": 0,
+  "basicValidation": {
+    "snapshot": "clean baseline + documentation overlay; P1.5 work excluded",
+    "typecheck": "PASS",
+    "test": {
+      "status": "PASS",
+      "files": 9,
+      "passed": 235,
+      "seconds": 15.16
+    },
+    "build": {
+      "status": "PASS",
+      "modules": 173,
+      "seconds": 1.09,
+      "jsKB": 736.13,
+      "gzipKB": 196.18,
+      "warnings": [
+        "existing Zod PURE annotations",
+        "existing chunk >500 kB"
+      ]
+    },
+    "e2e": "NOT RUN: documentation-only change",
+    "user30MinutePlay": "NOT RUN"
+  },
+  "publicationPatternScan": {
+    "date": "2026-11-28",
+    "scope": "publication snapshot and all locally reachable Git history; binary excluded",
+    "textScanned": {
+      "snapshotTracked": 121,
+      "newLore": 208,
+      "updatedDocs": 6,
+      "historyCommit": 8,
+      "historyBlob": 285
+    },
+    "findings": [],
+    "limitations": "Pattern scan, not proof of absence; third-party rights and fictional canon approval are separate."
+  }
+}

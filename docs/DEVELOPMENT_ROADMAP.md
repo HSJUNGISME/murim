@@ -54,3 +54,7 @@ GitHub main 동기화는 코드 공개 작업이다. Cloudflare 연결, 도메�
 P1.4D는 기존20+신규14=34편·유한 캠페인 후속4·고정5인 후속·12무공 설정과6실제 전수/수련·후속 화제/아트 연결의 구현 범위다. 전체 최초30목표와 플레이 깊이 검수는 PROTOTYPE_CONTENT의 항목별 상태를 유지하며 숫자로 완료를 대체하지 않는다. 실제 검증과 P1.5 선행 미검수는 IMPLEMENTATION_STATUS를 따른다.
 
 P2.2를 A Card Combat Prototype → B Martial Arts Collection → C Deck & Synergy → D Combat AI & Resolution → E Injury & Consequence → F Martial Arts Creation으로 세분한다. 사용자 확정 방향은 TRPG×CCG×WUXIA, 무공세트/초식카드·도감/편성/합·Contextual Hand 우선 검토·기존 D20/경지/독립 NPC·실제 결과다. 상세 산출/검증은 CARD_COMBAT_SYSTEM의 정본에 둔다. 여섯 단계 모두 PLANNED/NOT RUN이며 P1.4D에서 상세 카드 전투를 구현하지 않는다. Q03/Q05와 기존 후속 목표는 보존한다.
+
+## WORLD & LORE 선택 활용 (2026-11-28)
+
+[저작 풀](world_lore/README.md)은 단계별 선택 참고 자료이며 일정·선행 조건·현재 실행 수량·기존 미완료 목표를 변경하지 않는다. P1.5 기존5인/3거점 → P2.1 인물·가계·개인 서사 → P2.2A~F 무학·사승 → P2.3 특성/과거 → P2.4 조직·경제 → Alpha 이후 활성 지역의 캠페인/조우 순으로 필요한 부분만 검토한다. [의존성 표](world_lore/INTEGRATION_REVIEW.md)를 참조한다. 100인/200특성/88무공/552저작안을 Alpha 수량 목표로 치환하거나 일괄 구현하지 않는다. P2.1 우선 개발과 DEV-01~04를 유지한다.

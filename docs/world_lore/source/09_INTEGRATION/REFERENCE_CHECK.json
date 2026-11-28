@@ -1,0 +1,54 @@
+{
+  "baseline": "1e0aa839a437baf9b62d7745b655e9693ba1f953",
+  "sourceArchivesVerified": [
+    "MURIM_W04_ALL_100.zip",
+    "MURIM_W05_COMPLETE.zip",
+    "MURIM_W06_W07A.zip",
+    "MURIM_W07B_W08.zip",
+    "MURIM_W09_ALL_12.zip",
+    "MURIM_W10_ALL_120.zip",
+    "MURIM_W11_ALL_100_20.zip",
+    "MURIM_W12_ALL_300.zip"
+  ],
+  "counts": {
+    "main": 12,
+    "sub": 120,
+    "personal": 100,
+    "romance": 20,
+    "encounter": 300
+  },
+  "characterCount": 100,
+  "alignment": {
+    "선": 30,
+    "중도": 40,
+    "악": 30
+  },
+  "tier": {
+    "S": 20,
+    "A": 30,
+    "B": 50
+  },
+  "realmCandidates": {
+    "삼류": 16,
+    "초절정": 4,
+    "일류": 17,
+    "이류": 20,
+    "범인": 33,
+    "절정": 8,
+    "화경": 2
+  },
+  "traitCount": 200,
+  "factionCount": 42,
+  "martialCount": 88,
+  "relationMentions": 304,
+  "relationPairs": 181,
+  "mainScenes": 106,
+  "mainChecks": 42,
+  "personalScenes": 170,
+  "romanceScenes": 60,
+  "encounterChecks": 24,
+  "referenceErrors": [],
+  "unknownNpcTokens": [],
+  "exactTitleDuplicates": {},
+  "runtimeValidation": "NOT RUN"
+}

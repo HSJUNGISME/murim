@@ -1,0 +1,62 @@
+{
+  "purpose": "원본을 수정하지 않는 경로 참조 보조",
+  "scope": "Markdown file paths only; anchors and prose paths not validated",
+  "occurrences": [
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../08_RANDOM_ENCOUNTERS/FORTUNE_ENCOUNTERS.md",
+      "resolvedSourcePaths": [
+        "08_RANDOM_ENCOUNTERS/FORTUNE_ENCOUNTERS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../08_RANDOM_ENCOUNTERS/FORTUNE_ENCOUNTERS.md",
+      "resolvedSourcePaths": [
+        "08_RANDOM_ENCOUNTERS/FORTUNE_ENCOUNTERS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../08_RANDOM_ENCOUNTERS/THREAT_ENCOUNTERS.md",
+      "resolvedSourcePaths": [
+        "08_RANDOM_ENCOUNTERS/THREAT_ENCOUNTERS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../08_RANDOM_ENCOUNTERS/COMEDY_ENCOUNTERS.md",
+      "resolvedSourcePaths": [
+        "08_RANDOM_ENCOUNTERS/COMEDY_ENCOUNTERS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../08_RANDOM_ENCOUNTERS/MYSTERY_ENCOUNTERS.md",
+      "resolvedSourcePaths": [
+        "08_RANDOM_ENCOUNTERS/MYSTERY_ENCOUNTERS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../06_SUB_EVENTS/SICHUAN_SUB_EVENTS.md",
+      "resolvedSourcePaths": [
+        "06_SUB_EVENTS/SICHUAN_SUB_EVENTS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../07_PERSONAL_ROMANCE/SHAANXI_PERSONAL_ARCS.md",
+      "resolvedSourcePaths": [
+        "07_PERSONAL_ROMANCE/SHAANXI_PERSONAL_ARCS.md"
+      ]
+    },
+    {
+      "source": "MURIM_WORLD_LORE_MASTER.md",
+      "target": "../07_PERSONAL_ROMANCE/ROMANCE_ARCS_20.md",
+      "resolvedSourcePaths": [
+        "07_PERSONAL_ROMANCE/ROMANCE_ARCS_20.md"
+      ]
+    }
+  ]
+}

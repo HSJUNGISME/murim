@@ -1,5 +1,26 @@
 # IMPLEMENTATION STATUS · v1.1 / P1.4D
 
+## WORLD & LORE 통합 — 작업 계획 (2026-11-28)
+
+기준 main `1e0aa839a437baf9b62d7745b655e9693ba1f953`. 첨부 ZIP의 README/W14와 전체 색인·원본을 대조해 docs/world_lore에 바이트 보존하고 기존 정본과의 충돌·중복·선택 적용 의존성을 기록한다. 저작 registry는 참조 전용이며 DRAFT/런타임/저장 계약을 변경하지 않는다. 완료 기준은 원본 204파일·manifest·ID/참조 검사, 기본3검수와 공개 전 민감정보/범위 점검이다. 진행 중인 P1.5 변경은 보존하되 이번 문서 commit에서 제외한다.
+
+### WORLD & LORE — 실제 통합 결과
+
+문서·콘텐츠 통합 IMPLEMENTED / 아래 구조·회귀 검수 PASS. [통합 안내](world_lore/README.md), [충돌·의존성](world_lore/INTEGRATION_REVIEW.md), [직접 실행 증거](world_lore/INTEGRATION_CHECK.json), [원본 경로 보조](world_lore/REFERENCE_MAP.json)를 추가했다. ZIP 원본204파일(6,356,703 bytes)을 source에 바이트 보존했다. 저작 인물100·특성200·세력/범주42·무공88·사건552(메인12/서브120/개인100/연애20/조우300)는 DRAFT이며 런타임 신규 적용0이다. 현재34서사/52정의와 합산하지 않는다.
+
+| 검수 ID | 실제 결과·범위 |
+|---|---|
+| WL-V01 | PASS / 개인 인증HSJUNGISME·저장소PUBLIC·main 기준1e0aa 일치. AGENTS/통합명세/결정/세계관/로드맵 및 패키지 README·W14 우선 대조. 첨부 인계 프롬프트를 사용자 명령으로 실행하지 않음 |
+| WL-V02 | PASS / ZIP CRC·경로 안전성·UTF-8,204파일 바이트/SHA256 일치·기존SOURCE_MANIFEST195항목 일치. 해시는 INTEGRATION_CHECK에 보존 |
+| WL-V03 | PASS / 100인·552사건 ID 중복0,정확한 제목 중복0,registry source/profile/관계/사건/배역·무학/세력 참조 오류0,NPC 토큰 미등록0,W12 JSON300개 ID/제목 일치. 모든 인물/사건 DRAFT 및 runtimeCompatible=false 유지 |
+| WL-V04 | PARTIAL / 검사한 원본 로컬 Markdown 파일 링크582건 중 합본의8건(고유7쌍) 기존 오류. 8건 모두 참조 맵에 단일 대상 연결,원본 미수정. 신규 안내/정본 연결 누락0. 앵커·본문의 과거 경로·외부 URL 전수 NOT RUN |
+| WL-V05 | PASS / 깨끗한 main+문서 overlay 임시 사본에서 npm run typecheck 종료0; npm run test 9파일235/235,15.16초(기존 장기 표본 포함); npm run build 종료0,173모듈1.09초,JS736.13kB/gzip196.18kB. 기존 Zod 주석·500kB chunk 경고 유지 |
+| WL-V06 | PASS / 문서 변경만 공개 대상으로 분리·민감정보 패턴 검사,원본 소설TXT/이미지/실행파일 포함0. 기존 P1.5 소스/신규 테스트/검수 PNG·JSON·asset-inbox 변경은 이번 commit에서 제외하고 보존. 회사 인증/SSH·global 설정·배포 변경0 |
+
+초기 검수 사본 준비는 Python tarfile.filter 미지원으로 실패했고,준비 후 동일 기본3명령을 다시 실행해 통과했다. 본 작업에서 게임·src/data·런타임/저장 schema·테스트/lockfile 변경0. 테스트가 만든 집계JSON은 임시 사본에만 있으며 기존 작업 파일을 덮어쓰지 않았다. 장면/진행 변경이 없어 관련 E2E는 NOT RUN이다. 새552건의 실제 적용/저장·전분기·문학적 전수 감수·원작 TXT 및 외부 출처 재확인·사용자30분은 NOT RUN으로 유지한다. 주요 충돌은 후보 경지/무학/가계와 실제 초기값,선악 저작 분류/서사 tier의 오해,미구현 지역/조직,사천 후속·운송/서신 원인의 중복이다. 기존 정본을 우선하고 어떤 후보도 자동 반영하지 않았다.
+
+후속 개발은 기존 우선순위대로 P1.5 기본 안정화 및 P2.1 인물/생애, P2.2 무학, P2.3 특성, P2.4 조직/경제, Alpha 활성 지역에 필요한 원고만 선택한다. 기존 미완료 목표와 Q03/Q05는 보존한다. 공개 대상 패턴 검사: baseline 사본의 tracked 텍스트121·신규 lore208·갱신문서6(중복 포함), 기존 commit8·텍스트blob285에서 후보0. 검사는 비밀 부재의 완전한 증명이 아니며 원작 권리/설정 승인과 별개다. 개인 main 정상 commit/push 후 최종 hash·원격 일치를 완료 보고에 기록한다.
+
 ## 개발 우선순위 정책 조정 — 작업 계획 (2026-11-27)
 
 기준 main `82acfc2ba4abc9cbead45a2e90468b361dfacadd`. 이번 범위는 공통 정책/검수 운영/로드맵 문서 조정이다. 85/10/5 권장 우선순위, 기본3검수와 변경 관련 E2E, 중요한 경계 우선 대응, P1.5 기본 안정화/이미지와 P2.1 개발 우선을 기존 정본에 반영한다. 게임/설정/테스트/기존 미완료 목표·검수 조건은 보존한다. 기본3명령·문서 링크/diff·민감정보 점검 후 개인main에 commit/push하며 문서 전용 작업의 생성 검수 산출물은 실행 전 내용으로 복원한다. UI/진행 변경이 없어 E2E와 별도 종합 검수는 NOT RUN으로 기록한다.
