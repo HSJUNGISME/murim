@@ -147,7 +147,7 @@ export function createGame(seed:string,scenario:'commoner'|'aspirant'|'birth',na
 }
 export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:false;error:string}{
  if(cmd.expectedRevision!==original.revision)return{ok:false,error:'오래된 화면입니다. 현재 상태를 다시 확인하세요.'};if(original.processed.includes(cmd.id))return{ok:false,error:'이미 처리한 명령입니다.'};
- const s=structuredClone(original),p=controlled(s);
+ const s=structuredClone(original),p=controlled(s);reconcileCombats(s);
  if(cmd.action!=='settings')personal(s).newsSummary=[];const fail=(error:string)=>({ok:false as const,error});
  if(cmd.action==='succeed'||cmd.action==='life_end'){if(p.alive)return fail('생애가 끝난 뒤에 선택할 수 있습니다.');processMortality(s);if(cmd.action==='life_end')s.mortality.ended=true;else{const error=succeed(s,cmd.target??'');if(error)return fail(error)}s.revision++;s.processed.push(cmd.id);const checked=StateSchema.safeParse(s);return checked.success?{ok:true,state:checked.data}:fail('계승 상태 검증에 실패했습니다.');}
  if((!cmd.actorId||cmd.actorId===s.playerCharacterId)&&(!p.alive||p.hp<=0))return fail('행동할 수 없는 상태입니다.');

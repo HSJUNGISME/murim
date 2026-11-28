@@ -42,7 +42,7 @@ export function chooseIntent(s:State,c:Combat,id:string){const p=characterById(s
  if(t.intent==='advance')score=25;if(t.intent==='retreat')score=p.hp<60?35:10;
  if(t.intent==='recover')score=10+(p.maxQi-p.qi)*8;if(t.intent==='observe')score=post.observed.length?5:25;
  return {t,score:score+seedWord(s.seed+c.id+id+c.round+t.id)%7-(post.previous===t.id?12:0)};
- }).sort((a,b)=>b.score-a.score||a.t.id.localeCompare(b.t.id,'en'))[0]?.t.id??'basic_yield';
+ }).sort((a,b)=>b.score-a.score||(a.t.id<b.t.id?-1:a.t.id>b.t.id?1:0))[0]?.t.id??'basic_yield';
 }
 function commitNPC(s:State,c:Combat){for(const id of c.actors)if(id!==s.playerCharacterId)c.committed[id]=chooseIntent(s,c,id)}
 export function boutOffer(s:State,actor:string,target?:string):Offer{const [mode,id,cause]=target?.split(':')??[],p=characterById(s,actor),n=characterById(s,id),q:Offer={action:'bout',target,label:mode==='debate'?'논검을 청한다':mode==='spar'?'무학공방으로 겨룬다':'생사결에 들어선다',minutes:0,fee:0,reason:'',detail:mode==='lethal'?'체력0은 기존 사망 처리로 이어집니다. 항복·협상·이탈도 선택할 수 있습니다.':'양측 의사와 실제 몸 상태에 따른 공방. 한 합은 세계1분.'};
@@ -50,6 +50,7 @@ export function boutOffer(s:State,actor:string,target?:string):Offer{const [mode
  else if(p.age<13||n.age<13)q.reason='독립적인 무학공방은13세부터 가능합니다.';
  else if(mode!=='lethal'&&(getTrust(s,id,actor)<15||n.hp<25))q.reason='상대는 지금 겨룰 뜻이 없습니다.';
  else if(mode==='lethal'&&p.hp<10)q.detail+=' 현재 건강이 위태롭습니다.';
+ else if(s.wuxue.combats.some(c=>c.status!=='active'&&c.mode===mode&&c.actors.includes(actor)&&c.actors.includes(id)&&s.now-(c.endedAt??c.at)<1440))q.reason='같은 상대와 겨룬 뒤 하루 동안 몸과 경험을 정리해야 합니다.';
  else if(cause&&!s.facts.some(f=>f.id===cause&&(actor==='player'?s.claims.some(k=>k.factId===cause):s.eventSystem.knowledge.some(k=>k.owner===actor&&k.factId===cause))))q.reason='알고 있는 사건에서만 공방을 이어갈 수 있습니다.';
  return q;
 }
@@ -98,7 +99,7 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
  else if(c.round>MARTIAL_LIMITS.maxExchanges)endCombat(s,c,'draw');else{c.committed={};commitNPC(s,c)}
  return '';
 }
-export function selectCombat(s:State){const c=activeCombat(s,s.playerCharacterId)??[...s.wuxue.combats].reverse().find(c=>c.actors.includes(s.playerCharacterId));if(!c)return null;const id=s.playerCharacterId,other=c.actors.find(a=>a!==id)!,p=characterById(s,other)!;return {id:c.id,active:c.status==='active',mode:({debate:'논검',spar:'비무',lethal:'생사결'})[c.mode],round:c.round,distance:['맞붙은 거리','한 걸음','두 걸음'][c.distance],stance:({steady:'중심을 세움',open:'자세가 열림',guarded:'몸을 지킴'})[c.postures[id].stance],opponent:p.name,sign:p.hp<30?'호흡이 거칠고 몸이 흔들린다.':c.postures[other].stance==='guarded'?'몸을 낮추고 중심을 지키는 모습이다.':'호흡과 발의 움직임을 살핀다.',history:c.exchanges.slice(-4).map(e=>({text:e.text,die:e.dice[id],modifier:e.publicModifiers[id],outcome:names[e.outcomes[id]]})),result:c.factId?(id==='player'?s.claims:s.lives[id]?.claims??[]).find(f=>f.factId===c.factId)?.text:undefined,options:c.status==='active'?combatOptions(s,c,id).map(({t})=>({...combatOffer(s,id,t.id),id:t.id,art:t.art,cost:t.cost})):[]}}
+export function selectCombat(s:State){const c=activeCombat(s,s.playerCharacterId)??[...s.wuxue.combats].reverse().find(c=>c.actors.includes(s.playerCharacterId));if(!c)return null;const id=s.playerCharacterId,other=c.actors.find(a=>a!==id)!,p=characterById(s,other)!;return {id:c.id,active:activeCombat(s,id)?.id===c.id,mode:({debate:'논검',spar:'비무',lethal:'생사결'})[c.mode],round:c.round,distance:['맞붙은 거리','한 걸음','두 걸음'][c.distance],stance:({steady:'중심을 세움',open:'자세가 열림',guarded:'몸을 지킴'})[c.postures[id].stance],opponent:p.name,sign:p.hp<30?'호흡이 거칠고 몸이 흔들린다.':c.postures[other].stance==='guarded'?'몸을 낮추고 중심을 지키는 모습이다.':'호흡과 발의 움직임을 살핀다.',history:c.exchanges.slice(-4).map(e=>({text:e.text,die:e.dice[id],modifier:e.publicModifiers[id],outcome:names[e.outcomes[id]]})),result:c.factId?(id==='player'?s.claims:s.lives[id]?.claims??[]).find(f=>f.factId===c.factId)?.text:undefined,options:activeCombat(s,id)?.id===c.id?combatOptions(s,c,id).map(({t})=>({...combatOffer(s,id,t.id),id:t.id,art:t.art,cost:t.cost})):[]}}
 
 export function nextCombat(s:State){return Math.min(Infinity,...s.wuxue.combats.filter(c=>c.status==='active').map(c=>c.actors.includes(s.playerCharacterId)?c.deadline:Math.min(c.deadline,(c.exchanges.at(-1)?.at??c.at)+1)))}
 export function processNPCCombats(s:State){for(const c of s.wuxue.combats)if(c.status==='active'&&!c.actors.includes(s.playerCharacterId)&&(c.exchanges.at(-1)?.at??c.at)<s.now){const id=c.actors[0];const error=resolveExchange(s,{id:c.id+'-'+c.round,expectedRevision:s.revision,actorId:id,action:'exchange',target:c.committed[id]});if(error)endCombat(s,c,'invalid')}}
