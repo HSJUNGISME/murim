@@ -1,3 +1,4 @@
+import {familyOffer} from './family';
 import {sharedExperiences,willingness} from './bonds';
 import {currentAge} from './lifecycle';
 import {relationship} from './social';
@@ -16,9 +17,8 @@ export function initializeAutonomy(s:State){
   next:s.now+(i<5?7*DAY:3*DAY)+i*23,task:null,serial:0,lastAction:'',goal:p.profile!.shortGoal,cooldown:0,cycles:0
  }]))};
 }
-export function travelling(s:State,id:string){
- return s.autonomy?.schedules[id]?.task?.action==='travel';
-}
+export {travelling} from './people';
+import {travelling} from './people';
 export function nextAutonomy(s:State,exclude?:string){
  return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude).map(([,a])=>a.next)):Infinity;
 }
@@ -43,8 +43,11 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   .sort((a,b)=>a.id<b.id?-1:1);
  for(const target of targets){
   const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
+  if(emotion.types.some(t=>t==='lover'||t==='spouse')&&(emotion.fear>=10||emotion.resentment>=35))possible.push({action:'social',target:(emotion.types.includes('spouse')?'end_marriage':'separate')+':'+target.id,motive:'survival',base:90});
   if(emotion.fear>=30&&profile.personality.courage<65)continue;
-  if(known>=30&&profile.shortGoal==='social'){
+  if(relationship(s,id,target.id).types.includes('lover')){for(const verb of ['marry','household','family_plan'])possible.push({action:'social',target:verb+':'+target.id,motive:'social',base:30})}
+  for(const link of s.family.links.filter(l=>l.from===id&&l.to===target.id&&l.kind==='guardian'&&l.knownBy.includes(id)&&l.endedAt===undefined))for(const verb of ['protect','educate'])possible.push({action:'social',target:verb+':'+target.id,motive:'aid',base:verb==='protect'&&target.hp<70?70:32});
+  if(known>=30&&profile.shortGoal==='social'&&sharedExperiences(s,id,target.id).length>=2){
    for(const verb of ['company','counsel','friend','mentor'])possible.push({action:'social',target:verb+':'+target.id,motive:verb==='mentor'?'study':'social',base:verb==='company'?25:verb==='counsel'?20:15});
    if((currentAge(s,id)??0)>=18&&(currentAge(s,target.id)??0)>=18&&sharedExperiences(s,id,target.id).length>=2&&seedWord(s.seed+'-romance-choice-'+id)%5!==0){
     for(const verb of ['interest','boundaries'])possible.push({action:'social',target:verb+':'+target.id,motive:'social',base:29});
@@ -94,7 +97,9 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
 function reviseGoal(s:State,id:string){
  const p=s.npcs[id],a=s.autonomy!.schedules[id],profile=p.profile!;
  const known=new Set(s.eventSystem.knowledge.filter(k=>k.owner===id).map(k=>k.factId));
- if(s.facts.some(f=>known.has(f.id)&&f.deaths?.some(dead=>dead!==id))){
+ const dependent=s.family.links.find(l=>l.kind==='guardian'&&l.from===id&&l.knownBy.includes(id)&&(currentAge(s,l.to)??99)<13&&!s.facts.some(f=>known.has(f.id)&&f.deaths?.includes(l.to)));
+ if(dependent){const home=s.family.households.find(h=>h.endedAt===undefined&&[h.a,h.b].includes(id))?.home??profile.home;profile.home=home;profile.shortGoal=p.hp<40?'survival':p.location!==home?'travel':p.money<300?'wealth':'aid';a.goal=profile.shortGoal;return;}
+ else if(s.facts.some(f=>known.has(f.id)&&f.deaths?.some(dead=>dead!==id))){
   profile.hook='loss';profile.shortGoal='social';
  }else if(p.hp<70||profile.fatigue>65)profile.shortGoal='survival';
  else if(p.money<100)profile.shortGoal='wealth';

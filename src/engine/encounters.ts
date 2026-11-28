@@ -7,7 +7,7 @@ import {bindRoles} from './correspondence';
 import {weightedPick} from './events';
 import {nextRandomWord} from './random';
 import {roll,classify} from './checks';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import {recordWorldFact,informPlayer,learnFact,transferAsset,changeTrust,getTrust} from './effects';
 type Instance=State['eventSystem']['encounters']['instances'][number];
 type Step=EncounterTemplate['steps'][number];

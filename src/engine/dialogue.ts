@@ -2,7 +2,7 @@ import {publicText} from './publicText';
 import type {State,Command} from './game';
 import {allDialogueTopics as dialogueTopics,type DialogueCondition,type DialogueTopic} from './dialogueContent';
 import {quote,performAction,type Offer} from './actions';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import {getTrust,changeTrust,learnFact,recordWorldFact,informPlayer} from './effects';
 import {beginStory,stories,bindRoles} from './correspondence';
 import {campaignOffer} from './campaign';

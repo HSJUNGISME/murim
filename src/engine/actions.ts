@@ -7,7 +7,7 @@ import {goalOffer,performGoal} from './goals';
 import {dialogueOffer,performDialogue,openDialogue} from './dialogue';
 import {campaignOffer,performCampaign,observeCampaignDialogue} from './campaign';
 import {recordWorldFact,transferAsset} from './effects';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import {z} from 'zod';
 import prose from '../data/action_text.json';
 import authored from '../data/action_outcomes.json';
@@ -35,7 +35,8 @@ const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
 export const definitions:Record<string,Definition>={
-  social:{label:'인연과 은원',target:'event',minutes:60},
+  grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
+ social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
   encounter:{label:'상황에 응하다',target:'event',minutes:0},goal:{label:'개인 목표',target:'event',minutes:0},
   dialogue:{label:'대화 응답',target:'event',minutes:0},
@@ -66,7 +67,9 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
   else if(actorId==='player'&&s.activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
-  else if(action==='social')return socialOffer(s,actorId,target);
+  else if(action==='grow'&&target==='stage'){const next=p.age<6?6:p.age<13?13:18;const d=s.characterDefinitions[p.id];q.minutes=d?d.birth.minute+next*360*1440-s.now:360*1440;q.detail=next+'세까지 같은 세계의 시간을 보낸다.';if(p.age>=18||q.minutes<=0)q.reason='이미 성인의 삶을 시작했습니다.';}
+  else if(action==='grow'&&p.age>=18)q.reason='성인이 된 뒤에는 자신의 행동으로 시간을 보냅니다.';
+  else if(action==='social')return socialOffer(s,actorId,target,options.prepaid??0);
   else if(def.target==='event'){
     if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
     else if(action==='scene')return sceneControlOffer(s,target);
@@ -184,7 +187,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
-  if(q.action==='social'){const error=performSocial(s,cmd);if(!error)finish(q.minutes);return error}
+  if(q.action==='social'){const error=performSocial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='scene')return performSceneControl(s,cmd);
   if(q.action==='encounter'||q.action==='goal'){
     const error=q.action==='encounter'?performEncounter(s,cmd):performGoal(s,cmd);if(error)return error;finish(q.minutes);return '';
@@ -232,6 +235,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
       else{if(outcome==='critical_failure')p.hp=Math.max(1,p.hp-15);text='돌파는 이루지 못했으나 몸의 한계를 알게 되었다.'}
       break;
     }
+    case 'grow':text='성장의 시간이 흘렀다. 가족과 주변 인물도 자신의 삶을 이어갔다.';break;
     case 'wait':if(p===s.player)s.lastResult=narrate('wait');break;
   }
   if(text)record(s,p,n,q.action,text);

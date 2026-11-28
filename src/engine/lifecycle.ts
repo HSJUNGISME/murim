@@ -13,7 +13,7 @@ export const characterContent=z.array(narrativeSchema).parse(selected);
 if(characterContent.length!==5||new Set(characterContent.map(c=>c.runtimeId)).size!==5||new Set(characterContent.map(c=>c.authoringId)).size!==5||characterContent.some(c=>!content.npcs.some(n=>n.id===c.runtimeId)))throw Error('고정 인물 저작 참조 오류');
 export const definitionSchema=z.object({
  id:z.string(),name:z.string(),kind:z.enum(['player','fixed','generated']),
- birth:z.object({minute:integer,provenance:z.enum(['estimated_creation','estimated_migration','canon_confirmed'])}),
+ birth:z.object({minute:integer,provenance:z.enum(['estimated_creation','estimated_migration','canon_confirmed','observed_birth'])}),
  initial:z.object({at:integer.nonnegative(),age:integer.nonnegative(),origin:z.string(),affiliation:z.string(),profession:z.string(),goal:z.string(),
   personality:personality.optional(),values:z.array(values),traits:z.array(z.string()),aptitudes:z.array(z.string())}),
  narrative:narrativeSchema.optional()
@@ -55,11 +55,12 @@ export function processLifecycle(s:State){
   const age=ageOn(d.birth.minute,s.now);
   // Scheduler visits each birthday exactly; no historical birthdays are invented on migration.
   if(age>p.age){
-   const text=p.name+' · '+(d.birth.provenance==='canon_confirmed'?'생일':'기록상 생일')+'을 지나 '+age+'세가 되었다.';
+   const text=p.name+' · '+(['canon_confirmed','observed_birth'].includes(d.birth.provenance)?'생일':'기록상 생일')+'을 지나 '+age+'세가 되었다.';
    const f=recordWorldFact(s,{kind:'birthday',text,actorIds:[p.id]});learnFact(s,p.id,f.id,text);
    if(p.id==='player'){const previous=s.lastResult;informPlayer(s,f.id,text);s.lastResult=previous}
   }
   p.age=age;
+  if(p.profession==='어린아이'&&age>=6)p.profession='배우는 아이';if(p.profession==='배우는 아이'&&age>=18)p.profession='직업 미정';
  }
 }
 export function lifecycleError(s:State){
@@ -72,13 +73,13 @@ export function lifecycleError(s:State){
 export function selectLifecycle(s:State,id='player'){
  const p=characterById(s,id),d=s.characterDefinitions[id];if(!p)return null;
  const age=currentAge(s,id)!;return {age,stage:stageForAge(age),adult:age>=18,
-  birth:d?calendar(d.birth.minute):null,estimated:!d||d.birth.provenance!=='canon_confirmed',
+  birth:d?calendar(d.birth.minute):null,estimated:!d||!['canon_confirmed','observed_birth'].includes(d.birth.provenance),
   provenance:d?.birth.provenance??'estimated_migration',death:p.life?.death?calendar(p.life.death.at):null};
 }
 /** Age gates limit capability only; they never pick a profession, goal or moral outcome. */
 export function ageRestriction(s:State,id:string,action:string){
  const age=currentAge(s,id);if(age===undefined)return '인물을 확인할 수 없습니다.';
- if(age<6&&action!=='wait'&&action!=='rest')return '현재 생애 단계에서는 이 행동을 독립적으로 수행할 수 없습니다.';
+ if(age<6&&action!=='wait'&&action!=='rest'&&action!=='grow')return '현재 생애 단계에서는 이 행동을 독립적으로 수행할 수 없습니다.';
  if(age<13&&['hostile','threaten','spar','work','travel'].includes(action))return '독립적인 생업·여행·무력 행동은 13세부터 가능합니다.';
  return '';
 }

@@ -1,12 +1,13 @@
+import {familyVerbs,familyOffer,performFamily} from './family';
 import {bondVerbs,bondOffer,performBond,processProposals} from './bonds';
 import type {State,Command} from './game';
 import {characterById} from './people';
 import {recordWorldFact,learnFact,informPlayer,transferAsset,getTrust,changeTrust} from './effects';
 import {feelingSchema,type relationType} from './socialSchema';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import type {Offer} from './actions';
 const DAY=1440;
-export function relationship(s:State,from:string,to:string){return {trust:getTrust(s,from,to),...(s.social.edges[from+'>'+to]??feelingSchema.parse({}))}}
+export function relationship(s:State,from:string,to:string){const e=s.social.edges[from+'>'+to]??feelingSchema.parse({}),types=[...e.types];for(const l of s.family?.links??[])if(l.knownBy.includes(from)&&[l.from,l.to].includes(from)&&[l.from,l.to].includes(to)){const type=l.kind==='parent'?(l.from===from?'parent':'child'):l.kind==='guardian'?(l.from===from?'guardian':'child'):l.kind==='spouse'?'spouse':null;if(type&&!types.includes(type))types.push(type)}return {trust:getTrust(s,from,to),...e,types}}
 export function feeling(s:State,from:string,to:string){return s.social.edges[from+'>'+to]??=feelingSchema.parse({})}
 export function changeFeeling(s:State,from:string,to:string,delta:Partial<Record<'trust'|'affection'|'respect'|'liking'|'fear'|'resentment',number>>){
  if(from===to||!characterById(s,from)||!characterById(s,to))throw Error('관계 당사자 오류');
@@ -31,8 +32,8 @@ export function addObligation(s:State,from:string,to:string,cause:string,kind:'g
  const id='obligation-'+s.nextId++;s.social.obligations.push({id,from,to,cause,at:s.now,kind,amount,resource:kind==='promise'?'money':undefined,deadline:kind==='promise'?s.now+7*DAY:undefined,knownBy:[from,to],status:'open'});
 }
 export const socialVerbs={promise:'은량 한 냥을 갚기로 약속한다',repay:'약속한 자원을 지급한다',forgive:'의무를 면제한다',dispute:'이행에 이의를 제기한다',reconcile:'갈등을 풀기 위해 대화한다',return_favor:'은혜에 보답한다'};
-export function socialOffer(s:State,actor:string,target?:string):Offer{
- const [verb,id]=target?.split(':')??[];if(verb&&Object.hasOwn(bondVerbs,verb))return bondOffer(s,actor,target!);const q:Offer={action:'social',target,label:socialVerbs[verb as keyof typeof socialVerbs]??'관계 교류',minutes:60,fee:0,reason:'',detail:'직접 만나 당사자의 의사를 확인한다.'};
+export function socialOffer(s:State,actor:string,target?:string,prepaid=0):Offer{
+ const [verb,id]=target?.split(':')??[];if(verb&&Object.hasOwn(familyVerbs,verb))return familyOffer(s,actor,target!,undefined,prepaid);if(verb&&Object.hasOwn(bondVerbs,verb))return bondOffer(s,actor,target!);const q:Offer={action:'social',target,label:socialVerbs[verb as keyof typeof socialVerbs]??'관계 교류',minutes:60,fee:0,reason:'',detail:'직접 만나 당사자의 의사를 확인한다.'};
  const p=characterById(s,actor),o=s.social.obligations.find(o=>o.id===id),to=o?(o.from===actor?o.to:o.from):id,n=characterById(s,to??'');
  if(!Object.hasOwn(socialVerbs,verb??'')||!p?.alive||!n?.alive||p===n||p.location!==n.location||travelling(s,n.id)||s.autonomy?.schedules[n.id]?.task)q.reason='이곳에서 대화할 수 있는 당사자가 필요합니다.';
  else if(['repay','forgive','dispute'].includes(verb)&&(!o||!o.knownBy.includes(actor)||!['open','disputed'].includes(o.status)))q.reason='진행 중인 알려진 의무가 아닙니다.';
@@ -42,8 +43,8 @@ export function socialOffer(s:State,actor:string,target?:string):Offer{
  else if(verb==='promise'&&s.social.obligations.some(o=>o.from===actor&&o.to===to&&o.kind==='promise'&&['open','disputed'].includes(o.status)))q.reason='먼저 기존 약속을 정리해야 합니다.';
  return q;
 }
-export function performSocial(s:State,cmd:Command){
- const actor=cmd.actorId??'player';if(Object.hasOwn(bondVerbs,cmd.target?.split(':')[0]??''))return performBond(s,cmd);const q=socialOffer(s,actor,cmd.target);if(q.reason)return q.reason;
+export function performSocial(s:State,cmd:Command,prepaid=0){
+ const actor=cmd.actorId??'player';if(Object.hasOwn(familyVerbs,cmd.target?.split(':')[0]??''))return performFamily(s,cmd,prepaid);if(Object.hasOwn(bondVerbs,cmd.target?.split(':')[0]??''))return performBond(s,cmd);const q=socialOffer(s,actor,cmd.target);if(q.reason)return q.reason;
  const [verb,id]=cmd.target!.split(':'),o=s.social.obligations.find(o=>o.id===id),other=o?(o.from===actor?o.to:o.from):id,p=characterById(s,actor)!,n=characterById(s,other)!;
  const f=recordWorldFact(s,{kind:verb,text:p.name+' · '+n.name+'\n'+q.label+'.',actorIds:[actor,other]});
  if(verb==='promise')addObligation(s,actor,other,f.id,'promise',100);

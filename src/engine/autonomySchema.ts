@@ -1,3 +1,4 @@
+import {isDynamicId} from './identity';
 import {z} from 'zod';
 import {motive,personIds,npcIds} from './characters';
 const minute=z.number().int().nonnegative();
@@ -12,9 +13,9 @@ export const autonomySchema=z.object({
  goal:motive,cooldown:minute,cycles:minute
  })),decisions:minute,failures:minute
 }).superRefine((a,ctx)=>{
- if(Object.keys(a.schedules).length!==20||npcIds.some(id=>!a.schedules[id]))ctx.addIssue({code:'custom',message:'NPC 일정 목록 오류'});
+ if(npcIds.some(id=>!a.schedules[id]))ctx.addIssue({code:'custom',message:'NPC 일정 목록 오류'});
  for(const [id,s] of Object.entries(a.schedules)){
   if(s.task&&s.task.action==='train'&&s.task.amount!==1)ctx.addIssue({code:'custom',message:'수련 일정 기간 오류'});
-  if(!personIds.has(id)||id==='player'||s.task&&(s.task.at<=s.task.started||s.task.at!==s.next))ctx.addIssue({code:'custom',message:'NPC 일정 참조 오류'});
+  if((!personIds.has(id)&&!isDynamicId(id))||id==='player'||s.task&&(s.task.at<=s.task.started||s.task.at!==s.next))ctx.addIssue({code:'custom',message:'NPC 일정 참조 오류'});
  }
 });

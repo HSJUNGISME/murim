@@ -6,7 +6,7 @@ import {content,martialCatalogue} from './content';
 import {campaignContent} from './campaignContent';
 import {allEncounters} from './encounterContent';
 import {personIds} from './characters';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import type {State} from './game';
 const key=z.string().min(1),path=z.string().regex(/^\/art\/[a-zA-Z0-9_/-]+\.(webp|avif|png|jpg)$/);
 const eventIds=new Set([...eventData.map(t=>t.id),...correspondence.map(t=>t.id),...allEncounters().map(t=>t.id),campaignContent.id]);

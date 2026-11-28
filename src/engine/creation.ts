@@ -1,6 +1,7 @@
 import {nextRandomWord} from './random';
 
 export const starts={
+ birth:{label:'성도의 출생 가정',place:'성도',ages:[0],money:0,skill:'보호자와 함께 성장'},
  commoner:{label:'성도의 약방 보조',place:'성도',ages:[16,17,18,19,20],money:20,skill:'의술 1'},
  aspirant:{label:'청성 입문 지망',place:'청성',ages:[16,17,18,19,20],money:15,skill:'무공 미습득'}
 } as const;

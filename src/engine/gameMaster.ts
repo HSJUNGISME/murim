@@ -48,7 +48,7 @@ import {selectDialogue} from './dialogue';
 import {quote,type Offer} from './actions';
 import {availableStorylets} from './events';
 import {stories} from './correspondence';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import type {Command} from './game';
 export type GMScene={id:string;nodeId?:string;source:'campaign'|'encounter'|'dialogue'|'request'|'message'|'activity';title:string;type:string;text:string;focused:boolean;participant?:string;deadline:number|null;check?:string;clues:{id:string;label:string}[];options:(Offer&{intent?:string;approach:string;risk?:string;effect?:string})[]};
 const decorate=(q:Offer,approach='선택')=>({...q,approach,intent:q.detail,risk:''});

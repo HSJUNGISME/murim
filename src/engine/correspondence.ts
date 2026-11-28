@@ -1,8 +1,9 @@
+import {isDynamicId} from './identity';
 import {roleRule} from './castingSchema';
 export {roleRule} from './castingSchema';
 import {getTrust,changeTrust,changeHerbs,learnFact,recordWorldFact} from './effects';
 export {getTrust,changeTrust,changeHerbs,learnFact} from './effects';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import { nextRandomWord } from './random';
 import { z } from 'zod';
 import {personIds} from './characters';
@@ -12,7 +13,7 @@ import type { State } from './game';
 const key = z.string().regex(/^[a-z][a-z0-9_]*$/);
 const minute = z.number().int().nonnegative();
 const hub = z.enum(['chengdu','qingcheng','tang']);
-const personId = z.string().refine(id => personIds.has(id));
+const personId = z.string().refine(id => personIds.has(id)||isDynamicId(id));
 export const receiptEffect=z.discriminatedUnion('op',[
   z.object({op:z.literal('remember'),text:z.string().min(1)}),
   z.object({op:z.literal('trust'),delta:z.number().int().min(-100).max(100)}),

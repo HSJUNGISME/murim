@@ -3,7 +3,7 @@ import {campaignContent as data,type CampaignChoice} from './campaignContent';
 import {campaignSchema} from './campaignSchema';
 import {quote,performAction,type Offer} from './actions';
 import {beginStory,bindRoles,roleRule,invitations} from './correspondence';
-import {travelling} from './autonomy';
+import {travelling} from './people';
 import {recordWorldFact,informPlayer,learnFact,getTrust,transferAsset} from './effects';
 
 const who=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];

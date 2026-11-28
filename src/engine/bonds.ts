@@ -1,3 +1,4 @@
+import {finishFamilyProposal,familyOffer,closeKin} from './family';
 import {z} from 'zod';
 import lines from '../data/bond_content.json';
 import {seedWord} from './creation';
@@ -12,11 +13,26 @@ import type {Offer} from './actions';
 const DAY=1440;
 export const bondContent=z.array(z.object({id:z.string(),person:z.string(),required:z.array(z.string()),title:z.string(),intro:z.string(),boundary:z.string(),commit:z.string()})).parse(lines);
 export const bondVerbs={lesson:'배운 기초를 가르친다',company:'함께 시간을 보낸다',counsel:'고민을 듣는다',interest:'개인적인 관심을 전한다',boundaries:'서로 지킬 선을 의논한다',friend:'친구가 되기를 제안한다',mentor:'정식 사사를 청한다',lover:'연애 관계를 제안한다',accept:'제안을 받아들인다',decline:'제안을 거절한다',separate:'관계를 끝내겠다고 전한다',letter:'안부 서신을 보낸다'};
-export function knows(s:State,who:string,id:string){return who==='player'?s.claims.some(c=>c.factId===id):s.eventSystem.knowledge.some(k=>k.owner===who&&k.factId===id)}
-export function sharedExperiences(s:State,a:string,b:string){return s.facts.filter(f=>f.actorIds?.includes(a)&&f.actorIds.includes(b)&&knows(s,a,f.id)&&knows(s,b,f.id)&&!['gift','buy','promise','interest','reconcile','refused','proposal','answer'].includes(f.kind))}
+type KnowledgeIndex={knowledge:State['eventSystem']['knowledge'];claims:State['claims'];k:number;c:number;owners:Map<string,Set<string>>;public:Set<string>};
+const knowledgeIndexes=new WeakMap<State,KnowledgeIndex>();
+/** Append-only knowledge lookup cache; excluded from world/save state and never consumes RNG. */
+export function knows(s:State,who:string,id:string){
+ let cache=knowledgeIndexes.get(s);const knowledge=s.eventSystem.knowledge,claims=s.claims;
+ if(!cache||cache.knowledge!==knowledge||cache.claims!==claims||cache.k>knowledge.length||cache.c>claims.length){cache={knowledge,claims,k:0,c:0,owners:new Map(),public:new Set()};knowledgeIndexes.set(s,cache)}
+ while(cache.k<knowledge.length){const k=knowledge[cache.k++];let ids=cache.owners.get(k.owner);if(!ids){ids=new Set();cache.owners.set(k.owner,ids)}ids.add(k.factId)}
+ while(cache.c<claims.length)cache.public.add(claims[cache.c++].factId);
+ return who==='player'?cache.public.has(id):cache.owners.get(who)?.has(id)??false;
+}
+const experienceIndexes=new WeakMap<State,{facts:State['facts'];length:number;pairs:Map<string,State['facts']>}>();
+export function sharedExperiences(s:State,a:string,b:string){
+ let cache=experienceIndexes.get(s);if(!cache||cache.facts!==s.facts||cache.length>s.facts.length){cache={facts:s.facts,length:0,pairs:new Map()};experienceIndexes.set(s,cache)}
+ while(cache.length<s.facts.length){const f=s.facts[cache.length++],actors=[...new Set(f.actorIds??[])];for(let i=0;i<actors.length;i++)for(let j=i+1;j<actors.length;j++){const key=[actors[i],actors[j]].sort().join('>');let list=cache.pairs.get(key);if(!list){list=[];cache.pairs.set(key,list)}list.push(f)}}
+ return (cache.pairs.get([a,b].sort().join('>'))??[]).filter(f=>f.actorIds?.includes(a)&&f.actorIds.includes(b)&&knows(s,a,f.id)&&knows(s,b,f.id)&&!['gift','buy','promise','interest','reconcile','refused','proposal','answer'].includes(f.kind));
+}
 const pair=(a:string,b:string)=>[a,b].sort().join('>');
 export function willingness(s:State,recipient:string,actor:string,kind:string){
  const n=characterById(s,recipient)!,p=characterById(s,actor)!,e=relationship(s,recipient,actor),history=sharedExperiences(s,recipient,actor);
+ if(['lover','spouse','family'].includes(kind)&&closeKin(s,recipient,actor))return {status:'refused' as const,reason:'지금은 그러한 관계를 맺을 수 없다고 한다.'};
  if(!n?.alive||!p?.alive)return {status:'refused' as const,reason:'상대가 응답할 수 없다.'};
  if(e.fear>=10||e.resentment>=20||s.social.obligations.some(o=>o.kind==='promise'&&[o.from,o.to].includes(actor)&&[o.from,o.to].includes(recipient)&&o.status==='open'))return {status:'refused' as const,reason:'압박이나 미해결 의무와 사적인 동의를 분리하고 싶다고 한다.'};
  if(n.hp<50||(n.profile?.fatigue??0)>70||n.profile?.shortGoal==='survival')return {status:'conditional' as const,reason:'지금은 몸과 생활을 먼저 돌보고 싶다고 한다.'};
@@ -30,7 +46,7 @@ export function willingness(s:State,recipient:string,actor:string,kind:string){
  if((currentAge(s,actor)??0)<18||(currentAge(s,recipient)??0)<18)return {status:'refused' as const,reason:'성인 간의 상호 의사가 필요한 관계다.'};
  const others=Object.entries(s.social.edges).some(([key,e])=>key.startsWith(recipient+'>')&&!key.endsWith('>'+actor)&&e.types.some(t=>t==='lover'||t==='spouse'));
  if(others)return {status:'refused' as const,reason:'현재 맺고 있는 관계를 먼저 지키겠다고 한다.'};
- if(seedWord(s.seed+'-romance-choice-'+recipient)%5===0)return {status:'refused' as const,reason:'함께한 시간은 소중하지만 연애를 원하는 것은 아니라고 한다.'};
+ if(seedWord(s.seed+'-romance-choice-'+recipient+((currentAge(s,recipient)??0)>=30?'-'+Math.floor(currentAge(s,recipient)!/10):''))%5===0)return {status:'refused' as const,reason:'함께한 시간은 소중하지만 연애를 원하는 것은 아니라고 한다.'};
  const values=p.profile?.values??[],compatible=n.profile?.values.some(v=>values.includes(v))||history.some(f=>f.kind==='spar'||f.kind==='care');
  if(new Set(history.map(f=>Math.floor(f.at/DAY))).size<2)return {status:'conditional' as const,reason:'한 번의 만남으로 정하기보다 서로의 일상을 더 알아가고 싶다고 한다.'};
  if(!compatible||!s.social.boundaries[pair(actor,recipient)]||!s.facts.some(f=>f.kind==='interest'&&f.actorIds?.[0]===actor&&f.actorIds[1]===recipient&&knows(s,recipient,f.id)))return {status:'conditional' as const,reason:'각자의 바람과 지킬 선을 먼저 이야기하고 싶다고 한다.'};
@@ -44,6 +60,7 @@ export function bondOffer(s:State,actor:string,target:string):Offer{
  else if(['accept','decline'].includes(verb)&&(!proposal||proposal.to!==actor||proposal.status!=='pending'||proposal.expires<=s.now))q.reason='현재 응답할 수 있는 제안이 아닙니다.';
  else if(verb==='mentor'&&!canMentor(s,other,actor))q.reason='실제 가르침과 전수 자격을 먼저 확인해야 합니다.';
  else if(verb==='lesson'&&!lessonArt(s,actor)&&!(p.medicine>=2&&(currentAge(s,other)??0)>=6&&n.medicine<p.medicine))q.reason='가르칠 수 있는 기초와 적격 학습자가 필요합니다.';
+ else if(['lover','interest'].includes(verb)&&closeKin(s,actor,other))q.reason='관계와 가족 기록을 먼저 확인해야 합니다.';
  else if(['lover','interest'].includes(verb)&&((currentAge(s,actor)??0)<18||(currentAge(s,other)??0)<18))q.reason='양측 모두18세 이상이어야 합니다.';
  else if(['friend','mentor','lover'].includes(verb)&&relationship(s,actor,other).types.includes((verb==='mentor'?'disciple':verb) as 'friend'|'disciple'|'lover'))q.reason='이미 맺은 관계를 다시 보상으로 받지 않습니다.';
  else if(['friend','mentor','lover'].includes(verb)&&s.social.proposals.some(r=>r.kind===verb&&[r.from,r.to].includes(actor)&&[r.from,r.to].includes(other)&&(r.status==='pending'||s.now-r.at<30*DAY)))q.reason='이미 전한 의사를 반복해서 요구하지 않습니다.';
@@ -65,8 +82,9 @@ export function performBond(s:State,cmd:Command){
  if(verb==='lesson'){if((currentAge(s,actor)??0)<18||(currentAge(s,other)??0)<6)return '가르침의 연령 조건이 맞지 않습니다.';const art=lessonArt(s,actor);if(art)n.martial[art]??=0;else n.medicine=Math.min(p.medicine,n.medicine+1);share(s,actor,other,'lesson',p.name+'이 '+n.name+'에게 '+(art?content.martial.find(m=>m.id===art)!.name:'기초 의술')+'을 가르쳤다.');return ''}
  if(['accept','decline'].includes(verb)){
   if(verb==='accept'&&prior!.kind==='mentor'&&!canMentor(s,prior!.to,prior!.from))return '가르침과 자격 조건이 달라졌습니다.';
+  if(verb==='accept'&&['spouse','family'].includes(prior!.kind)){const offer=familyOffer(s,prior!.from,(prior!.kind==='spouse'?'marry':'family_plan')+':'+prior!.to,prior!.id);if(offer.reason&&offer.reason!=='이미 전한 혼인 의사를 반복하지 않습니다.')return offer.reason;}
   if(verb==='accept'&&prior!.kind==='lover'&&((currentAge(s,actor)??0)<18||(currentAge(s,other)??0)<18))return '성인 관계 조건을 다시 확인해야 합니다.';
-  prior!.status=verb==='accept'?'accepted':'refused';prior!.closedAt=s.now;const f=share(s,actor,other,'answer',p.name+' · '+n.name+'\n'+(verb==='accept'?'자신의 의사로 제안을 받아들였다.':'제안을 거절하고 각자의 뜻을 존중하기로 했다.'));prior!.factId=f.id;if(verb==='accept')establish(s,prior!.from,prior!.to,prior!.kind);return '';
+  prior!.status=verb==='accept'?'accepted':'refused';prior!.closedAt=s.now;const f=share(s,actor,other,'answer',p.name+' · '+n.name+'\n'+(verb==='accept'?'자신의 의사로 제안을 받아들였다.':'제안을 거절하고 각자의 뜻을 존중하기로 했다.'));prior!.factId=f.id;if(verb==='accept'){if(['spouse','family'].includes(prior!.kind))finishFamilyProposal(s,prior!);else establish(s,prior!.from,prior!.to,prior!.kind);}return '';
  }
  if(['friend','mentor','lover'].includes(verb)){
   const response=other==='player'?{status:'pending' as const,reason:'직접 응답을 기다린다.'}:willingness(s,other,actor,verb);
@@ -81,6 +99,7 @@ export function performBond(s:State,cmd:Command){
  const stage=verb==='company'?'intro':verb==='boundaries'?'boundary':verb==='interest'&&relationship(s,actor,other).types.includes('lover')?'commit':null;
  if(authored&&stage&&history.some(f=>authored.required.includes(f.kind))){const key=pair(actor,other)+'>'+authored.id+'>'+stage;if(!s.social.sceneReceipts.includes(key)){text+='\n'+authored[stage];s.social.sceneReceipts.push(key)}}
  const f=share(s,actor,other,verb,text);if(verb==='boundaries')s.social.boundaries[pair(actor,other)]=f.id;
+ if(verb==='company'&&relationship(s,actor,other).types.includes('lover')){changeFeeling(s,actor,other,{affection:1});changeFeeling(s,other,actor,{affection:1})}
  if(verb==='interest')changeFeeling(s,actor,other,{affection:2});return '';
 }
 export function processProposals(s:State){for(const p of s.social.proposals)if(p.status==='pending'&&(p.expires<=s.now||!characterById(s,p.from)?.alive||!characterById(s,p.to)?.alive)){p.status=p.expires<=s.now?'expired':'cancelled';p.closedAt=s.now}}
