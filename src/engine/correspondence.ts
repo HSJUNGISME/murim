@@ -24,7 +24,7 @@ const step = z.object({
   delay: minute.positive(), remoteDelay: minute.default(0), text: z.string().min(1), threshold: minute, effects:z.array(receiptEffect)
 }).strict();
 const manuscript = z.object({
-  context:z.enum(['campaign','dialogue']).optional(),autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
+  context:z.enum(['campaign','dialogue','social']).optional(),autonomous:z.boolean().default(false),shareKnownKind:key.optional(),intent:z.literal('aid').optional(),id: key, title: z.string(), invitation: z.string(), duration: minute.positive(),
   roles: z.array(roleRule).min(2), steps: z.array(step).min(1),
   cooldown: minute.positive().optional()
 }).strict().superRefine((t, ctx) => {
@@ -55,12 +55,12 @@ const person = (s:State,id:string) => id === 'player' ? s.player : s.npcs[id];
 const active = (p:State['player']) => p.alive && p.hp > 0;
 
 // Backtrack so a flexible first role cannot take the only eligible second actor.
-export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:string): Bindings | null {
+export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:string,forced:Record<string,string>={}): Bindings | null {
   const people = [s.player,...Object.values(s.npcs)].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   function bind(index:number, used:Bindings):Bindings|null {
     if (index === roles.length) return used;
     const r=roles[index];
-    const candidates=people.filter(p => active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
+    const candidates=people.filter(p => (!forced[r.name]||p.id===forced[r.name]) && active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
       !Object.values(used).includes(p.id) && (!r.person || p.id===r.person) &&
       (!r.location || p.location===r.location) && (!r.atRole || p.location===person(s,used[r.atRole]).location) &&
       (!r.remembers || s.memories.some(m=>m.owner===p.id&&m.text===r.remembers)) &&
@@ -159,11 +159,11 @@ function post(s:State,t:Story,r:Run,observerAway=false){
   }
   r.messages.push({...route(s,from,to,spec.delay,spec.remoteDelay),kind:spec.kind,status:'pending',factId:f.id});
 }
-export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean;context?:'campaign'|'dialogue';expiresBy?:number;causes?:string[]}={}){
+export function beginStory(s:State,id:string,options:{initiator?:string;observerAway?:boolean;context?:'campaign'|'dialogue'|'social';expiresBy?:number;causes?:string[];bindings?:Record<string,string>}={}){
   const t=stories.find(t=>t.id===id);
   if(!t||options.expiresBy!==undefined&&options.expiresBy<=s.now||t.context!==options.context||t.autonomous!==!!options.initiator||!repeatAllowed(s,t,options.initiator))return false;
   const draw=nextRandomWord(s.rng);
-  const bindings=bindRoles(s,t.roles,draw,options.initiator);
+  const bindings=bindRoles(s,t.roles,draw,options.initiator,options.bindings);
   if(!bindings)return false;
   const origin=bindings[t.steps[0].from];
   if(options.causes?.some(id=>!s.facts.some(f=>f.id===id&&f.at<=s.now)||(origin==='player'?!s.claims.some(c=>c.factId===id):!s.eventSystem.knowledge.some(k=>k.owner===origin&&k.factId===id))))return false;

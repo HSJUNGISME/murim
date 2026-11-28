@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import {motive,personIds,npcIds} from './characters';
 const minute=z.number().int().nonnegative();
-export const npcAction=z.enum(['work','rest','wait','talk','aid','gift','buy','learn','train','travel','explore','persuade','deceive','hostile','spar','threaten','breakthrough']);
+export const npcAction=z.enum(['social','work','rest','wait','talk','aid','gift','buy','learn','train','travel','explore','persuade','deceive','hostile','spar','threaten','breakthrough']);
 const task=z.object({
  action:npcAction,target:z.string().optional(),amount:z.number().int().optional(),
  started:minute,at:minute,origin:z.enum(['chengdu','tang','qingcheng']),fee:minute,

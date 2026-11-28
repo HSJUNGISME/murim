@@ -1,3 +1,5 @@
+import {sharedExperiences,willingness} from './bonds';
+import {currentAge} from './lifecycle';
 import {relationship} from './social';
 import {npcAction} from './autonomySchema';
 import type {State,Command} from './game';
@@ -42,6 +44,14 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
  for(const target of targets){
   const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
   if(emotion.fear>=30&&profile.personality.courage<65)continue;
+  if(known>=30&&profile.shortGoal==='social'){
+   for(const verb of ['company','counsel','friend','mentor'])possible.push({action:'social',target:verb+':'+target.id,motive:verb==='mentor'?'study':'social',base:verb==='company'?25:verb==='counsel'?20:15});
+   if((currentAge(s,id)??0)>=18&&(currentAge(s,target.id)??0)>=18&&sharedExperiences(s,id,target.id).length>=2&&seedWord(s.seed+'-romance-choice-'+id)%5!==0){
+    for(const verb of ['interest','boundaries'])possible.push({action:'social',target:verb+':'+target.id,motive:'social',base:29});
+    if(willingness(s,id,target.id,'lover').status==='accepted')possible.push({action:'social',target:'lover:'+target.id,motive:'social',base:42});
+   }
+  }
+  for(const debt of s.social.obligations.filter(o=>o.from===id&&o.to===target.id&&o.kind==='promise'&&o.status==='open'))possible.push({action:'social',target:'repay:'+debt.id,motive:'social',base:38});
   if(known<60)possible.push({action:'talk',target:target.id,motive:'social',base:15+(known<50?4:0)});
   if(known>=20&&known<60)possible.push({action:'persuade',target:target.id,motive:'social',base:8});
   if(p.money<100&&profile.personality.ambition>65&&profile.personality.order<35)possible.push({action:'deceive',target:target.id,motive:'wealth',base:20});

@@ -697,5 +697,47 @@
         "from": "reader"
       }
     ]
+  },
+  {
+    "id": "social_letter",
+    "context": "social",
+    "autonomous": true,
+    "title": "안부를 묻는 서신",
+    "invitation": "이미 아는 상대에게 자신의 안부를 전한다.",
+    "duration": 10080,
+    "cooldown": 10080,
+    "roles": [
+      {
+        "name": "author"
+      },
+      {
+        "name": "reader"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 360,
+        "remoteDelay": 1440,
+        "text": "{author}은 {reader}에게 안부를 묻고 자신의 소식을 전했다.",
+        "threshold": 0,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "안부를 묻는 서신을 받았다."
+          },
+          {
+            "op": "trust",
+            "delta": 1
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
   }
 ]

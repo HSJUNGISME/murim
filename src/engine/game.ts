@@ -1,3 +1,4 @@
+import {bondVerbs} from './bonds';
 import {characterById} from './people';
 import {socialSchema,initialSocial} from './socialSchema';
 import {socialError,initializeSocial,observeRelationship,observedAttitude,socialOffer} from './social';
@@ -170,7 +171,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const people=Object.values(visible).filter(n=>n.alive&&n.hp>0&&n.location===s.player.location&&!travelling(s,n.id)).map(n=>({
   id:n.id,name:n.name,attitude:observedAttitude(s,n.id,'player'),portrait:characterArtwork(s,n.id,'portrait'),affiliation:n.affiliation,profession:n.profession,
   activity:(()=>{const task=s.autonomy?.schedules[n.id]?.task;return task?definitions[task.action]?.label+' 중':'머무는 중'})(),
-  actions:[...['promise','reconcile','return_favor'].map(verb=>socialOffer(s,'player',verb+':'+n.id)),...['talk','persuade','aid','gift','deceive','threaten','hostile','spar',...(n.profession==='의원'?['buy']:[])].map(id=>quote(s,'player',id,n.id))]
+  actions:[...[...Object.keys(bondVerbs).filter(v=>!['accept','decline'].includes(v)),'promise','reconcile','return_favor'].map(verb=>socialOffer(s,'player',verb+':'+n.id)),...['talk','persuade','aid','gift','deceive','threaten','hostile','spar',...(n.profession==='의원'?['buy']:[])].map(id=>quote(s,'player',id,n.id))]
  }));
  const facts=new Map(s.facts.map(f=>[f.id,f]));
  const chronicle=s.claims.map(c=>{
@@ -208,7 +209,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const gm=selectGameMaster(s),dialogue=selectDialogue(s);
  const options=[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})];
  const opportunities=options.filter(q=>!q.reason&&!(gm?.source==='encounter'&&q.target?.startsWith(gm.id+':'))).filter((q,i,all)=>all.findIndex(other=>other.action===q.action&&other.target===q.target)===i);
- return {obligations:s.social.obligations.filter(o=>o.knownBy.includes('player')).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,'player',verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,'player','character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
+ return {proposals:s.social.proposals.filter(p=>p.to==='player'&&p.status==='pending').map(p=>({id:p.id,from:characterById(s,p.from)?.name,kind:p.kind,reason:p.reason,actions:['accept','decline'].map(verb=>socialOffer(s,'player',verb+':'+p.id))})),obligations:s.social.obligations.filter(o=>o.knownBy.includes('player')).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,'player',verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,'player','character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
   requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,'player','trial').reason,
   people,relationships,chronicle,suggestions,newsSummary:s.newsSummary,
