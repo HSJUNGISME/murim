@@ -1,5 +1,7 @@
+import {allTechniques} from './martialContent';
+import {lifeMartialOffer} from './martialLife';
 import {initialMartial,martialStateSchema} from './martialSchema';
-import {initializeMartial,martialError,selectMartial,teaching} from './martial';
+import {initializeMartial,martialError,selectMartial,teaching,mastery,unlocked} from './martial';
 import {selectCombat,reconcileCombats} from './combat';
 import {initializeMortality,processMortality,mortalityError,selectDeath,succeed,inheritanceOffer} from './mortality';
 import {allCharacters} from './people';
@@ -239,7 +241,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
   localActions:['work','rest','wait',...(controlled(s).location==='chengdu'?['explore','buy']:[])].map(id=>quote(s,s.playerCharacterId,id,id==='buy'?'han_seok':controlled(s).location)),
   journeys:routes.filter(r=>r.ends.includes(controlled(s).location)).map(r=>quote(s,s.playerCharacterId,'travel',r.ends.find(h=>h!==controlled(s).location))),
   arts:content.martial.map(m=>({...m,catalogue:martialCatalogue.find(c=>c.id===m.id)!,teacherName:content.npcs.find(n=>n.id===m.teacher)!.name,
-   days:controlled(s).martial[m.id],lesson:quote(s,s.playerCharacterId,'learn',m.id),
+   days:controlled(s).martial[m.id],mastery:mastery(s,s.playerCharacterId,m.id),techniques:allTechniques(s).filter(t=>t.art===m.id).map(t=>({...t,unlocked:unlocked(s,s.playerCharacterId).some(c=>c.id===t.id)})),lesson:quote(s,s.playerCharacterId,'learn',m.id),
    training:periods.map(days=>quote(s,s.playerCharacterId,'train',m.id,days))})),
   breakthrough:breakthroughCondition(controlled(s)),
   letters:chronicle.filter(c=>c.category==='강호 소식'),

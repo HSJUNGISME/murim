@@ -1,3 +1,4 @@
+import {lifeMartialOffer,performLifeMartial} from './martialLife';
 import {activeCombat,performMartial,martialOffer,teaching,healInjuries,injuryPenalty} from './martial';
 import {beginCombat,boutOffer,resolveExchange,combatOffer} from './combat';
 import {controlled,personal} from './control';
@@ -37,7 +38,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
+export const definitions:Record<string,Definition>={wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -79,6 +80,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
+  else if(action==='wuxia')return lifeMartialOffer(s,actorId,target,options.prepaid??0);
   else if(action==='bout')return boutOffer(s,actorId,target);
   else if(action==='exchange')return combatOffer(s,actorId,target);
   else if(action==='martial')return martialOffer(s,actorId,target);
@@ -201,6 +203,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='wuxia'){const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='bout')return beginCombat(s,cmd);
   if(q.action==='martial')return performMartial(s,cmd);
   if(q.action==='exchange'){const error=resolveExchange(s,cmd);if(!error)finish(1);return error}

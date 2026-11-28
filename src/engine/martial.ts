@@ -24,7 +24,7 @@ export function initializeMartial(s:State,newGame=false){if(!newGame)return;for(
 export function teaching(s:State,teacher:string,student:string,art:string,factId:string){const p=characterById(s,teacher)!,n=characterById(s,student)!;if(n.martial[art]===undefined)return;const ids=allTechniques(s).filter(t=>t.art===art&&t.unlock===0).map(t=>t.id);if(s.wuxue.teachings.some(t=>t.factId===factId&&t.art===art))return;
  // An actual successful legacy lesson confirms the registered teacher's introductory knowledge; loading never does.
  if(p.martial[art]===undefined&&content.martial.some(m=>m.id===art&&m.teacher===teacher))p.martial[art]=0;
- s.wuxue.teachings.push({id:'teaching-'+s.nextId++,teacher,student,art,cards:ids,at:s.now,factId});
+ s.wuxue.teachings.push({id:'teaching-'+s.nextId++,teacher,student,art,allowTeaching:false,cards:ids,at:s.now,factId});
 }
 export function martialOffer(s:State,actor:string,target?:string):Offer{
  const [op,id,extra]=target?.split(':')??[],p=characterById(s,actor),q:Offer={action:'martial',target,label:'무학',minutes:0,fee:0,reason:'',detail:''};
