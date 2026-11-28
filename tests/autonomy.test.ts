@@ -95,7 +95,7 @@ describe('P1.3 자율 생애',()=>{
   const loaded=restore(s);advance(s,5*1440);advance(loaded,5*1440);expect(s).toEqual(loaded);
   const raw=JSON.parse(JSON.stringify(initial()));delete raw.autonomy;
   // Simulate the pre-lifecycle v2 format; these fields did not exist in that save.
-  delete raw.characterDefinitions;for(const person of [raw.player,...Object.values(raw.npcs)] as {life?:unknown}[])delete person.life;
+  delete raw.characterDefinitions;delete raw.social;for(const person of [raw.player,...Object.values(raw.npcs)] as {life?:unknown}[])delete person.life;
   for(const id of Object.keys(raw.npcs))if(id.startsWith('resident_'))delete raw.npcs[id];
   raw.facts=raw.facts.filter((f:{kind:string})=>f.kind!=='acquaintance');
   raw.memories=[];raw.eventSystem.knowledge=[];raw.eventSystem.bonds={};

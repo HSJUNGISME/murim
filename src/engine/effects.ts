@@ -1,3 +1,4 @@
+import {observeRelationship} from './social';
 import {characterById} from './people';
 import type {State} from './game';
 
@@ -22,6 +23,7 @@ export function transferAsset(s:State,from:string,to:string,resource:'money'|'he
 }
 export function learnFact(s:State,owner:string,factId:string,text:string,source:'experienced'|'received'|'witnessed'='experienced'){
  s.memories.push({owner,factId,at:s.now,text});
+ observeRelationship(s,owner,factId);
  if(owner!=='player'&&!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===factId))
   s.eventSystem.knowledge.push({owner,factId,at:s.now,source});
 }

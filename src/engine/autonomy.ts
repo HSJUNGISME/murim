@@ -1,3 +1,4 @@
+import {relationship} from './social';
 import {npcAction} from './autonomySchema';
 import type {State,Command} from './game';
 import {quote,performAction,routes,breakthroughCondition,type Offer} from './actions';
@@ -39,7 +40,8 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
  const targets=[s.player,...Object.values(s.npcs)].filter(n=>n.id!==id&&n.id!==away&&n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id))
   .sort((a,b)=>a.id<b.id?-1:1);
  for(const target of targets){
-  const known=getTrust(s,id,target.id);
+  const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
+  if(emotion.fear>=30&&profile.personality.courage<65)continue;
   if(known<60)possible.push({action:'talk',target:target.id,motive:'social',base:15+(known<50?4:0)});
   if(known>=20&&known<60)possible.push({action:'persuade',target:target.id,motive:'social',base:8});
   if(p.money<100&&profile.personality.ambition>65&&profile.personality.order<35)possible.push({action:'deceive',target:target.id,motive:'wealth',base:20});
@@ -69,12 +71,14 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   const repeated=(c.action==='talk'&&conversation?24:0)+(schedule?.lastAction===c.action&&schedule.lastTarget===c.target?27:0);
   const tired=c.action==='work'||c.action==='train'?profile.fatigue/2:0;
   const risk=['hostile','deceive','threaten','spar'].includes(c.action)?(100-profile.personality.courage)/2+Math.max(0,75-p.hp):0;
-  const cost=offer.fee/20+offer.minutes/DAY+risk;
+  const emotion=c.target?relationship(s,id,c.target):null;
+  const cost=offer.fee/20+offer.minutes/DAY+risk+(emotion?emotion.fear/8+emotion.resentment/8:0);
+  const respect=c.action==='spar'?(emotion?.respect??0)/4:0;
   // Stable seed-derived opportunity changes only when this character has finished an action.
   const aptitude=(profile.attributes.strategy+(c.motive==='social'?profile.attributes.speech:c.motive==='travel'?profile.attributes.agility:profile.attributes.will))/8;
   const loyalty=c.target===profile.contact?profile.personality.loyalty/9:0;
   const opportunity=loyalty+aptitude+seedWord(s.seed+id+c.action+(c.target??'')+(schedule?.serial??0))%9;
-  return [{...offer,amount:c.amount,motive:c.motive,score:c.base+need+value+personality+trait+opportunity-repeated-tired-cost}];
+  return [{...offer,amount:c.amount,motive:c.motive,score:c.base+respect+need+value+personality+trait+opportunity-repeated-tired-cost}];
  }).sort((a,b)=>b.score-a.score||((a.action+(a.target??''))<(b.action+(b.target??''))?-1:1));
 }
 function reviseGoal(s:State,id:string){

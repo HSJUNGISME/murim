@@ -1,3 +1,4 @@
+import {socialOffer,performSocial} from './social';
 import {characterById} from './people';
 import {ageRestriction} from './lifecycle';
 import {sceneControlOffer,performSceneControl} from './gameMaster';
@@ -34,6 +35,7 @@ const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
 export const definitions:Record<string,Definition>={
+  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
   encounter:{label:'상황에 응하다',target:'event',minutes:0},goal:{label:'개인 목표',target:'event',minutes:0},
   dialogue:{label:'대화 응답',target:'event',minutes:0},
@@ -64,6 +66,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
   else if(actorId==='player'&&s.activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
+  else if(action==='social')return socialOffer(s,actorId,target);
   else if(def.target==='event'){
     if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
     else if(action==='scene')return sceneControlOffer(s,target);
@@ -124,9 +127,11 @@ function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,
       .sort((a,b)=>a.id<b.id?-1:1)[0];
     if(witness)learnFact(s,witness.id,id,text,'witnessed');
   }
-  for(const a of actors)if(a.id!=='player')learnFact(s,a.id,id,text);
+  const hiddenDeceit=kind==='deceive'&&['critical_success','success'].includes(outcome??'');
+  const receipt=hiddenDeceit?recordWorldFact(s,{kind:'exchange',text,actorIds:actors.map(a=>a.id),outcome}):undefined;
+  for(const a of actors)if(a.id!=='player')learnFact(s,a.id,hiddenDeceit&&a===other?receipt!.id:id,text);
   if(actors.includes(s.player)){
-    s.claims.push({factId:id,at:s.now,text,source:'직접 경험'});s.lastResult=text;
+    s.claims.push({factId:hiddenDeceit&&other===s.player?receipt!.id:id,at:s.now,text,source:'직접 경험'});s.lastResult=text;
   }
 }
 function resolveContest(s:State,p:Person,n:Person,id:Contest){
@@ -179,6 +184,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='social'){const error=performSocial(s,cmd);if(!error)finish(q.minutes);return error}
   if(q.action==='scene')return performSceneControl(s,cmd);
   if(q.action==='encounter'||q.action==='goal'){
     const error=q.action==='encounter'?performEncounter(s,cmd):performGoal(s,cmd);if(error)return error;finish(q.minutes);return '';
