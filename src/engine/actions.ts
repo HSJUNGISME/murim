@@ -1,3 +1,4 @@
+import {controlled,personal} from './control';
 import {socialOffer,performSocial} from './social';
 import {characterById} from './people';
 import {ageRestriction} from './lifecycle';
@@ -45,6 +46,7 @@ export const definitions:Record<string,Definition>={
   ...Object.fromEntries(['help','decline','care','ask_help'].map(id=>[id,{label:id,target:'event',minutes:60} as Definition])),
   decline_aid:personAction('도움 요청을 거절하기',15),talk:personAction('대화'),gift:personAction('약초 건네기',15),buy:personAction('약초를 사다',30),
   ...Object.fromEntries(kinds.map(id=>[id,personAction(social[id].label)])),
+  visit:{label:'마지막으로 본 거처를 방문한다',target:'person',minutes:0},
   travel:{label:'이동',target:'hub',minutes:0},learn:{label:'전수받기',target:'art',minutes:1440},
   train:{label:'수련 시작',target:'art',minutes:0},breakthrough:{label:'경지 돌파 시도',target:'here',minutes:1440},
   work:{label:'생업에 힘쓰다',target:'here',minutes:1440},rest:{label:'쉬어 가다',target:'here',minutes:1440,fee:100},
@@ -65,13 +67,19 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   const q:Offer={action,label:def?.label??'',target,minutes:action==='train'?(amount??0)*1440:def?.minutes??0,fee:def?.fee??0,reason:'',detail:contest(action)?social[action].detail:''};
   if(!def||!p?.alive||p.hp<=0)q.reason='행동할 수 없는 상태입니다.';
   else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
-  else if(actorId==='player'&&s.activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
+  else if(actorId===s.playerCharacterId&&personal(s).activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
   else if(action==='grow'&&target==='stage'){const next=p.age<6?6:p.age<13?13:18;const d=s.characterDefinitions[p.id];q.minutes=d?d.birth.minute+next*360*1440-s.now:360*1440;q.detail=next+'세까지 같은 세계의 시간을 보낸다.';if(p.age>=18||q.minutes<=0)q.reason='이미 성인의 삶을 시작했습니다.';}
   else if(action==='grow'&&p.age>=18)q.reason='성인이 된 뒤에는 자신의 행동으로 시간을 보냅니다.';
+  else if(action==='visit'){
+    const location=actorId===s.playerCharacterId?personal(s).seen[target??'']?.location:undefined;
+    if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
+    else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
+  }
   else if(action==='social')return socialOffer(s,actorId,target,options.prepaid??0);
   else if(def.target==='event'){
-    if(actorId!=='player')q.reason='플레이어가 받은 사건입니다.';
+    if(actorId!==s.playerCharacterId)q.reason='플레이어가 받은 사건입니다.';
+    else if(s.playerCharacterId!=='player'&&['trial','care','help','decline','ask_help'].includes(action))q.reason='이전 인물의 사연입니다.';
     else if(action==='scene')return sceneControlOffer(s,target);
     else if(action==='encounter')return encounterOffer(s,target);
     else if(action==='goal')return goalOffer(s,target);
@@ -103,7 +111,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     else if(action==='learn'){
       const teacher=s.npcs[art.teacher];
       if(p.martial[art.id]!==undefined)q.reason='이미 습득했습니다.';
-      else if(art.episode&&!s.eventSystem.encounters.episodes.some(i=>i.template===art.episode&&i.status==='resolved'&&!!i.result&&(actorId==='player'?s.claims.some(k=>k.factId===i.result):s.eventSystem.knowledge.some(k=>k.owner===actorId&&k.factId===i.result))))q.reason='전수자와 실제 후속 사연을 마치고 그 결과를 알아야 합니다.';
+      else if(art.episode&&!s.eventSystem.encounters.episodes.some(i=>i.template===art.episode&&i.status==='resolved'&&!!i.result&&(actorId===s.playerCharacterId?personal(s).claims.some(k=>k.factId===i.result):s.eventSystem.knowledge.some(k=>k.owner===actorId&&k.factId===i.result))))q.reason='전수자와 실제 후속 사연을 마치고 그 결과를 알아야 합니다.';
       else if(!teacher.alive||teacher.hp<=0||teacher===p||teacher.location!==p.location||travelling(s,teacher.id))q.reason='전수자를 만나야 합니다.';
     }else{
       if(p.martial[art.id]===undefined)q.reason='먼저 무공을 배워야 합니다.';
@@ -121,7 +129,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   return q;
 }
 function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,outcome?:ReturnType<typeof classify>,check?:State['facts'][number]['check']){
-  if(p!==s.player&&!other&&['work','rest','train','explore','wait'].includes(kind))return;
+  if(p!==controlled(s)&&!other&&['work','rest','train','explore','wait'].includes(kind))return;
   const actors=other?[p,other]:[p];
   const deaths=actors.filter(a=>!a.alive).map(a=>a.id);
   const {id}=recordWorldFact(s,{kind,text,actorIds:actors.map(a=>a.id),outcome,...(check?{check}:{}),...(deaths.length?{deaths}:{})});
@@ -133,12 +141,12 @@ function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,
   const hiddenDeceit=kind==='deceive'&&['critical_success','success'].includes(outcome??'');
   const receipt=hiddenDeceit?recordWorldFact(s,{kind:'exchange',text,actorIds:actors.map(a=>a.id),outcome}):undefined;
   for(const a of actors)if(a.id!=='player')learnFact(s,a.id,hiddenDeceit&&a===other?receipt!.id:id,text);
-  if(actors.includes(s.player)){
-    s.claims.push({factId:hiddenDeceit&&other===s.player?receipt!.id:id,at:s.now,text,source:'직접 경험'});s.lastResult=text;
+  if(actors.includes(controlled(s))){
+    personal(s).claims.push({factId:hiddenDeceit&&other===controlled(s)?receipt!.id:id,at:s.now,text,source:'직접 경험'});personal(s).lastResult=text;
   }
 }
 function resolveContest(s:State,p:Person,n:Person,id:Contest){
-  if(id==='aid'&&p.id!=='player'&&n.id==='player'){
+  if(id==='aid'&&p.id!==s.playerCharacterId&&n.id===s.playerCharacterId){
     const template=stories.find(t=>t.intent==='aid');
     if(template)beginStory(s,template.id,{initiator:p.id});
     return;
@@ -147,7 +155,7 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest){
   if((id==='aid'&&n.herbs===0)||(id==='spar'&&(trust<15||n.hp<25))){
     record(s,p,n,id,`${n.name} · ${id==='aid'?'지금은 내어 줄 약초가 없다며 사양했다.':'지금은 겨룰 뜻이 없다며 사양했다.'}`);return;
   }
-  if(id==='spar'&&triggerEvent(s,'spar',n.id,{actorId:p.id}))return;
+  if(id==='spar'&&(s.playerCharacterId==='player'||p.id!==s.playerCharacterId)&&triggerEvent(s,'spar',n.id,{actorId:p.id}))return;
   const physical=id==='spar'||id==='hostile';
   const willingness=Math.max(-4,Math.min(4,Math.floor((trust-30)/10)+(n.affiliation===p.affiliation?1:0)
     +(id==='aid'&&n.goal.includes('환자')?2:0)));
@@ -173,7 +181,7 @@ function narrate(key:keyof typeof prose,values:Record<string,string>={}){
   return prose[key].replace(/\{(actor|target|art|place|fare)\}/g,(_,field:string)=>values[field]??'');
 }
 export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{
-  const actorId=cmd.actorId??'player';
+  const actorId=cmd.actorId??s.playerCharacterId;
   const target=cmd.target??(cmd.action==='buy'?'han_seok':cmd.action==='spar'?'jin_mugyeol':undefined);
   const q=quote(s,actorId,cmd.action,target,cmd.amount,{completing:options.scheduled,prepaid:options.prepaid});
   if(q.reason)return q.reason;
@@ -208,7 +216,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'help':case 'decline':sendResponse(s,q.action==='help'?'item':'decline');break;
     case 'ask_help':askThirdParty(s);break;
     case 'talk':
-      if(p===s.player&&n!.id!=='player'&&availableEvents(s,'talk',n!.id).some(t=>!t.id.startsWith('talk_'))&&triggerEvent(s,'talk',n!.id))break;
+      if(s.playerCharacterId==='player'&&p===controlled(s)&&n!.id!==s.playerCharacterId&&availableEvents(s,'talk',n!.id).some(t=>!t.id.startsWith('talk_'))&&triggerEvent(s,'talk',n!.id))break;
       openDialogue(s,p.id,n!.id);break;
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
@@ -223,12 +231,15 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
         p.martial[art!.id]+=cmd.amount??1;
         if(art!.id==='breathing'){p.maxQi+=Math.floor(p.martial[art!.id]/7)-Math.floor((p.martial[art!.id]-(cmd.amount??1))/7);p.qi=p.maxQi}
       }else advance(s,q.minutes,art!.id,undefined,p);
-      if(p.alive&&!s.activity&&p===s.player)s.lastResult='수련을 마쳤다. 흐른 시간만큼 무공 숙련이 쌓였다.';
+      if(p.alive&&!personal(s).activity&&p===controlled(s))personal(s).lastResult='수련을 마쳤다. 흐른 시간만큼 무공 숙련이 쌓였다.';
       return '';
-    case 'travel':
+    case 'visit':{const location=personal(s).seen[target!]!.location!;advance(s,q.minutes,undefined,location,p);record(s,p,undefined,'visit',content.hubs.find(h=>h.id===location)!.name+'의 마지막으로 알려진 거처를 찾았다. 지금 만날 수 있는 인물을 살핀다.');return '';}
+    case 'travel':{
+      const children=s.family.links.filter(l=>l.kind==='guardian'&&l.from===p.id&&l.knownBy.includes(p.id)&&l.endedAt===undefined).map(l=>characterById(s,l.to)!).filter(c=>c.alive&&c.age<13&&c.location===p.location&&!travelling(s,c.id));
       if(options.scheduled)p.location=target as Hub;
       else advance(s,q.minutes,undefined,target as Hub,p);
-      record(s,p,undefined,'travel',narrate('travel',{place:content.hubs.find(h=>h.id===target)!.name,fare:String(q.fee/100)}));return '';
+      for(const child of children)if(p.alive)child.location=p.location;
+      record(s,p,undefined,'travel',narrate('travel',{place:content.hubs.find(h=>h.id===target)!.name,fare:String(q.fee/100)})+(children.length?' 보호 중인 '+children.map(c=>c.name).join(', ')+'도 같은 여정을 마쳤다.':''));return '';}
     case 'breakthrough':{
       const outcome=p.realm===0?'success':classify(roll(s)+p.insight+Math.floor(p.martial.breathing/7)-15);
       if(outcome==='critical_success'||outcome==='success'){p.realm++;text=p.realm===1?'기운이 몸을 한 바퀴 돌아 삼류의 문턱을 넘었다.':'막혔던 기운이 트이며 이류에 들었다.'}
@@ -236,10 +247,10 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
       break;
     }
     case 'grow':text='성장의 시간이 흘렀다. 가족과 주변 인물도 자신의 삶을 이어갔다.';break;
-    case 'wait':if(p===s.player)s.lastResult=narrate('wait');break;
+    case 'wait':if(p===controlled(s))personal(s).lastResult=narrate('wait');break;
   }
   if(text)record(s,p,n,q.action,text);
-  if(q.action==='talk'&&p===s.player)observeCampaignDialogue(s,n!.id);
+  if(q.action==='talk'&&p===controlled(s))observeCampaignDialogue(s,n!.id);
   finish(q.minutes);
   return '';
 }

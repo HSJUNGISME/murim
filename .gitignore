@@ -18,6 +18,7 @@ credentials.json
 
 # Personal play exports and local backups
 murim-save*.json
+murim-save*.json.gz
 *.save.json
 /saves/
 /backups/

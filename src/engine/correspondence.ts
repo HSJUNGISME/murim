@@ -1,3 +1,5 @@
+import {allCharacters,characterById} from './people';
+import {controlled,personal} from './control';
 import {isDynamicId} from './identity';
 import {roleRule} from './castingSchema';
 export {roleRule} from './castingSchema';
@@ -52,21 +54,21 @@ export const stories = z.array(manuscript).parse(manuscripts);
 if (new Set(stories.map(t=>t.id)).size !== stories.length) throw Error('중복 사건 정의');
 type Story = z.infer<typeof manuscript>;
 export type Bindings = Record<string,string>;
-const person = (s:State,id:string) => id === 'player' ? s.player : s.npcs[id];
+const person=(s:State,id:string)=>characterById(s,id)!;
 const active = (p:State['player']) => p.alive && p.hp > 0;
 
 // Backtrack so a flexible first role cannot take the only eligible second actor.
 export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:string,forced:Record<string,string>={}): Bindings | null {
-  const people = [s.player,...Object.values(s.npcs)].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const people = allCharacters(s).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   function bind(index:number, used:Bindings):Bindings|null {
     if (index === roles.length) return used;
     const r=roles[index];
-    const candidates=people.filter(p => (!forced[r.name]||p.id===forced[r.name]) && active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!=='player') && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
-      !Object.values(used).includes(p.id) && (!r.person || p.id===r.person) &&
+    const candidates=people.filter(p => (!forced[r.name]||p.id===forced[r.name]) && active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!==s.playerCharacterId) && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
+      !Object.values(used).includes(p.id) && (!r.person || p.id===(r.person==='player'?s.playerCharacterId:r.person)) &&
       (!r.location || p.location===r.location) && (!r.atRole || p.location===person(s,used[r.atRole]).location) &&
       (!r.remembers || s.memories.some(m=>m.owner===p.id&&m.text===r.remembers)) &&
-      (!r.nearby || p.location===s.player.location) && (!r.affiliation || p.affiliation===r.affiliation) &&
-      getTrust(s,p.id,r.trustToward?used[r.trustToward]:'player')>=r.minTrust && (!r.knows || s.facts.some(f=>f.kind===r.knows &&
+      (!r.nearby || p.location===controlled(s).location) && (!r.affiliation || p.affiliation===r.affiliation) &&
+      getTrust(s,p.id,r.trustToward?used[r.trustToward]:s.playerCharacterId)>=r.minTrust && (!r.knows || s.facts.some(f=>f.kind===r.knows &&
         (p.id==='player'?s.claims.some(c=>c.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===p.id&&k.factId===f.id)))));
     for(let n=0;n<candidates.length;n++){
       const candidate=candidates[(n+offset)%candidates.length];
@@ -101,7 +103,7 @@ export function receiveEffects(s:State,receiver:string,factId:string,effects:Rec
   }
 }
 const message=routeSchema.extend({settledAt:minute.optional(),status:z.enum(['pending','delivered','expired','failed']),factId:z.string(),kind:step.shape.kind});
-const run=z.object({causes:z.array(z.string()).optional(),expiresBy:minute.optional(),id:z.string(),story:key,bindings:z.record(key,personId),started:minute,
+const run=z.object({controllerId:personId.optional(),causes:z.array(z.string()).optional(),expiresBy:minute.optional(),id:z.string(),story:key,bindings:z.record(key,personId),started:minute,
   deadline:minute,clock:minute,status:z.enum(['active','resolved','expired','cancelled']),messages:z.array(message).min(1)});
 export const runsSchema=z.array(run).superRefine((runs,ctx)=>{
   const invalid=()=>ctx.addIssue({code:'custom',message:'연쇄 사건 저장 오류'});
@@ -116,7 +118,7 @@ export const runsSchema=z.array(run).superRefine((runs,ctx)=>{
     if(prior&&(!t.cooldown||prior.status==='active'||r.started-prior.started<t.cooldown))invalid();
     previous.set(r.story+(t.autonomous?'>'+r.bindings.author:''),r);
     const names=t.roles.map(x=>x.name);
-    if(names.length!==Object.keys(r.bindings).length || t.roles.some(role=>!r.bindings[role.name] || (role.person && role.person!==r.bindings[role.name])) || new Set(Object.values(r.bindings)).size!==names.length ||r.deadline!==Math.min(r.started+t.duration,r.expiresBy??Infinity))invalid();
+    if(names.length!==Object.keys(r.bindings).length || t.roles.some(role=>!r.bindings[role.name] || (role.person && (role.person==='player'?(r.controllerId??'player'):role.person)!==r.bindings[role.name])) || new Set(Object.values(r.bindings)).size!==names.length ||r.deadline!==Math.min(r.started+t.duration,r.expiresBy??Infinity))invalid();
     let clock=0;
     r.messages.forEach((m,i)=>{
       const spec=t.steps[i];
@@ -154,9 +156,9 @@ function post(s:State,t:Story,r:Run,observerAway=false){
   }
   const f=writeFact(s,t.id,fillNames(spec.text,s,r.bindings),[from],cause);
   learnFact(s,from,f.id,f.text);
-  if(from==='player'||(i===0&&(!t.autonomous||(!t.intent&&!observerAway&&person(s,from).location===s.player.location)))){
-    s.claims.push({factId:f.id,at:s.now,text:f.text,source:'현장'});
-    s.lastResult=f.text;
+  if(from===s.playerCharacterId||(i===0&&(!t.autonomous||(!t.intent&&!observerAway&&person(s,from).location===controlled(s).location)))){
+    personal(s).claims.push({factId:f.id,at:s.now,text:f.text,source:'현장'});
+    personal(s).lastResult=f.text;
   }
   r.messages.push({...route(s,from,to,spec.delay,spec.remoteDelay),kind:spec.kind,status:'pending',factId:f.id});
 }
@@ -171,7 +173,7 @@ export function beginStory(s:State,id:string,options:{initiator?:string;observer
   const first=t.steps[0];
   if(first.kind==='item'&&person(s,bindings[first.from]).herbs<1)return false;
   s.rng=draw;
-  const r:Run={id:'event-'+s.nextId++,story:id,bindings,...(options.causes?{causes:options.causes}:{}),started:s.now,deadline:Math.min(s.now+t.duration,options.expiresBy??Infinity),...(options.expiresBy!==undefined?{expiresBy:options.expiresBy}:{}),clock:0,status:'active',messages:[]};
+  const r:Run={controllerId:s.playerCharacterId,id:'event-'+s.nextId++,story:id,bindings,...(options.causes?{causes:options.causes}:{}),started:s.now,deadline:Math.min(s.now+t.duration,options.expiresBy??Infinity),...(options.expiresBy!==undefined?{expiresBy:options.expiresBy}:{}),clock:0,status:'active',messages:[]};
   s.eventSystem.runs.push(r);
   post(s,t,r,options.observerAway);
   return true;
@@ -211,18 +213,19 @@ export function deliverCorrespondence(s:State,traveller?:string){
         const origin=s.facts.find(f=>f.id===causeId&&f.kind===t.shareKnownKind);
         if(!origin)continue;
         const text=person(s,m.from).name+'의 전언 · '+origin.text;
-        if(m.to==='player'){
-          if(!s.claims.some(c=>c.factId===origin.id))s.claims.push({factId:origin.id,at:s.now,text,source:person(s,m.from).name+'에게 전해 들은 소식'});
+        if(m.to===s.playerCharacterId){
+          if(!personal(s).claims.some(c=>c.factId===origin.id))personal(s).claims.push({factId:origin.id,at:s.now,text,source:person(s,m.from).name+'에게 전해 들은 소식'});
         }else if(!s.eventSystem.knowledge.some(k=>k.owner===m.to&&k.factId===origin.id)){
           learnFact(s,m.to,origin.id,text,'received');
         }
       }
     }
-    if((m.to==='player'||(t.autonomous&&m.destination===s.player.location&&traveller!=='player'))&&!s.claims.some(c=>c.factId===m.factId)){
+    if((m.to===s.playerCharacterId||(t.autonomous&&m.destination===controlled(s).location&&traveller!==s.playerCharacterId))&&!personal(s).claims.some(c=>c.factId===m.factId)){
       const text=s.facts.find(f=>f.id===m.factId)!.text;
-      s.claims.push({factId:m.factId,at:s.now,text,source:m.to==='player'?person(s,m.from).name+'의 전언':'현장 목격'});
-      s.lastResult=text;notified=true;
+      personal(s).claims.push({factId:m.factId,at:s.now,text,source:m.to===s.playerCharacterId?person(s,m.from).name+'의 전언':'현장 목격'});
+      personal(s).lastResult=text;notified=true;
     }
+    if(m.to===s.playerCharacterId){personal(s).seen[m.from]={affiliation:personal(s).seen[m.from]?.affiliation??'소속 미확인',location:m.origin,at:m.sentAt}}
     m.status='delivered';
     if(r.messages.length===t.steps.length){r.status='resolved';continue}
     const follow=t.steps[r.messages.length];

@@ -1,3 +1,7 @@
+import {initializeMortality,processMortality,mortalityError,selectDeath,succeed,inheritanceOffer} from './mortality';
+import {allCharacters} from './people';
+import {controlled,personal} from './control';
+import {personalSchema,mortalitySchema,initialMortality} from './controlSchema';
 import {familyVerbs} from './family';
 import {familySchema,initialFamily} from './familySchema';
 import {initializeFamily,birthStart,familyError,selectFamily} from './family';
@@ -5,7 +9,7 @@ import {isDynamicId} from './identity';
 import {bondVerbs} from './bonds';
 import {characterById} from './people';
 import {socialSchema,initialSocial,socialFee} from './socialSchema';
-import {socialError,initializeSocial,observeRelationship,observedAttitude,socialOffer} from './social';
+import {knownRelationLabels,socialError,initializeSocial,observeRelationship,observedAttitude,socialOffer} from './social';
 import {definitionSchema,lifeSchema,initializeLifecycle,processLifecycle,lifecycleError,selectLifecycle} from './lifecycle';
 import {sceneArtwork,characterArtwork,locationArtwork,campaignArtwork} from './assets';
 import {visibleMemories} from './knowledge';
@@ -37,7 +41,7 @@ export {DAY} from './time';
 const hubIds = ['chengdu','tang','qingcheng'] as const;
 const Hub = z.enum(hubIds);
 const Character = z.object({sex:z.enum(['male','female','unknown']).optional(),education:z.object({reading:z.number().int().min(0).max(100),trade:z.number().int().min(0).max(100)}).optional(),life:lifeSchema.optional(),profile:profileSchema.optional(),id:z.string(),name:z.string(),age:z.number().int().min(0),location:Hub,alive:z.boolean(),affiliation:z.string(),profession:z.string(),goal:z.string(),money:z.number().int().nonnegative(),herbs:z.number().int().nonnegative(),hp:z.number().int().min(0).max(100),insight:z.number().int().min(1).max(10),medicine:z.number().int().min(0).max(5).default(0),realm:z.number().int().min(0).max(8),qi:z.number().int().nonnegative(),maxQi:z.number().int().min(0),martial:z.record(z.string(),z.number().int().nonnegative())});
-const Fact = z.object({check:z.object({die:z.number().int().min(1).max(20),modifier:z.number().int(),dc:z.number().int()}).optional(),deaths:z.array(z.string()).optional(),outcome:z.enum(['critical_success','success','partial','failure','critical_failure']).optional(),id:z.string(),at:z.number().int().nonnegative(),kind:z.string(),text:z.string(),actorIds:z.array(z.string()).optional(),causeIds:z.array(z.string()).optional()});
+const Fact = z.object({deathCause:z.enum(['aging','neglect','conflict','unknown']).optional(),check:z.object({die:z.number().int().min(1).max(20),modifier:z.number().int(),dc:z.number().int()}).optional(),deaths:z.array(z.string()).optional(),outcome:z.enum(['critical_success','success','partial','failure','critical_failure']).optional(),id:z.string(),at:z.number().int().nonnegative(),kind:z.string(),text:z.string(),actorIds:z.array(z.string()).optional(),causeIds:z.array(z.string()).optional()});
 const Claim = z.object({factId:z.string(),at:z.number().int().nonnegative(),text:z.string(),source:z.string()});
 const Memory = z.object({owner:z.string(),factId:z.string(),at:z.number().int().nonnegative(),text:z.string()});
 export const LegacyStateSchema = z.object({schemaVersion:z.number().int(),contentVersion:z.string(),worldId:z.string(),revision:z.number().int().nonnegative(),seed:z.string(),rng:z.number().int().nonnegative(),nextId:z.number().int().positive(),now:z.number().int().nonnegative(),player:Character,npcs:z.record(z.string(),Character),relations:z.record(z.string(),z.number().int().min(0).max(100)),facts:z.array(Fact),claims:z.array(Claim),memories:z.array(Memory),processed:z.array(z.string()),scenario:z.enum(['commoner','aspirant','birth']),met:z.boolean(),pressure:z.boolean(),request:z.enum(['scheduled','open','helped','declined','expired']),decision:z.boolean(),decisionDelivered:z.boolean(),trial:z.boolean(),activity:z.object({remaining:z.number().int().positive(),martial:z.string()}).nullable(),stopOnNews:z.boolean(),lastResult:z.string() }).superRefine((s,ctx)=>{
@@ -55,7 +59,8 @@ export const LegacyStateSchema = z.object({schemaVersion:z.number().int(),conten
    [s.player,...Object.values(s.npcs)].some(p=>Object.keys(p.martial).some(id=>!artIds.has(id)))||
    s.facts.some(f=>f.at>s.now)||s.claims.some(c=>c.at>s.now)||s.memories.some(m=>m.at>s.now))error('상태 참조 또는 시간 오류');
 });
-export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal(2),contentVersion:z.literal('2'),family:familySchema.default(initialFamily),social:socialSchema.default(initialSocial),characterDefinitions:z.record(z.string(),definitionSchema).default({}),goals:goalsSchema.default(initialGoals),dialogue:dialogueSchema.default(initialDialogue),campaign:campaignSchema.nullable().default(null),newsSummary:z.array(z.string()).default([]),autonomy:autonomySchema.nullable().default(null),seen:z.record(z.string(),z.object({affiliation:z.string(),at:z.number().int().nonnegative()})).default({}),eventSystem:EventStateSchema }).superRefine((s,ctx)=>{
+export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal(2),contentVersion:z.literal('2'),playerCharacterId:z.string().default('player'),lives:z.record(z.string(),personalSchema).default({}),mortality:mortalitySchema.default(initialMortality),family:familySchema.default(initialFamily),social:socialSchema.default(initialSocial),characterDefinitions:z.record(z.string(),definitionSchema).default({}),goals:goalsSchema.default(initialGoals),dialogue:dialogueSchema.default(initialDialogue),campaign:campaignSchema.nullable().default(null),newsSummary:z.array(z.string()).default([]),autonomy:autonomySchema.nullable().default(null),seen:z.record(z.string(),z.object({affiliation:z.string(),location:z.enum(['chengdu','tang','qingcheng']).optional(),at:z.number().int().nonnegative()})).default({}),eventSystem:EventStateSchema }).superRefine((s,ctx)=>{
+ const controlError=mortalityError(s);if(controlError){ctx.addIssue({code:'custom',message:controlError});return;}
  const kinError=familyError(s);if(kinError)ctx.addIssue({code:'custom',message:kinError});
  const bondError=socialError(s);if(bondError)ctx.addIssue({code:'custom',message:bondError});
  const lifeError=lifecycleError(s);if(lifeError)ctx.addIssue({code:'custom',message:lifeError});
@@ -64,7 +69,7 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  if(s.facts.some(f=>f.deaths?.some(id=>!people.has(id)||!f.actorIds?.includes(id))))error();
  if(Object.entries(s.seen).some(([id,entry])=>!Object.hasOwn(s.npcs,id)||entry.at>s.now))error();
  if(Object.keys(s.eventSystem.bonds).some(k=>{const pair=k.split('>');return pair.length!==2||pair[0]===pair[1]||pair[1]==='player'||pair.some(id=>!people.has(id))}))error();
- if(s.eventSystem.runs.some(r=>r.causes?.some(id=>!facts.has(id)||!facts.get(r.messages[0].factId)?.causeIds?.includes(id))||Object.values(r.bindings).some(id=>!people.has(id))||r.started>s.now||r.messages.some(m=>{
+ if(s.eventSystem.runs.some(r=>r.controllerId!==undefined&&!people.has(r.controllerId)||r.causes?.some(id=>!facts.has(id)||!facts.get(r.messages[0].factId)?.causeIds?.includes(id))||Object.values(r.bindings).some(id=>!people.has(id))||r.started>s.now||r.messages.some(m=>{
   const f=facts.get(m.factId);return m.sentAt>s.now||(m.settledAt!==undefined&&m.settledAt>s.now)||!f||f.at!==m.sentAt||f.kind!==r.story;
  })||(r.status==='active'&&Math.min(r.deadline,r.messages[r.messages.length-1].at)<s.now))||
  s.eventSystem.jobs.some(j=>j.at<s.now||!!j.from&&!people.has(j.from)||!!j.to&&!people.has(j.to)||!!j.factId&&!facts.has(j.factId))||
@@ -74,8 +79,8 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  const es=s.eventSystem.encounters;
  const sceneInstances=[...es.instances,...es.episodes];
  if(new Set(es.retired).size!==es.retired.length||es.retired.some(id=>!allEncounters().some(t=>t.id===id&&t.worldAt)||sceneInstances.some(i=>i.template===id)))error();
- if(new Set(es.dismissed).size!==es.dismissed.length||[...es.dismissed,...Object.keys(es.deferred)].some(id=>!s.claims.some(c=>c.factId===id))||new Set(sceneInstances.map(i=>i.id)).size!==sceneInstances.length||es.focus&&!sceneInstances.some(i=>i.id===es.focus)||sceneInstances.some(i=>{
-  const t=allEncounters().find(t=>t.id===i.template);return !t||!t.followPrincipal&&i.location!==t.location||i.started>s.now||i.deadline!==i.started+t.duration||facts.get(i.sign)?.kind!=='encounter_sign'||facts.get(i.sign)?.at!==i.started||i.source&&!facts.has(i.source)||i.result&&facts.get(i.result)?.kind!=='encounter_end'||
+ if(new Set(es.dismissed).size!==es.dismissed.length||[...es.dismissed,...Object.keys(es.deferred)].some(id=>![s,...Object.values(s.lives)].some(l=>l.claims.some(c=>c.factId===id)))||new Set(sceneInstances.map(i=>i.id)).size!==sceneInstances.length||es.focus&&!sceneInstances.some(i=>i.id===es.focus)||sceneInstances.some(i=>{
+  const t=allEncounters().find(t=>t.id===i.template);return !!i.owner&&!people.has(i.owner)||!t||!t.followPrincipal&&i.location!==t.location||i.started>s.now||i.deadline!==i.started+t.duration||facts.get(i.sign)?.kind!=='encounter_sign'||facts.get(i.sign)?.at!==i.started||i.source&&!facts.has(i.source)||i.result&&facts.get(i.result)?.kind!=='encounter_end'||
   i.progress>t.goal||Object.keys(i.bindings).length!==t.roles.length||t.roles.some(r=>!people.has(i.bindings[r.name])||r.person&&i.bindings[r.name]!==r.person)||new Set(Object.values(i.bindings)).size!==t.roles.length||
   new Set(i.done).size!==i.done.length||new Set(i.attempts).size!==i.attempts.length||i.done.some(id=>!t.steps.some(st=>st.id===id))||
   Object.entries(i.clues).some(([key,id])=>!t.steps.some(st=>st.clue===key)||!facts.get(id)?.causeIds?.includes(i.sign))||i.intent&&!t.intents.some(j=>j.id===i.intent)||i.status==='active'&&i.deadline<s.now;
@@ -84,7 +89,7 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  const d=s.dialogue;
  if(Object.entries(d.encounters).some(([key,at])=>at>s.now||key.split('>').length!==2||key.split('>').some(id=>!people.has(id)))||
   new Set(d.receipts.map(r=>r.actor+'>'+r.speaker+'>'+r.topic+'>'+r.choice)).size!==d.receipts.length||
-  d.receipts.some(r=>!people.has(r.actor)||!Object.hasOwn(s.npcs,r.speaker)||r.at>s.now||!facts.has(r.factId)||!s.claims.some(c=>c.factId===r.factId)||(!dialogueTopics.some(t=>t.id===r.topic)&&r.topic!=='greeting'))||
+  d.receipts.some(r=>!people.has(r.actor)||!Object.hasOwn(s.npcs,r.speaker)||r.at>s.now||!facts.has(r.factId)||!(r.actor==='player'?s.claims:s.lives[r.actor]?.claims??[]).some(c=>c.factId===r.factId)||(!dialogueTopics.some(t=>t.id===r.topic)&&r.topic!=='greeting'))||
   d.session&&(!Object.hasOwn(s.npcs,d.session.speaker)||d.session.openedAt>s.now||d.session.topic&&!dialogueTopics.some(t=>t.id===d.session!.topic&&t.nodes.some(n=>n.id===d.session!.node))))error();
  if(s.campaign){
   const c=s.campaign,ns=new Set(campaignContent.nodes.map(n=>n.id));
@@ -116,12 +121,12 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  }
 });
 export type State = z.infer<typeof StateSchema>;
-export function migrateState(value:unknown):State {const candidate=value as {schemaVersion?:unknown;contentVersion?:unknown};if(candidate?.schemaVersion===2&&candidate.contentVersion==='2'){const s=StateSchema.parse(value);populate(s);initializeLifecycle(s,true);initializeSocial(s);initializeFamily(s);initializeAutonomy(s);return StateSchema.parse(s)}if(candidate?.schemaVersion!==1||candidate.contentVersion!=='1')throw Error('지원하지 않는 저장 버전입니다.');const old=LegacyStateSchema.parse(value);const request=old.facts.find(f=>f.kind==='request');
+export function migrateState(value:unknown):State {const candidate=value as {schemaVersion?:unknown;contentVersion?:unknown};if(candidate?.schemaVersion===2&&candidate.contentVersion==='2'){const s=StateSchema.parse(value);for(const i of [...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes])if(i.participation==='involved')i.owner??='player';populate(s);initializeLifecycle(s,true);initializeSocial(s);initializeFamily(s);initializeAutonomy(s);initializeMortality(s);return StateSchema.parse(s)}if(candidate?.schemaVersion!==1||candidate.contentVersion!=='1')throw Error('지원하지 않는 저장 버전입니다.');const old=LegacyStateSchema.parse(value);const request=old.facts.find(f=>f.kind==='request');
  const letter=old.facts.find(f=>f.kind==='request_letter');
  if(request&&letter&&!old.claims.some(c=>c.factId===request.id)){
   for(const claim of old.claims)if(claim.factId===letter.id&&claim.at>=request.at)claim.factId=request.id;
  }
- const events=initialEvents(old.now);events.knowledge=old.memories.filter(m=>m.owner!=='player').map(m=>({owner:m.owner,factId:m.factId,at:m.at,source:'migrated' as const})).filter((k,i,all)=>all.findIndex(x=>x.owner===k.owner&&x.factId===k.factId)===i);if(old.now>=2*DAY&&old.request!=='scheduled')events.instances.push({id:'event-migrated-request',templateId:'request',at:2*DAY,deadline:9*DAY,role:'tang_soyeon',status:old.request==='open'?'active':old.request==='expired'?'expired':'resolved'});events.clocks.trust=(old.met?1:0)+(old.pressure?1:0);events.clocks.pressure=old.now>=2*DAY?1:0;events.clocks.support=old.request==='helped'?2:0;if(!old.decision&&old.now>=2*DAY)events.jobs.push({id:'job-migrated-deadline',at:Math.max(old.now,9*DAY),kind:'deadline'});if(old.decision&&!old.decisionDelivered&&old.met&&old.now<11*DAY){const f=old.facts.find(x=>x.kind==='decision');if(f)events.jobs.push({id:'job-migrated-decision-letter',at:11*DAY,kind:'decision_letter',from:'tang_soyeon',to:'player',factId:f.id})}const migrated=StateSchema.parse({...old,schemaVersion:2,contentVersion:'2',eventSystem:events});populate(migrated);initializeLifecycle(migrated,true);initializeSocial(migrated);initializeFamily(migrated);initializeAutonomy(migrated);return StateSchema.parse(migrated);}
+ const events=initialEvents(old.now);events.knowledge=old.memories.filter(m=>m.owner!=='player').map(m=>({owner:m.owner,factId:m.factId,at:m.at,source:'migrated' as const})).filter((k,i,all)=>all.findIndex(x=>x.owner===k.owner&&x.factId===k.factId)===i);if(old.now>=2*DAY&&old.request!=='scheduled')events.instances.push({id:'event-migrated-request',templateId:'request',at:2*DAY,deadline:9*DAY,role:'tang_soyeon',status:old.request==='open'?'active':old.request==='expired'?'expired':'resolved'});events.clocks.trust=(old.met?1:0)+(old.pressure?1:0);events.clocks.pressure=old.now>=2*DAY?1:0;events.clocks.support=old.request==='helped'?2:0;if(!old.decision&&old.now>=2*DAY)events.jobs.push({id:'job-migrated-deadline',at:Math.max(old.now,9*DAY),kind:'deadline'});if(old.decision&&!old.decisionDelivered&&old.met&&old.now<11*DAY){const f=old.facts.find(x=>x.kind==='decision');if(f)events.jobs.push({id:'job-migrated-decision-letter',at:11*DAY,kind:'decision_letter',from:'tang_soyeon',to:'player',factId:f.id})}const migrated=StateSchema.parse({...old,schemaVersion:2,contentVersion:'2',eventSystem:events});populate(migrated);initializeLifecycle(migrated,true);initializeSocial(migrated);initializeFamily(migrated);initializeAutonomy(migrated);initializeMortality(migrated);return StateSchema.parse(migrated);}
 
 export type Command = {actorId?:string;id:string; expectedRevision:number; action:string; target?:string; amount?:number};
 const id=(s:State,prefix:string)=>`${prefix}-${s.nextId++}`;
@@ -132,28 +137,29 @@ export function createGame(seed:string,scenario:'commoner'|'aspirant'|'birth',na
  npcs.han_seok.herbs=20;
  const player=character('player',name.trim()||'무명',Math.max(starts[scenario].ages[0],Math.min(starts[scenario].ages.at(-1)!,Math.trunc(age))),scenario==='commoner'?'chengdu':'qingcheng',scenario==='commoner'?'성도':'입문 지망',scenario==='commoner'?'약방 보조':'입문 후보','자신의 길을 찾는다',scenario==='commoner'?2000:1500,Math.max(1,Math.min(10,insight)));
  player.medicine=scenario==='commoner'?1:0;player.sex=sex;
- const s:State={family:initialFamily(),social:initialSocial(),characterDefinitions:{},goals:initialGoals(),dialogue:initialDialogue(),campaign:null,newsSummary:[],autonomy:null,seen:{},schemaVersion:2,contentVersion:'2',eventSystem:initialEvents(),worldId:`world-${seedWord(seed)}`,revision:0,seed,rng:seedWord(seed),nextId:1,now:0,player,npcs,relations:{},facts:[],claims:[],memories:[],processed:[],scenario,met:false,pressure:false,request:'scheduled',decision:false,decisionDelivered:false,trial:false,activity:null,stopOnNews:true,lastResult:content.events[scenario].text};fact(s,'start',s.lastResult);populate(s);initializeLifecycle(s);initializeSocial(s);initializeFamily(s,true);if(scenario==='birth')birthStart(s);initializeAutonomy(s);if(scenario==='commoner')initializeCampaign(s);return s;
+ const s:State={playerCharacterId:'player',lives:{},mortality:initialMortality(),family:initialFamily(),social:initialSocial(),characterDefinitions:{},goals:initialGoals(),dialogue:initialDialogue(),campaign:null,newsSummary:[],autonomy:null,seen:{},schemaVersion:2,contentVersion:'2',eventSystem:initialEvents(),worldId:`world-${seedWord(seed)}`,revision:0,seed,rng:seedWord(seed),nextId:1,now:0,player,npcs,relations:{},facts:[],claims:[],memories:[],processed:[],scenario,met:false,pressure:false,request:'scheduled',decision:false,decisionDelivered:false,trial:false,activity:null,stopOnNews:true,lastResult:content.events[scenario].text};fact(s,'start',s.lastResult);populate(s);initializeLifecycle(s);initializeSocial(s);initializeFamily(s,true);if(scenario==='birth')birthStart(s);initializeAutonomy(s);if(scenario==='commoner')initializeCampaign(s);initializeMortality(s);return s;
 }
 export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:false;error:string}{
  if(cmd.expectedRevision!==original.revision)return{ok:false,error:'오래된 화면입니다. 현재 상태를 다시 확인하세요.'};if(original.processed.includes(cmd.id))return{ok:false,error:'이미 처리한 명령입니다.'};
- const s=structuredClone(original),p=s.player;
- if(cmd.action!=='settings')s.newsSummary=[];const fail=(error:string)=>({ok:false as const,error});
- if((!cmd.actorId||cmd.actorId==='player')&&(!p.alive||p.hp<=0))return fail('행동할 수 없는 상태입니다.');
- if((!cmd.actorId||cmd.actorId==='player')&&s.activity&&cmd.action!=='resume'&&cmd.action!=='cancel')return fail('중단된 수련을 재개하거나 종료하세요.');
+ const s=structuredClone(original),p=controlled(s);
+ if(cmd.action!=='settings')personal(s).newsSummary=[];const fail=(error:string)=>({ok:false as const,error});
+ if(cmd.action==='succeed'||cmd.action==='life_end'){if(p.alive)return fail('생애가 끝난 뒤에 선택할 수 있습니다.');processMortality(s);if(cmd.action==='life_end')s.mortality.ended=true;else{const error=succeed(s,cmd.target??'');if(error)return fail(error)}s.revision++;s.processed.push(cmd.id);const checked=StateSchema.safeParse(s);return checked.success?{ok:true,state:checked.data}:fail('계승 상태 검증에 실패했습니다.');}
+ if((!cmd.actorId||cmd.actorId===s.playerCharacterId)&&(!p.alive||p.hp<=0))return fail('행동할 수 없는 상태입니다.');
+ if((!cmd.actorId||cmd.actorId===s.playerCharacterId)&&personal(s).activity&&cmd.action!=='resume'&&cmd.action!=='cancel')return fail('중단된 수련을 재개하거나 종료하세요.');
  if(Object.hasOwn(definitions,cmd.action)){
   try{const error=performAction(s,cmd);if(error)return fail(error)}
   catch(error){return fail(error instanceof Error?error.message:'행동을 처리할 수 없습니다.')}
- }else if(cmd.actorId&&cmd.actorId!=='player')return fail('플레이어의 사건 선택입니다.');
+ }else if(cmd.actorId&&cmd.actorId!==s.playerCharacterId)return fail('플레이어의 사건 선택입니다.');
  else switch(cmd.action){
- case 'set_sex':{if(p.sex&&p.sex!=='unknown'||!['male','female','unknown'].includes(cmd.target??''))return fail('미확정인 자신의 정보만 확인할 수 있습니다.');p.sex=cmd.target as 'male'|'female'|'unknown';s.lastResult='자신의 생애 정보를 확인했다.';break}
- case 'resume':{if(!s.activity)return fail('재개할 수련이 없습니다.');const a=s.activity;s.activity=null;s.lastResult='중단한 수련을 이어간다.';advance(s,a.remaining,a.martial);if(p.alive&&!s.activity)s.lastResult='남은 수련을 마쳤다.';break}
- case 'cancel':if(!s.activity)return fail('중단할 수련이 없습니다.');s.activity=null;s.lastResult='남은 수련을 그만두었다.';break;
- case 'settings':s.stopOnNews=!s.stopOnNews;s.lastResult=`중요한 연락에서 수련 중단: ${s.stopOnNews?'켜짐':'꺼짐'}`;break;
+ case 'set_sex':{if(p.sex&&p.sex!=='unknown'||!['male','female','unknown'].includes(cmd.target??''))return fail('미확정인 자신의 정보만 확인할 수 있습니다.');p.sex=cmd.target as 'male'|'female'|'unknown';personal(s).lastResult='자신의 생애 정보를 확인했다.';break}
+ case 'resume':{if(!personal(s).activity)return fail('재개할 수련이 없습니다.');const a=personal(s).activity!;personal(s).activity=null;personal(s).lastResult='중단한 수련을 이어간다.';advance(s,a.remaining,a.martial);if(p.alive&&!personal(s).activity)personal(s).lastResult='남은 수련을 마쳤다.';break}
+ case 'cancel':if(!personal(s).activity)return fail('중단할 수련이 없습니다.');personal(s).activity=null;personal(s).lastResult='남은 수련을 그만두었다.';break;
+ case 'settings':s.stopOnNews=!s.stopOnNews;personal(s).lastResult=`중요한 연락에서 수련 중단: ${s.stopOnNews?'켜짐':'꺼짐'}`;break;
  default:return fail('알 수 없는 행동입니다.');
  }
  if(s.dialogue.session&&!s.dialogue.session.closed&&!['talk','dialogue','settings','goal'].includes(cmd.action))s.dialogue.session.closed='다른 행동으로 대화를 마쳤습니다.';
  reconcileDialogue(s);
- if((!cmd.actorId||cmd.actorId==='player')&&!['encounter','goal','settings','scene'].includes(cmd.action)){const previous=selectGameMaster(original);if(previous?.source==='encounter'){const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===previous.id);if(i&&i.status!=='active')i.hidden=true}}
+ if((!cmd.actorId||cmd.actorId===s.playerCharacterId)&&!['encounter','goal','settings','scene'].includes(cmd.action)){const previous=selectGameMaster(original);if(previous?.source==='encounter'){const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===previous.id);if(i&&i.status!=='active')i.hidden=true}}
  if(cmd.action!=='goal')observeCampaignAction(s,cmd);
  if(cmd.action!=='encounter'&&cmd.action!=='goal'&&cmd.action!=='settings')s.eventSystem.encounters.focus=null;
  processCampaign(s);
@@ -161,26 +167,26 @@ export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:f
  observeEncounters(s,cmd);
  processGoals(s);
  if(cmd.action==='train'||cmd.action==='resume'){
-  const visible=s.claims.slice(original.claims.length).filter(c=>s.facts.some(f=>f.id===c.factId&&!['train','work','rest'].includes(f.kind)));
-  s.newsSummary=visible.slice(-3).map(c=>c.text);
+  const visible=personal(s).claims.slice(personal(original).claims.length).filter(c=>s.facts.some(f=>f.id===c.factId&&!['train','work','rest'].includes(f.kind)));
+  personal(s).newsSummary=visible.slice(-3).map(c=>c.text);
  }
  for(const npc of Object.values(s.npcs)){
-  if(npc.location===s.player.location&&npc.alive)s.seen[npc.id]={affiliation:npc.affiliation,at:s.now};
+  if(npc.location===controlled(s).location&&npc.alive)personal(s).seen[npc.id]={affiliation:npc.affiliation,location:npc.location,at:s.now};
  }
- for(const claim of s.claims.slice(original.claims.length))observeRelationship(s,'player',claim.factId);
- processLifecycle(s);
+ for(const claim of personal(s).claims.slice(personal(original).claims.length))observeRelationship(s,s.playerCharacterId,claim.factId);
+ processLifecycle(s);processMortality(s);
  s.revision++;s.processed.push(cmd.id);const checked=StateSchema.safeParse(s);if(!checked.success)return fail('상태 검증에 실패했습니다.');return{ok:true,state:checked.data};
 }
 export function selectPlayerView(s:State){const visible=s.npcs;
- const known=new Set(s.claims.map(c=>c.factId));
+ const known=new Set(personal(s).claims.map(c=>c.factId));
  const sharedMemories=visibleMemories(s);
- const people=Object.values(visible).filter(n=>n.alive&&n.hp>0&&n.location===s.player.location&&!travelling(s,n.id)).map(n=>({
-  id:n.id,name:n.name,attitude:observedAttitude(s,n.id,'player'),portrait:characterArtwork(s,n.id,'portrait'),affiliation:n.affiliation,profession:n.profession,
+ const people=allCharacters(s).filter(n=>n.id!==s.playerCharacterId&&n.alive&&n.hp>0&&n.location===controlled(s).location&&!travelling(s,n.id)).map(n=>({
+  id:n.id,name:n.name,attitude:observedAttitude(s,n.id,s.playerCharacterId),portrait:characterArtwork(s,n.id,'portrait'),affiliation:n.affiliation,profession:n.profession,
   activity:(()=>{const task=s.autonomy?.schedules[n.id]?.task;return task?definitions[task.action]?.label+' 중':'머무는 중'})(),
-  actions:[...[...Object.keys(familyVerbs),...Object.keys(bondVerbs).filter(v=>!['accept','decline'].includes(v)),'promise','reconcile','return_favor'].map(verb=>socialOffer(s,'player',verb+':'+n.id)),...['talk','persuade','aid','gift','deceive','threaten','hostile','spar',...(n.profession==='의원'?['buy']:[])].map(id=>quote(s,'player',id,n.id))]
+  actions:[...[...Object.keys(familyVerbs),...Object.keys(bondVerbs).filter(v=>!['accept','decline'].includes(v)),'promise','reconcile','return_favor'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+n.id)),...['talk','persuade','aid','gift','deceive','threaten','hostile','spar',...(n.profession==='의원'?['buy']:[])].map(id=>quote(s,s.playerCharacterId,id,n.id))]
  }));
  const facts=new Map(s.facts.map(f=>[f.id,f]));
- const chronicle=s.claims.map(c=>{
+ const chronicle=personal(s).claims.map(c=>{
   const f=facts.get(c.factId)!;
   const category=f.deaths?.length?'주요 사건':/서신|전언/.test(c.source)?'강호 소식':
    ['work','rest','buy','travel','explore'].includes(f.kind)?'일상':
@@ -188,24 +194,24 @@ export function selectPlayerView(s:State){const visible=s.npcs;
    ['talk','dialogue','gift','persuade','aid','threaten','deceive','hostile','meeting','reunion'].includes(f.kind)?'인연':'주요 사건';
   return {id:f.id,at:c.at,kind:f.kind,text:publicText(c.text),source:c.source,category};
  }).reverse();
- const relationships=Object.values(s.npcs).flatMap(n=>{
+ const relationships=allCharacters(s).filter(n=>n.id!==s.playerCharacterId).flatMap(n=>{
   const memories=sharedMemories.filter(m=>m.owner===n.id);
   if(!memories.length)return [];
   const nearby=people.find(p=>p.id===n.id);
   const news=chronicle.find(c=>memories.some(m=>m.factId===c.id)||facts.get(c.id)?.actorIds?.includes(n.id));
-  return [{id:n.id,name:n.name,portrait:characterArtwork(s,n.id,'portrait'),artwork:characterArtwork(s,n.id,'character'),affiliation:nearby?.affiliation??s.seen[n.id]?.affiliation??'소속 미확인',
-    relation:memories.some(m=>facts.get(m.factId)?.kind==='learn')?'무공을 전수한 인물':
+  return [{id:n.id,name:n.name,portrait:characterArtwork(s,n.id,'portrait'),artwork:characterArtwork(s,n.id,'character'),affiliation:nearby?.affiliation??personal(s).seen[n.id]?.affiliation??'소속 미확인',
+    relation:knownRelationLabels(s,s.playerCharacterId,n.id).join(' · ')|| (memories.some(m=>facts.get(m.factId)?.kind==='learn')?'무공을 전수한 인물':
       memories.some(m=>facts.get(m.factId)?.kind==='hostile')?'무력 충돌이 있었던 인물':
-      memories.some(m=>facts.get(m.factId)?.kind==='buy')?'약초를 거래한 인물':'교류한 인물',memories:memories.map(m=>publicText(m.text)),news:news?.text,at:news?.at??memories.at(-1)!.at}];
+      memories.some(m=>facts.get(m.factId)?.kind==='buy')?'약초를 거래한 인물':'교류한 인물'),memories:memories.map(m=>publicText(m.text)),news:news?.text,at:news?.at??memories.at(-1)!.at,visit:quote(s,s.playerCharacterId,'visit',n.id)}];
  });
- const latest=s.claims.at(-1);
- const witness=[...sharedMemories].reverse().find(m=>m.factId===latest?.factId&&m.owner!=='player')?.owner;
- const companion=people.find(p=>p.id===witness)??people.find(p=>p.id===(s.player.location==='chengdu'?'han_seok':'qing_mu'))??people[0];
+ const latest=personal(s).claims.at(-1);
+ const witness=[...sharedMemories].reverse().find(m=>m.factId===latest?.factId&&m.owner!==s.playerCharacterId)?.owner;
+ const companion=people.find(p=>p.id===witness)??people.find(p=>p.id===(controlled(s).location==='chengdu'?'han_seok':'qing_mu'))??people[0];
  const suggestions=[];
- if(companion)suggestions.push({...quote(s,'player','talk',companion.id),label:companion.name+' · 이야기 나누기'});
- if(s.player.location==='chengdu')suggestions.push(quote(s,'player','work',s.player.location));
- else if(s.player.location==='qingcheng'&&!quote(s,'player','trial').reason)suggestions.push(quote(s,'player','trial'));
- else suggestions.push(quote(s,'player','rest',s.player.location));
+ if(companion)suggestions.push({...quote(s,s.playerCharacterId,'talk',companion.id),label:companion.name+' · 이야기 나누기'});
+ if(controlled(s).location==='chengdu')suggestions.push(quote(s,s.playerCharacterId,'work',controlled(s).location));
+ else if(controlled(s).location==='qingcheng'&&!quote(s,s.playerCharacterId,'trial').reason)suggestions.push(quote(s,s.playerCharacterId,'trial'));
+ else suggestions.push(quote(s,s.playerCharacterId,'rest',controlled(s).location));
  const request=s.facts.find(f=>f.kind==='request');
  const requestDeadline=request&&known.has(request.id)?request.at+7*DAY:null;
  const reply=chronicle.find(c=>['response_sent','ask_help','delivery_returned'].includes(c.kind));
@@ -215,28 +221,28 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const gm=selectGameMaster(s),dialogue=selectDialogue(s);
  const options=[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})];
  const opportunities=options.filter(q=>!q.reason&&!(gm?.source==='encounter'&&q.target?.startsWith(gm.id+':'))).filter((q,i,all)=>all.findIndex(other=>other.action===q.action&&other.target===q.target)===i);
- return {growth:quote(s,'player','grow'),growthStage:quote(s,'player','grow','stage'),family:selectFamily(s),proposals:s.social.proposals.filter(p=>p.to==='player'&&p.status==='pending').map(p=>({id:p.id,from:characterById(s,p.from)?.name,kind:p.kind,reason:p.reason,actions:['accept','decline'].map(verb=>socialOffer(s,'player',verb+':'+p.id))})),obligations:s.social.obligations.filter(o=>o.knownBy.includes('player')).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,'player',verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,'player','character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
+ return {death:selectDeath(s),inheritances:s.mortality.estates.map(e=>inheritanceOffer(s,s.playerCharacterId,'inherit:'+e.id)).filter(q=>!q.reason),originLabel:s.playerCharacterId!=='player'?'세계에서 살아온 인물':s.scenario==='birth'?'성도의 출생 가정':s.scenario==='commoner'?'성도 평민':'청성 입문 후보',growth:quote(s,s.playerCharacterId,'grow'),growthStage:quote(s,s.playerCharacterId,'grow','stage'),family:selectFamily(s),proposals:s.social.proposals.filter(p=>p.to===s.playerCharacterId&&p.status==='pending').map(p=>({id:p.id,from:characterById(s,p.from)?.name,kind:p.kind,reason:p.reason,actions:['accept','decline'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+p.id))})),obligations:s.social.obligations.filter(o=>o.knownBy.includes(s.playerCharacterId)).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,s.playerCharacterId,'character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:controlled(s),scenario:s.scenario,lastResult:publicText(personal(s).lastResult),activity:personal(s).activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
-  requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,'player','trial').reason,
-  people,relationships,chronicle,suggestions,newsSummary:s.newsSummary,
+  requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,s.playerCharacterId,'trial').reason,
+  people,relationships,chronicle,suggestions,newsSummary:personal(s).newsSummary,
   appeals:s.eventSystem.runs.flatMap(r=>{
    const template=stories.find(t=>t.id===r.story),m=r.messages.at(-1)!;
-   if(!template?.intent||m.to!=='player'||!known.has(m.factId)||s.now>=r.deadline)return [];
-   if(s.facts.some(f=>f.at>=m.at&&['gift','decline_aid'].includes(f.kind)&&f.actorIds?.includes('player')&&f.actorIds.includes(r.bindings.author)))return [];
+   if(!template?.intent||m.to!==s.playerCharacterId||!known.has(m.factId)||s.now>=r.deadline)return [];
+   if(s.facts.some(f=>f.at>=m.at&&['gift','decline_aid'].includes(f.kind)&&f.actorIds?.includes(s.playerCharacterId)&&f.actorIds.includes(r.bindings.author)))return [];
    const actor=s.npcs[r.bindings.author];
-   return [{id:r.id,name:actor.name,deadline:r.deadline,give:quote(s,'player','gift',actor.id),decline:quote(s,'player','decline_aid',actor.id)}];
+   return [{id:r.id,name:actor.name,deadline:r.deadline,give:quote(s,s.playerCharacterId,'gift',actor.id),decline:quote(s,s.playerCharacterId,'decline_aid',actor.id)}];
   }),
-  localActions:['work','rest','wait',...(s.player.location==='chengdu'?['explore','buy']:[])].map(id=>quote(s,'player',id,id==='buy'?'han_seok':s.player.location)),
-  journeys:routes.filter(r=>r.ends.includes(s.player.location)).map(r=>quote(s,'player','travel',r.ends.find(h=>h!==s.player.location))),
+  localActions:['work','rest','wait',...(controlled(s).location==='chengdu'?['explore','buy']:[])].map(id=>quote(s,s.playerCharacterId,id,id==='buy'?'han_seok':controlled(s).location)),
+  journeys:routes.filter(r=>r.ends.includes(controlled(s).location)).map(r=>quote(s,s.playerCharacterId,'travel',r.ends.find(h=>h!==controlled(s).location))),
   arts:content.martial.map(m=>({...m,catalogue:martialCatalogue.find(c=>c.id===m.id)!,teacherName:content.npcs.find(n=>n.id===m.teacher)!.name,
-   days:s.player.martial[m.id],lesson:quote(s,'player','learn',m.id),
-   training:periods.map(days=>quote(s,'player','train',m.id,days))})),
-  breakthrough:breakthroughCondition(s.player),
+   days:controlled(s).martial[m.id],lesson:quote(s,s.playerCharacterId,'learn',m.id),
+   training:periods.map(days=>quote(s,s.playerCharacterId,'train',m.id,days))})),
+  breakthrough:breakthroughCondition(controlled(s)),
   letters:chronicle.filter(c=>c.category==='강호 소식'),
   threads:s.eventSystem.runs.flatMap(r=>{
     const first=r.messages[0],last=r.messages.at(-1)!;
     if(!known.has(first.factId))return [];
-    return [{id:r.id,title:stories.find(t=>t.id===r.story)!.title,news:known.has(last.factId)&&last.to==='player'?'답신 수신':'발송 목격'}];
+    return [{id:r.id,title:stories.find(t=>t.id===r.story)!.title,news:known.has(last.factId)&&last.to===s.playerCharacterId?'답신 수신':'발송 목격'}];
   })
  };
 }

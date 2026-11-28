@@ -1,3 +1,4 @@
+import {personal} from './control';
 import {observeRelationship} from './social';
 import {characterById} from './people';
 import type {State} from './game';
@@ -31,6 +32,7 @@ export function recordWorldFact(s:State,data:Omit<State['facts'][number],'id'|'a
  const fact={id:'fact-'+s.nextId++,at:s.now,...data};s.facts.push(fact);return fact;
 }
 export function informPlayer(s:State,factId:string,text:string,source='직접 경험'){
- if(!s.claims.some(c=>c.factId===factId))s.claims.push({factId,at:s.now,text,source});
- s.lastResult=text;
+ if(s.playerCharacterId!=='player'&&!s.eventSystem.knowledge.some(k=>k.owner===s.playerCharacterId&&k.factId===factId))learnFact(s,s.playerCharacterId,factId,text,source==='직접 경험'?'experienced':'received');
+ if(!personal(s).claims.some(c=>c.factId===factId))personal(s).claims.push({factId,at:s.now,text,source});
+ personal(s).lastResult=text;
 }

@@ -1,3 +1,5 @@
+import {allCharacters} from './people';
+import {controlled,personal} from './control';
 import {familyOffer} from './family';
 import {sharedExperiences,willingness} from './bonds';
 import {currentAge} from './lifecycle';
@@ -20,7 +22,7 @@ export function initializeAutonomy(s:State){
 export {travelling} from './people';
 import {travelling} from './people';
 export function nextAutonomy(s:State,exclude?:string){
- return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude).map(([,a])=>a.next)):Infinity;
+ return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude&&id!==s.playerCharacterId).map(([,a])=>a.next)):Infinity;
 }
 type Choice=Offer&{amount?:number;score:number;motive:Profile['shortGoal']};
 export function candidates(s:State,id:string,away?:string):Choice[]{
@@ -39,7 +41,7 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   else if(s.npcs[m.teacher].location===p.location)possible.push({action:'learn',target:m.id,motive:'study',base:18});
  }
  if(breakthroughCondition(p).ready)possible.push({action:'breakthrough',motive:'study',base:40});
- const targets=[s.player,...Object.values(s.npcs)].filter(n=>n.id!==id&&n.id!==away&&n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id))
+ const targets=allCharacters(s).filter(n=>n.id!==id&&n.id!==away&&n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id))
   .sort((a,b)=>a.id<b.id?-1:1);
  for(const target of targets){
   const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
@@ -54,6 +56,7 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
     if(willingness(s,id,target.id,'lover').status==='accepted')possible.push({action:'social',target:'lover:'+target.id,motive:'social',base:42});
    }
   }
+  if(s.social.obligations.some(o=>o.from===id&&o.to===target.id&&o.kind==='gratitude'&&o.status==='open'))possible.push({action:'social',target:'return_favor:'+target.id,motive:'social',base:34});
   for(const debt of s.social.obligations.filter(o=>o.from===id&&o.to===target.id&&o.kind==='promise'&&o.status==='open'))possible.push({action:'social',target:'repay:'+debt.id,motive:'social',base:38});
   if(known<60)possible.push({action:'talk',target:target.id,motive:'social',base:15+(known<50?4:0)});
   if(known>=20&&known<60)possible.push({action:'persuade',target:target.id,motive:'social',base:8});
@@ -61,10 +64,12 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   if(Object.keys(p.martial).length&&/무인|표사|제자/.test(target.profession)&&known>=30)possible.push({action:'spar',target:target.id,motive:'study',base:14});
   if(p.money<100&&profile.personality.pride>75&&profile.personality.courage>75&&profile.personality.order<35)possible.push({action:'threaten',target:target.id,motive:'wealth',base:18});
   if(known<15&&profile.personality.courage>75&&profile.personality.mercy<30)possible.push({action:'hostile',target:target.id,motive:'survival',base:15});
-  if(p.herbs===0&&profile.shortGoal==='aid'&&(target.id==='player'||target.profession.includes('의원')||target.profession.includes('약재')))possible.push({action:'aid',target:target.id,motive:'aid',base:29});
+  if(p.herbs===0&&profile.shortGoal==='aid'&&(target.id===s.playerCharacterId||target.profession.includes('의원')||target.profession.includes('약재')))possible.push({action:'aid',target:target.id,motive:'aid',base:29});
   if(p.herbs>0&&target.hp<80)possible.push({action:'gift',target:target.id,motive:'aid',base:40+(80-target.hp)});
   if(target.profession==='의원'&&p.herbs===0&&profile.shortGoal==='aid')possible.push({action:'buy',target:target.id,motive:'aid',base:24});
  }
+ for(const e of s.mortality.estates)if(knownFacts.has(s.mortality.records.find(r=>r.person===e.person)?.source??''))possible.push({action:'social',target:'inherit:'+e.id,motive:'wealth',base:40});
+ for(const r of s.eventSystem.runs.filter(r=>r.story==='social_invitation'))for(const m of r.messages)if(m.to===id&&m.status==='delivered'&&knownFacts.has(m.factId)&&s.now-m.at<14*DAY&&p.location!==m.origin&&getTrust(s,id,m.from)>=30)possible.push({action:'travel',target:m.origin,motive:'social',base:32});
  if(p.location==='chengdu'&&p.herbs<2&&profile.shortGoal==='aid')possible.push({action:'explore',motive:'aid',base:26});
  if(profile.home!==p.location&&profile.knownHubs.includes(profile.home)){
   const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(profile.home));
@@ -115,7 +120,7 @@ export function processAutonomy(s:State,exclude?:string,away?:string){
  if(!s.autonomy)return;
  const ids=Object.keys(s.autonomy.schedules).sort();
  for(const id of ids){
-  if(id===exclude)continue;
+  if(id===exclude||id===s.playerCharacterId)continue;
   const a=s.autonomy.schedules[id],p=s.npcs[id];
   if(a.next>s.now)continue;
   if(!p.alive||p.hp<=0){a.task=null;a.next=Number.MAX_SAFE_INTEGER;continue}
@@ -129,12 +134,12 @@ export function processAutonomy(s:State,exclude?:string,away?:string){
     const fatigue=p.profile!.fatigue;
     p.profile!.fatigue=Math.max(0,Math.min(100,fatigue+(task.action==='rest'?-55:task.action==='wait'?-25:task.action==='train'||task.action==='work'?24:7)));
    }
-   if(!error&&task.action==='travel'&&p.location===s.player.location&&away!=='player'){
+   if(!error&&task.action==='travel'&&p.location===controlled(s).location&&away!==s.playerCharacterId){
     const fact=s.facts.at(-1)!;
     if(fact.kind==='travel'&&fact.actorIds?.includes(id)){
      const text=p.name+'이 길에서 돌아왔다. '+fact.text;
-     s.claims.push({factId:fact.id,at:s.now,text,source:'현장 목격'});
-     s.lastResult=text;s.seen[id]={affiliation:p.affiliation,at:s.now};
+     personal(s).claims.push({factId:fact.id,at:s.now,text,source:'현장 목격'});
+     personal(s).lastResult=text;personal(s).seen[id]={affiliation:p.affiliation,location:p.location,at:s.now};
     }
    }
    a.lastAction=task.action;a.lastTarget=task.target;a.cycles++;
@@ -150,7 +155,7 @@ export function processAutonomy(s:State,exclude?:string,away?:string){
   a.next=a.task.at;
   if(s.now>=a.cooldown&&(p.profile!.hook==='loss'||s.now>=s.autonomy.nextHookAt)){
    for(const story of stories.filter(t=>t.autonomous&&!t.intent)){
-    if(beginStory(s,story.id,{initiator:id,observerAway:away==='player'})){a.cooldown=s.now+30*DAY;s.autonomy.nextHookAt=s.now+3*DAY;break}
+    if(beginStory(s,story.id,{initiator:id,observerAway:away===s.playerCharacterId})){a.cooldown=s.now+30*DAY;s.autonomy.nextHookAt=s.now+3*DAY;break}
    }
   }
  }

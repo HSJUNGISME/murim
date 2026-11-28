@@ -817,5 +817,47 @@
         ]
       }
     ]
+  },
+  {
+    "id": "social_invitation",
+    "context": "social",
+    "autonomous": true,
+    "title": "함께 시간을 청하는 서신",
+    "invitation": "상대가 자기 일정에 따라 방문을 선택할 수 있다.",
+    "duration": 10080,
+    "cooldown": 10080,
+    "roles": [
+      {
+        "name": "author"
+      },
+      {
+        "name": "reader"
+      }
+    ],
+    "steps": [
+      {
+        "from": "author",
+        "to": "reader",
+        "kind": "letter",
+        "delay": 360,
+        "remoteDelay": 1440,
+        "text": "{author}은 {reader}에게 시간이 허락할 때 함께 걷고 이야기를 나누자는 서신을 보냈다.",
+        "threshold": 0,
+        "effects": [
+          {
+            "op": "remember",
+            "text": "함께 시간을 보내자는 초대를 받았다."
+          },
+          {
+            "op": "trust",
+            "delta": 1
+          },
+          {
+            "op": "tick",
+            "delta": 1
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -1,3 +1,5 @@
+import {characterById} from './people';
+import {controlled,personal} from './control';
 import {z} from 'zod';
 import raw from '../data/assets.json';
 import eventData from '../data/events.json';
@@ -27,22 +29,22 @@ export const assetManifestSchema=z.array(z.object({id:key,characterId:key.option
 });
 export const assets=assetManifestSchema.parse(raw);
 type Asset=typeof assets[number];
-const known=(s:State,id?:string)=>!!id&&s.claims.some(c=>c.factId===id);
-const person=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
+const known=(s:State,id?:string)=>!!id&&personal(s).claims.some(c=>c.factId===id);
+const person=(s:State,id:string)=>characterById(s,id)!;
 function fits(s:State,a:Asset,id:string,requirePresent=false){
- const p=person(s,id);return !!p&&(!a.conditions.alive||p.alive&&p.hp>0)&&(!(requirePresent||a.conditions.present)||p.alive&&p.hp>0&&p.location===s.player.location&&!travelling(s,id))&&(!a.locationId||p.location===a.locationId)&&(!a.conditions.affiliation||p.affiliation===a.conditions.affiliation)&&(!a.conditions.profession||p.profession===a.conditions.profession);
+ const p=person(s,id);return !!p&&(!a.conditions.alive||p.alive&&p.hp>0)&&(!(requirePresent||a.conditions.present)||p.alive&&p.hp>0&&p.location===controlled(s).location&&!travelling(s,id))&&(!a.locationId||p.location===a.locationId)&&(!a.conditions.affiliation||p.affiliation===a.conditions.affiliation)&&(!a.conditions.profession||p.profession===a.conditions.profession);
 }
 function find(manifest:Asset[],type:Asset['type'],check:(a:Asset)=>boolean){return manifest.find(a=>a.type===type&&a.status==='CANON'&&check(a))??null}
 export function characterArtwork(s:State,id:string,type:'portrait'|'character',manifest=assets){
  const p=person(s,id);if(!p?.alive||p.hp<=0)return null;
- const familiar=id==='player'||p.location===s.player.location&&!travelling(s,id)||!!s.seen[id]||s.facts.some(f=>f.actorIds?.includes(id)&&known(s,f.id));
+ const familiar=id===s.playerCharacterId||p.location===controlled(s).location&&!travelling(s,id)||!!personal(s).seen[id]||s.facts.some(f=>f.actorIds?.includes(id)&&known(s,f.id));
  return familiar?find(manifest,type,a=>a.characterId===id&&fits(s,a,id)):null;
 }
-export function locationArtwork(s:State,location=s.player.location,manifest=assets){
- return s.player.alive&&s.player.location===location?find(manifest,'location',a=>a.locationId===location):null;
+export function locationArtwork(s:State,location=controlled(s).location,manifest=assets){
+ return controlled(s).alive&&controlled(s).location===location?find(manifest,'location',a=>a.locationId===location):null;
 }
 function campaignContext(s:State){
- const c=s.campaign;if(!c||!s.player.alive||s.player.hp<=0)return null;
+ const c=s.campaign;if(!c||!controlled(s).alive||controlled(s).hp<=0)return null;
  const ended=['settled','fractured','cancelled'].includes(c.phase);
  if(ended?!known(s,c.resultFact):!known(s,c.clues.origin))return null;
  const actors=s.facts.filter(f=>known(s,f.id)&&f.kind.startsWith('campaign_')).flatMap(f=>f.actorIds??[]);
@@ -50,22 +52,22 @@ function campaignContext(s:State){
 }
 export function campaignArtwork(s:State,manifest=assets){
  const ctx=campaignContext(s);if(!ctx)return null;
- return find(manifest,'key_visual',a=>a.campaignId===ctx.c.id&&(!a.locationId||a.locationId===s.player.location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
+ return find(manifest,'key_visual',a=>a.campaignId===ctx.c.id&&(!a.locationId||a.locationId===controlled(s).location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
 }
 /** Asset selection is a pure projection. No picture can grant knowledge or restart an event. */
 export function sceneArtwork(s:State,sceneId:string,manifest=assets,nodeId?:string){
  if(sceneId==='campaign'){
   const ctx=campaignContext(s);if(!ctx)return null;
-  return find(manifest,'scene',a=>a.eventId===ctx.c.id&&(!a.campaignNode||a.campaignNode===nodeId)&&(!a.locationId||a.locationId===s.player.location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
+  return find(manifest,'scene',a=>a.eventId===ctx.c.id&&(!a.campaignNode||a.campaignNode===nodeId)&&(!a.locationId||a.locationId===controlled(s).location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
  }
  const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===sceneId);
  if(i){
-  if(s.player.location!==i.location||!known(s,i.status==='active'?i.sign:i.result))return null;
+  if(controlled(s).location!==i.location||!known(s,i.status==='active'?i.sign:i.result))return null;
   if(i.status==='active'&&Object.values(i.bindings).some(id=>{const p=person(s,id);return !p?.alive||p.hp<=0||p.location!==i.location||travelling(s,id)||!!s.autonomy?.schedules[id]?.task}))return null;
   return find(manifest,'scene',a=>a.eventId===i.template&&(!a.locationId||a.locationId===i.location)&&(!a.sceneId||a.sceneId===(i.status==='active'?'active':'ended'))&&(!a.characterId||Object.values(i.bindings).includes(a.characterId)&&fits(s,a,a.characterId,true)));
  }
  const fact=s.facts.find(f=>f.id===sceneId&&known(s,f.id));
  if(!fact)return null;
  // Older remote messages have no location field: show them only with an explicit current-location constraint.
- return find(manifest,'scene',a=>a.eventId===fact.kind&&a.locationId===s.player.location&&!a.sceneId&&(!a.characterId||!!fact.actorIds?.includes(a.characterId)&&fits(s,a,a.characterId,true)));
+ return find(manifest,'scene',a=>a.eventId===fact.kind&&a.locationId===controlled(s).location&&!a.sceneId&&(!a.characterId||!!fact.actorIds?.includes(a.characterId)&&fits(s,a,a.characterId,true)));
 }

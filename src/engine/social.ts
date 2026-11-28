@@ -1,5 +1,7 @@
+import {inheritanceOffer,inherit} from './mortality';
+import {controlled,personal} from './control';
 import {familyVerbs,familyOffer,performFamily} from './family';
-import {bondVerbs,bondOffer,performBond,processProposals} from './bonds';
+import {bondVerbs,bondOffer,performBond,processProposals,knows} from './bonds';
 import type {State,Command} from './game';
 import {characterById} from './people';
 import {recordWorldFact,learnFact,informPlayer,transferAsset,getTrust,changeTrust} from './effects';
@@ -7,7 +9,7 @@ import {feelingSchema,type relationType} from './socialSchema';
 import {travelling} from './people';
 import type {Offer} from './actions';
 const DAY=1440;
-export function relationship(s:State,from:string,to:string){const e=s.social.edges[from+'>'+to]??feelingSchema.parse({}),types=[...e.types];for(const l of s.family?.links??[])if(l.knownBy.includes(from)&&[l.from,l.to].includes(from)&&[l.from,l.to].includes(to)){const type=l.kind==='parent'?(l.from===from?'parent':'child'):l.kind==='guardian'?(l.from===from?'guardian':'child'):l.kind==='spouse'?'spouse':null;if(type&&!types.includes(type))types.push(type)}return {trust:getTrust(s,from,to),...e,types}}
+export function relationship(s:State,from:string,to:string){const e=s.social.edges[from+'>'+to]??feelingSchema.parse({}),types=[...e.types];for(const l of s.family?.links??[])if(l.knownBy.includes(from)&&[l.from,l.to].includes(from)&&[l.from,l.to].includes(to)){if(l.kind==='spouse'&&l.endedAt!==undefined&&l.endFact&&knows(s,from,l.endFact))continue;const type=l.kind==='parent'?(l.from===from?'parent':'child'):l.kind==='guardian'?(l.from===from?'guardian':'child'):l.kind==='spouse'?'spouse':null;if(type&&!types.includes(type))types.push(type)}return {trust:getTrust(s,from,to),...e,types}}
 export function feeling(s:State,from:string,to:string){return s.social.edges[from+'>'+to]??=feelingSchema.parse({})}
 export function changeFeeling(s:State,from:string,to:string,delta:Partial<Record<'trust'|'affection'|'respect'|'liking'|'fear'|'resentment',number>>){
  if(from===to||!characterById(s,from)||!characterById(s,to))throw Error('관계 당사자 오류');
@@ -33,7 +35,7 @@ export function addObligation(s:State,from:string,to:string,cause:string,kind:'g
 }
 export const socialVerbs={promise:'은량 한 냥을 갚기로 약속한다',repay:'약속한 자원을 지급한다',forgive:'의무를 면제한다',dispute:'이행에 이의를 제기한다',reconcile:'갈등을 풀기 위해 대화한다',return_favor:'은혜에 보답한다'};
 export function socialOffer(s:State,actor:string,target?:string,prepaid=0):Offer{
- const [verb,id]=target?.split(':')??[];if(verb&&Object.hasOwn(familyVerbs,verb))return familyOffer(s,actor,target!,undefined,prepaid);if(verb&&Object.hasOwn(bondVerbs,verb))return bondOffer(s,actor,target!);const q:Offer={action:'social',target,label:socialVerbs[verb as keyof typeof socialVerbs]??'관계 교류',minutes:60,fee:0,reason:'',detail:'직접 만나 당사자의 의사를 확인한다.'};
+ const [verb,id]=target?.split(':')??[];if(verb==='inherit')return inheritanceOffer(s,actor,target!);if(verb&&Object.hasOwn(familyVerbs,verb))return familyOffer(s,actor,target!,undefined,prepaid);if(verb&&Object.hasOwn(bondVerbs,verb))return bondOffer(s,actor,target!);const q:Offer={action:'social',target,label:socialVerbs[verb as keyof typeof socialVerbs]??'관계 교류',minutes:60,fee:0,reason:'',detail:'직접 만나 당사자의 의사를 확인한다.'};
  const p=characterById(s,actor),o=s.social.obligations.find(o=>o.id===id),to=o?(o.from===actor?o.to:o.from):id,n=characterById(s,to??'');
  if(!Object.hasOwn(socialVerbs,verb??'')||!p?.alive||!n?.alive||p===n||p.location!==n.location||travelling(s,n.id)||s.autonomy?.schedules[n.id]?.task)q.reason='이곳에서 대화할 수 있는 당사자가 필요합니다.';
  else if(['repay','forgive','dispute'].includes(verb)&&(!o||!o.knownBy.includes(actor)||!['open','disputed'].includes(o.status)))q.reason='진행 중인 알려진 의무가 아닙니다.';
@@ -44,7 +46,7 @@ export function socialOffer(s:State,actor:string,target?:string,prepaid=0):Offer
  return q;
 }
 export function performSocial(s:State,cmd:Command,prepaid=0){
- const actor=cmd.actorId??'player';if(Object.hasOwn(familyVerbs,cmd.target?.split(':')[0]??''))return performFamily(s,cmd,prepaid);if(Object.hasOwn(bondVerbs,cmd.target?.split(':')[0]??''))return performBond(s,cmd);const q=socialOffer(s,actor,cmd.target);if(q.reason)return q.reason;
+ const actor=cmd.actorId??s.playerCharacterId;if(cmd.target?.startsWith('inherit:'))return inherit(s,cmd);if(Object.hasOwn(familyVerbs,cmd.target?.split(':')[0]??''))return performFamily(s,cmd,prepaid);if(Object.hasOwn(bondVerbs,cmd.target?.split(':')[0]??''))return performBond(s,cmd);const q=socialOffer(s,actor,cmd.target);if(q.reason)return q.reason;
  const [verb,id]=cmd.target!.split(':'),o=s.social.obligations.find(o=>o.id===id),other=o?(o.from===actor?o.to:o.from):id,p=characterById(s,actor)!,n=characterById(s,other)!;
  const f=recordWorldFact(s,{kind:verb,text:p.name+' · '+n.name+'\n'+q.label+'.',actorIds:[actor,other]});
  if(verb==='promise')addObligation(s,actor,other,f.id,'promise',100);
@@ -53,7 +55,7 @@ export function performSocial(s:State,cmd:Command,prepaid=0){
  if(verb==='dispute')o!.status='disputed';
  if(verb==='return_favor'){transferAsset(s,actor,other,'money',100);const debt=s.social.obligations.find(o=>o.kind==='gratitude'&&o.from===actor&&o.to===other&&o.status==='open')!;debt.status='fulfilled';debt.resolution=f.id;changeFeeling(s,other,actor,{respect:2})}
  if(verb==='reconcile'){const ready=getTrust(s,other,actor)>=20&&(n.profile?.personality.mercy??50)>35;f.text+=ready?' 서로의 불만을 듣기로 했다.':' 상대는 아직 이야기를 나눌 뜻이 없다.';if(ready)changeFeeling(s,other,actor,{resentment:-5,fear:-2})}
- for(const who of [actor,other])learnFact(s,who,f.id,f.text);if([actor,other].includes('player'))informPlayer(s,f.id,f.text);return '';
+ for(const who of [actor,other])learnFact(s,who,f.id,f.text);if([actor,other].includes(s.playerCharacterId))informPlayer(s,f.id,f.text);return '';
 }
 export function processSocial(s:State){processProposals(s);for(const o of s.social.obligations)if(o.deadline!==undefined&&o.deadline<=s.now&&o.status==='open')o.status='disputed'}
 export function socialError(s:State){const people=new Set([s.player.id,...Object.keys(s.npcs)]),facts=new Set(s.facts.map(f=>f.id));
@@ -63,3 +65,7 @@ export function socialError(s:State){const people=new Set([s.player.id,...Object
 export function observedAttitude(s:State,from:string,to:string){const e=relationship(s,from,to);return e.fear>=20?'거리를 두려 한다':e.resentment>=20?'불만이 남아 있다':e.respect>=20?'말에 귀를 기울인다':e.liking>=15?'편하게 말을 건넨다':'서로 알아가는 중'}
 
 export function initializeSocial(s:State){if(s.social.initialized)return;for(const m of s.memories){s.social.receipts.push(m.owner+'>'+m.factId);const f=s.facts.find(f=>f.id===m.factId),other=f?.actorIds?.find(id=>id!==m.owner);if(other&&f!.actorIds!.includes(m.owner)){const e=feeling(s,m.owner,other);if(!e.types.includes('acquaintance'))e.types.push('acquaintance')}}s.social.receipts=[...new Set(s.social.receipts)];s.social.initialized=true}
+
+export function knownRelationLabels(s:State,from:string,to:string){
+ return relationship(s,from,to).types.filter(t=>t!=='acquaintance').map(t=>({friend:'친구',colleague:'동료',rival:'경쟁자',enemy:'적대하는 인물',mentor:'가르치는 제자',disciple:'사사한 스승',lover:'연인',spouse:'배우자',parent:'자녀',child:'부모',guardian:'돌보는 가족',sibling:'형제자매',bereaved:'사별한 인연'}[t]));
+}

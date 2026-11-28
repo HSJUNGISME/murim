@@ -1,3 +1,4 @@
+import {controlled,personal} from './control';
 import {z} from 'zod';
 import selected from '../data/character_definitions.json';
 import {personality,values} from './characters';
@@ -57,7 +58,7 @@ export function processLifecycle(s:State){
   if(age>p.age){
    const text=p.name+' · '+(['canon_confirmed','observed_birth'].includes(d.birth.provenance)?'생일':'기록상 생일')+'을 지나 '+age+'세가 되었다.';
    const f=recordWorldFact(s,{kind:'birthday',text,actorIds:[p.id]});learnFact(s,p.id,f.id,text);
-   if(p.id==='player'){const previous=s.lastResult;informPlayer(s,f.id,text);s.lastResult=previous}
+   if(p.id===s.playerCharacterId){const previous=personal(s).lastResult;informPlayer(s,f.id,text);personal(s).lastResult=previous}
   }
   p.age=age;
   if(p.profession==='어린아이'&&age>=6)p.profession='배우는 아이';if(p.profession==='배우는 아이'&&age>=18)p.profession='직업 미정';
@@ -70,7 +71,7 @@ export function lifecycleError(s:State){
   p.life?.death&&(p.alive||p.life.death.at>s.now||p.life.death.at<d.initial.at)||currentAge(s,p.id)!==p.age)return '인물 생애 참조 또는 나이 오류'}
  return '';
 }
-export function selectLifecycle(s:State,id='player'){
+export function selectLifecycle(s:State,id=s.playerCharacterId){
  const p=characterById(s,id),d=s.characterDefinitions[id];if(!p)return null;
  const age=currentAge(s,id)!;return {age,stage:stageForAge(age),adult:age>=18,
   birth:d?calendar(d.birth.minute):null,estimated:!d||!['canon_confirmed','observed_birth'].includes(d.birth.provenance),
@@ -80,6 +81,6 @@ export function selectLifecycle(s:State,id='player'){
 export function ageRestriction(s:State,id:string,action:string){
  const age=currentAge(s,id);if(age===undefined)return '인물을 확인할 수 없습니다.';
  if(age<6&&action!=='wait'&&action!=='rest'&&action!=='grow')return '현재 생애 단계에서는 이 행동을 독립적으로 수행할 수 없습니다.';
- if(age<13&&['hostile','threaten','spar','work','travel'].includes(action))return '독립적인 생업·여행·무력 행동은 13세부터 가능합니다.';
+ if(age<13&&['hostile','threaten','spar','work','travel','visit'].includes(action))return '독립적인 생업·여행·무력 행동은 13세부터 가능합니다.';
  return '';
 }

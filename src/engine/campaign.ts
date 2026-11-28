@@ -1,3 +1,5 @@
+import {characterById} from './people';
+import {controlled,personal} from './control';
 import type {State,Command} from './game';
 import {campaignContent as data,type CampaignChoice} from './campaignContent';
 import {campaignSchema} from './campaignSchema';
@@ -6,9 +8,9 @@ import {beginStory,bindRoles,roleRule,invitations} from './correspondence';
 import {travelling} from './people';
 import {recordWorldFact,informPlayer,learnFact,getTrust,transferAsset} from './effects';
 
-const who=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
+const who=(s:State,id:string)=>characterById(s,id)!;
 export const campaignHere=(s:State,id:string)=>{
- const p=who(s,id);return !!p?.alive&&p.hp>0&&p.location===s.player.location&&!travelling(s,id);
+ const p=who(s,id);return !!p?.alive&&p.hp>0&&p.location===controlled(s).location&&!travelling(s,id);
 };
 export function initializeCampaign(s:State){
  if(s.campaign)return;
@@ -35,7 +37,7 @@ export function canInquire(s:State){
  const id=s.campaign?.resultFact;
  return !!id&&['han_seok','seo_yeon'].some(person=>campaignHere(s,person)&&s.eventSystem.knowledge.some(k=>k.owner===person&&k.factId===id));
 }
-const knows=(s:State,id?:string)=>!!id&&s.claims.some(c=>c.factId===id);
+const knows=(s:State,id?:string)=>!!id&&personal(s).claims.some(c=>c.factId===id);
 export const campaignResultKnown=(s:State)=>knows(s,s.campaign?.resultFact);
 export function parcelReady(s:State){
  return bindRoles(s,[roleRule.parse({name:'author',person:'han_seok',minHerbs:1}),roleRule.parse({name:'reader',person:'seo_yeon',atRole:'author'}),roleRule.parse({name:'closer',person:'player'})])!==null;
@@ -46,12 +48,13 @@ export function campaignOffer(s:State,id?:string):Offer{
  if(!choice){q.reason='알 수 없는 장면 선택입니다.';return q}
  const c=s.campaign;
  q.detail=[choice.intent,choice.approach,choice.risk,choice.effect].filter(Boolean).join(' · ');
- if(!s.player.alive||s.player.hp<=0||s.activity)q.reason='지금은 장면에 참여할 수 없습니다.';
+ if(s.playerCharacterId!=='player')q.reason='이전 인물이 참여한 사천의 사건입니다.';
+ else if(!controlled(s).alive||controlled(s).hp<=0||personal(s).activity)q.reason='지금은 장면에 참여할 수 없습니다.';
  else if(choice.kind==='leave')q.reason=c?'':'현재 이어가는 장면이 없습니다.';
- else if(choice.kind==='discover')q.reason=s.player.location!=='chengdu'?'성도의 현장에서 살필 수 있습니다.':c?.clues.origin?'이미 확인한 장부입니다.':!c&&(!campaignHere(s,'han_seok')||!campaignHere(s,'seo_yeon'))?'지금은 현장의 인수 당사자를 확인할 수 없습니다.':'';
+ else if(choice.kind==='discover')q.reason=controlled(s).location!=='chengdu'?'성도의 현장에서 살필 수 있습니다.':c?.clues.origin?'이미 확인한 장부입니다.':!c&&(!campaignHere(s,'han_seok')||!campaignHere(s,'seo_yeon'))?'지금은 현장의 인수 당사자를 확인할 수 없습니다.':'';
  else if(!c||!c.clues.origin&&!(campaignResultKnown(s)&&['review','report','continue'].includes(choice.kind)))q.reason='먼저 현장의 사정을 확인하세요.';
  else if(choice.requestOpen&&s.request!=='open')q.reason='현재 진행 중인 부탁이 아닙니다.';
- else if(choice.knownKind&&!s.claims.some(cl=>s.facts.some(f=>f.id===cl.factId&&f.kind===choice.knownKind)))q.reason='아직 전해 듣지 못한 부탁입니다.';
+ else if(choice.knownKind&&!personal(s).claims.some(cl=>s.facts.some(f=>f.id===cl.factId&&f.kind===choice.knownKind)))q.reason='아직 전해 듣지 못한 부탁입니다.';
  else if(choice.requires.some(id=>!c.heard.includes(id)))q.reason='아직 듣지 못한 증언이 있습니다.';
  else if(choice.person&&!campaignHere(s,choice.person))q.reason='이곳에서 대화할 수 있는 상대가 아닙니다.';
  else if(['dialogue','plan','resolve','decline'].includes(choice.kind)&&(c.phase!=='open'||s.now>=c.deadline))q.reason='이 인수 건은 더는 앞서의 조건으로 진행되지 않습니다.';
@@ -62,8 +65,8 @@ export function campaignOffer(s:State,id?:string):Offer{
   if(c.attempts.includes(choice.method!))q.reason='같은 접근을 반복하지 않고 다른 방법을 선택하세요.';
   else if(!parcelReady(s))q.reason='지금은 당사자와 발송 물량을 확인할 수 없습니다.';
   else if(choice.method==='mediate'&&s.npcs.han_seok.money<data.settlementCost)q.reason='약방이 정산할 은량을 마련해야 합니다.';
-  else if(choice.method==='supply'&&s.player.herbs<1)q.reason='분담할 약초 한 묶음이 필요합니다.';
-  else if(choice.method==='pledge'&&s.player.money<choice.cost)q.reason='담보할 품삯 1량이 필요합니다.';
+  else if(choice.method==='supply'&&controlled(s).herbs<1)q.reason='분담할 약초 한 묶음이 필요합니다.';
+  else if(choice.method==='pledge'&&controlled(s).money<choice.cost)q.reason='담보할 품삯 1량이 필요합니다.';
   if(!q.reason&&choice.action){const base=quote(s,'player',choice.action,choice.person);q.reason=base.reason;}
  }else if(choice.kind==='wait'&&!c.runId)q.reason='발송한 약재가 없습니다.';
  else if(choice.kind==='inquire'&&!canInquire(s))q.reason='이곳에 인수 결과를 확인해 줄 당사자가 없습니다.';
@@ -92,7 +95,7 @@ function discover(s:State,focus=true){
   c.clues.origin=emit(s,'discovery',text,['player'],true);c.heard.push('sign');
  }
  if(focus)c.focus='sign';
- if(c.resultFact&&s.player.location==='chengdu'&&(campaignHere(s,'han_seok')||campaignHere(s,'seo_yeon'))){
+ if(c.resultFact&&controlled(s).location==='chengdu'&&(campaignHere(s,'han_seok')||campaignHere(s,'seo_yeon'))){
   const f=s.facts.find(f=>f.id===c.resultFact)!;informPlayer(s,f.id,f.text,'현장에서 확인한 장부');
  }
 }
@@ -127,7 +130,7 @@ function resolve(s:State,choice:CampaignChoice,cmd:Command){
  if(outcome==='failure'||outcome==='critical_failure'){c.focus='setback';return}
  if(!beginStory(s,'road_parcel',{initiator:'han_seok',context:'campaign',expiresBy:c.deadline,causes:[approachFact]}))throw Error('인수 조건이 바뀌어 발송하지 못했습니다.');
  const sent=s.eventSystem.runs.at(-1)!;
- s.lastResult=data.outcomes[choice.method==='mediate'?outcome:choice.method!]+'\n\n'+s.facts.find(f=>f.id===sent.messages[0].factId)!.text;
+ personal(s).lastResult=data.outcomes[choice.method==='mediate'?outcome:choice.method!]+'\n\n'+s.facts.find(f=>f.id===sent.messages[0].factId)!.text;
  c.runId=sent.id;c.phase='shipping';c.method=choice.method;c.progress=outcome==='partial'?1:2;c.focus='waiting';
 }
 export function performCampaign(s:State,cmd:Command){
@@ -165,7 +168,7 @@ export function nextCampaign(s:State){
 // Runs in the same minute scheduler, before deliveries when a deadline is equal.
 export function expireCampaign(s:State,away?:string){
  const c=s.campaign;if(!c||!['open','shipping'].includes(c.phase)||s.now<c.deadline)return;
- const visible=s.player.location==='chengdu'&&away!=='player';
+ const visible=controlled(s).location==='chengdu'&&away!=='player';
  if(c.phase==='shipping'){
   c.phase='fractured';c.resultFact=emit(s,'expired',data.outcomes.expired,['han_seok','seo_yeon'].filter(id=>who(s,id).alive),visible,Object.values(c.clues));return;
  }
@@ -180,16 +183,16 @@ export function expireCampaign(s:State,away?:string){
 }
 export function processCampaign(s:State,away?:string){
  const c=s.campaign;if(!c)return;
- const knownBefore=s.claims.length;
+ const knownBefore=personal(s).claims.length;
  if(c.focus){const node=data.nodes.find(n=>n.id===c.focus);if(node?.person&&!campaignHere(s,node.person))c.focus=null;}
  if(['open','shipping'].includes(c.phase)){
   for(const [i,at] of data.warnings.entries())if(s.now>=c.started+at)emit(s,'warning_'+i,
    i===0?'약재 인수의 빈칸이 사흘째 남았다. 수레 옆에는 기한이 적힌 장부가 다시 펼쳐졌다.':'장부의 인수 기한이 다가온다. 지원이 없으면 당사자들이 자기 비용으로 결정해야 한다.',
-   [],s.player.location==='chengdu'&&away!=='player',Object.values(c.clues));
+   [],controlled(s).location==='chengdu'&&away!=='player',Object.values(c.clues));
   c.pressure=Math.min(2,data.warnings.filter(at=>s.now>=c.started+at).length);
   if(!s.npcs.han_seok.alive||s.npcs.han_seok.hp<=0||!s.npcs.seo_yeon.alive||s.npcs.seo_yeon.hp<=0){
    c.phase='cancelled';c.focus=null;
-   c.resultFact=emit(s,'cancelled',data.outcomes.cancelled,[],s.facts.some(f=>f.deaths?.some(id=>['han_seok','seo_yeon'].includes(id))&&s.claims.some(cl=>cl.factId===f.id)),Object.values(c.clues));
+   c.resultFact=emit(s,'cancelled',data.outcomes.cancelled,[],s.facts.some(f=>f.deaths?.some(id=>['han_seok','seo_yeon'].includes(id))&&personal(s).claims.some(cl=>cl.factId===f.id)),Object.values(c.clues));
   }
  }
  if(c.runId){
@@ -203,12 +206,12 @@ export function processCampaign(s:State,away?:string){
   // Only a received reply or a direct view of the receipt reveals the result to the player.
   const receipt=run.messages[0];
   const returned=['failed','expired'].includes(receipt.status)&&campaignHere(s,'han_seok')&&away!=='player'&&s.now===receipt.settledAt;
-  const witnessed=receipt.status==='delivered'&&s.player.location===receipt.destination&&away!=='player'&&s.now===receipt.at;
+  const witnessed=receipt.status==='delivered'&&controlled(s).location===receipt.destination&&away!=='player'&&s.now===receipt.at;
   const reply=run.messages[1];
   if(c.resultFact&&(returned||witnessed||reply?.status==='delivered'&&knows(s,reply.factId))&&!knows(s,c.resultFact)){
    const f=s.facts.find(f=>f.id===c.resultFact)!;informPlayer(s,f.id,f.text,returned?'현장 반송 확인':witnessed?'현장 인수 목격':'서연의 인수 답신');
    c.focus=null;
   }
  }
- return s.claims.length>knownBefore;
+ return personal(s).claims.length>knownBefore;
 }
