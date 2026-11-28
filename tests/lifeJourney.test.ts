@@ -25,6 +25,7 @@ advance(s,6*YEAR);
 writeFileSync('docs/validation/p2.1-life-journey.json',JSON.stringify({method:'정상 command로 교류/관계 형성, 기존 scheduler 시간압축. 출생/성장 수동 생성 없음',seed,journey,now:s.now,worldId:s.worldId,population:Object.keys(s.npcs).length,children:s.family.pregnancies.filter(g=>g.status==='born').map(g=>({id:g.childId,age:s.npcs[g.childId!].age,alive:s.npcs[g.childId!].alive})),households:s.family.households.length,npcOnlyMarriages:s.family.links.filter(l=>l.kind==='spouse'&&l.from!=='player'&&l.to!=='player').length,bytes:Buffer.byteLength(JSON.stringify(s)),valid:StateSchema.safeParse(s).success},null,2)+'\n');
 expect(s.family.pregnancies.find(g=>g.other==='player'||g.carrier==='player')!.status).toBe('born');expect(s.npcs[s.family.pregnancies.find(g=>g.other==='player'||g.carrier==='player')!.childId!].alive).toBe(true);expect(StateSchema.safeParse(s).success).toBe(true);
 expect(s.family.links.some(l=>l.kind==='spouse'&&l.from!=='player'&&l.to!=='player')).toBe(true);
+expect(s.family.pregnancies.some(g=>g.status==='born'&&g.carrier!=='player'&&g.other!=='player')).toBe(true);
 const heir=s.family.pregnancies.find(g=>g.other==='player'||g.carrier==='player')!.childId!;
 if(s.player.location!=='chengdu')act('travel','chengdu');
 // The death boundary uses explicit combat fixture stats; birth, kinship and growth above are not fixtures.

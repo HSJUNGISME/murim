@@ -13,7 +13,7 @@
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
 | P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | IMPLEMENTED(기본 안정화·5유형 표시 환경, 실제 이미지0) / P15 기본·관련 브라우저 PASS, 종합 검수 NOT RUN |
-| P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | PARTIAL / A 생애 기반 구현, B~E PLANNED·NOT RUN |
+| P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | IMPLEMENTED(최소 통합 생애), 세부 정책 DRAFT·장편/종합 검수 잔여 |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | DEFERRED / NOT RUN |
 | P2.3 | Character & Fate | P2.1 인물·이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | DEFERRED / NOT RUN |
 | P2.4 | World Dynamics | 생애·관계·조직 모델 | 경제·조직 권한·갈등·승계/멸망·위임, 30년 자동 정합성 | DEFERRED / NOT RUN |
@@ -66,9 +66,13 @@ P2.2를 A Card Combat Prototype → B Martial Arts Collection → C Deck & Syner
 | 단계 | 범위·선행 의존성 | 상태 |
 |---|---|---|
 | P2.1A Character Lifecycle | 인물 정의/상태·공통 접근,360일 출생/생일/나이/단계·기록·기존 v1/v2 이관 | IMPLEMENTED(이번 기반 범위), 자동 L21 검증. 전체 생애 아님 |
-| P2.1B Relationship Foundation | A의 실제 인물/시간/기억 기반 방향성6축·관계 유형·은원/동의 기초. 기존 신뢰/배송 인과 보존 | PLANNED / NOT RUN |
-| P2.1C Romance & Social Bonds | B 선행. 성인 간 상호 의사·여러 사회적 유대. 단일 호감/고정 공략 순서 배제 | PLANNED / NOT RUN |
-| P2.1D Marriage & Family | B/C·생애 선행. 혼인·부모/자녀·가족 독립 행동·나이/혈연 무결성. 출생 시작 확장 검토 | PLANNED / NOT RUN |
-| P2.1E Death & Succession | 가족/관계·실제 생존 후계자·소유/지식 경계·열전/제한 상속·같은세계 계승. Q03 미확정 결정 검토 | PLANNED / NOT RUN |
+| P2.1B Relationship Foundation | A의 실제 인물/시간/기억 기반 방향성6축·관계 유형·은원/동의 기초. 기존 신뢰/배송 인과 보존 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
+| P2.1C Romance & Social Bonds | B 선행. 성인 간 상호 의사·여러 사회적 유대. 단일 호감/고정 공략 순서 배제 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
+| P2.1D Marriage & Family | B/C·생애 선행. 혼인·부모/자녀·가족 독립 행동·나이/혈연 무결성. 출생 시작 확장 검토 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
+| P2.1E Death & Succession | 가족/관계·실제 생존 후계자·소유/지식 경계·열전/제한 상속·같은세계 계승. Q03 미확정 결정 검토 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
 
 DATA_SCHEMA의 종전 관계6축 P2.3 배치는 **SUPERSEDED → P2.1B**다. P2.3 특성/운명 개발 목표를 삭제하지 않는다. W&L 관계 후보304/181쌍·연애20는 B~D의 저작 참고이며 이미 성립한 관계로 등록하지 않는다. 나머지95고정인물/200특성/88무학/552서사의 일괄 적용·지역/CCG/AI/배포는 이번 범위가 아니다. P1.5 종합 검수의 NOT RUN을 A~E 전체의 선행 관문으로 바꾸지 않는다.
+
+### P2.1 통합 이후
+
+B→C→D→E의 최소 플레이 연결을 구현했다. 다음 핵심 개발은 **P2.2 Martial Arts Card Combat System**이며 기존 P2.2A~F 순서·선행 조건을 유지한다. 상세 입양/가족 갈등·복합 혼인 규율·고급 동행 파티/교육·상세 노화/경지 수명·장편 연애/가족 콘텐츠와 종합 세대 성능·사용자30분/실기기 검수는 미완료 목표로 보존한다. Q03/Q05를 이번 구현값으로 확정하지 않는다.

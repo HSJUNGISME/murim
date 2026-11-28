@@ -1,0 +1,109 @@
+{
+  "method": "정상 command로 교류/관계 형성, 기존 scheduler 시간압축. 출생/성장 수동 생성 없음",
+  "seed": "life-path-1",
+  "journey": [
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 60
+    },
+    {
+      "action": "wait",
+      "at": 1500
+    },
+    {
+      "action": "social",
+      "target": "counsel:tang_soyeon",
+      "at": 1560
+    },
+    {
+      "action": "social",
+      "target": "boundaries:tang_soyeon",
+      "at": 1620
+    },
+    {
+      "action": "social",
+      "target": "interest:tang_soyeon",
+      "at": 1680
+    },
+    {
+      "action": "social",
+      "target": "lover:tang_soyeon",
+      "at": 1740,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "marry:tang_soyeon",
+      "at": 1800,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "household:tang_soyeon",
+      "at": 1860,
+      "status": "accepted"
+    },
+    {
+      "action": "travel",
+      "target": "tang",
+      "at": 13380,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 13440,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 23580,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 33720,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 43860,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "company:tang_soyeon",
+      "at": 54000,
+      "status": "accepted"
+    },
+    {
+      "action": "social",
+      "target": "family_plan:tang_soyeon",
+      "at": 54060,
+      "status": "accepted"
+    }
+  ],
+  "now": 3554700,
+  "worldId": "world-2335176755",
+  "population": 22,
+  "children": [
+    {
+      "id": "child_718",
+      "age": 6,
+      "alive": true
+    },
+    {
+      "id": "child_4303",
+      "age": 1,
+      "alive": true
+    }
+  ],
+  "households": 4,
+  "npcOnlyMarriages": 5,
+  "bytes": 3697382,
+  "valid": true
+}

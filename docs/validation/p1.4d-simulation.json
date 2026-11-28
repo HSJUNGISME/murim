@@ -1,5 +1,5 @@
 {
-  "milliseconds": 15408,
+  "milliseconds": 31836,
   "rows": [
     {
       "seed": "확장1",
@@ -26,8 +26,8 @@
     {
       "seed": "확장1",
       "days": 360,
-      "facts": 785,
-      "decisions": 1107,
+      "facts": 774,
+      "decisions": 1108,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -80,8 +80,8 @@
     {
       "seed": "확장1",
       "days": 1800,
-      "facts": 3673,
-      "decisions": 5568,
+      "facts": 3807,
+      "decisions": 5589,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -134,7 +134,7 @@
     {
       "seed": "확장2",
       "days": 30,
-      "facts": 93,
+      "facts": 91,
       "decisions": 89,
       "fronts": [
         {
@@ -159,8 +159,8 @@
     {
       "seed": "확장2",
       "days": 360,
-      "facts": 746,
-      "decisions": 1106,
+      "facts": 754,
+      "decisions": 1107,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -204,8 +204,8 @@
     {
       "seed": "확장2",
       "days": 1800,
-      "facts": 3550,
-      "decisions": 5550,
+      "facts": 3787,
+      "decisions": 5850,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -249,7 +249,7 @@
     {
       "seed": "확장3",
       "days": 30,
-      "facts": 97,
+      "facts": 96,
       "decisions": 89,
       "fronts": [
         {
@@ -271,7 +271,7 @@
     {
       "seed": "확장3",
       "days": 360,
-      "facts": 798,
+      "facts": 778,
       "decisions": 1109,
       "fronts": [
         {
@@ -325,8 +325,8 @@
     {
       "seed": "확장3",
       "days": 1800,
-      "facts": 3584,
-      "decisions": 5559,
+      "facts": 3761,
+      "decisions": 5680,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -393,14 +393,15 @@
       ],
       "retired": [
         "wuxia_stone",
+        "wuxia_ring",
         "wuxia_reunion"
       ]
     },
     {
       "seed": "확장4",
       "days": 360,
-      "facts": 812,
-      "decisions": 1114,
+      "facts": 806,
+      "decisions": 1113,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -443,24 +444,21 @@
           "status": "resolved"
         },
         {
-          "template": "wuxia_ring",
-          "status": "resolved"
-        },
-        {
           "template": "wuxia_escort",
           "status": "resolved"
         }
       ],
       "retired": [
         "wuxia_stone",
+        "wuxia_ring",
         "wuxia_reunion"
       ]
     },
     {
       "seed": "확장4",
       "days": 1800,
-      "facts": 3918,
-      "decisions": 5606,
+      "facts": 4036,
+      "decisions": 5786,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -503,23 +501,20 @@
           "status": "resolved"
         },
         {
-          "template": "wuxia_ring",
-          "status": "resolved"
-        },
-        {
           "template": "wuxia_escort",
           "status": "resolved"
         }
       ],
       "retired": [
         "wuxia_stone",
+        "wuxia_ring",
         "wuxia_reunion"
       ]
     },
     {
       "seed": "확장5",
       "days": 30,
-      "facts": 93,
+      "facts": 94,
       "decisions": 87,
       "fronts": [
         {
@@ -541,8 +536,8 @@
     {
       "seed": "확장5",
       "days": 360,
-      "facts": 774,
-      "decisions": 1111,
+      "facts": 806,
+      "decisions": 1118,
       "fronts": [
         {
           "template": "fracture_echo",
@@ -595,8 +590,8 @@
     {
       "seed": "확장5",
       "days": 1800,
-      "facts": 3660,
-      "decisions": 5569,
+      "facts": 3866,
+      "decisions": 5640,
       "fronts": [
         {
           "template": "fracture_echo",

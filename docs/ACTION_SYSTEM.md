@@ -66,3 +66,7 @@ encounter는 과제의 목적/준비/접근/보류/거절/이탈/후속을 quote
 ## P2.1A 생애 조건
 
 공통 quote에서 플레이어/NPC의 실제 나이를 확인한다. 생애 단계는 직업/목표/도덕을 강제하지 않는다. 현재 연령 gate·추정 출생/나이 계산은 CHARACTER_SYSTEM/DATA_SCHEMA가 정본이며 조건 미충족은 시간/RNG/비용 이전에 거절한다. 생일은 기존 scheduler의 경계로 처리하고 같은 분의 기존 만료 처리를 먼저 유지한다. 독립 시간 루프를 추가하지 않는다.
+
+## P2.1B~E 생애 행동 연결 (2026-11-28)
+
+공통 quote/performAction에 social과 grow/visit을 연결했다. social의26개 하위 동사는 은원6·교류/제안13·가족6·상속1이며 실행 불가능한 것은 조건/사유를 반환한다. 후계자 기본 actor는 현재 playerCharacterId이고 명시적인 actorId='player'는 최초 인물을 뜻한다. grow는 실제 scheduler의1년/다음6·13·18세까지 진행하며 별도 성장 세계를 만들지 않는다. visit은 실제 원격 NPC 위치 대신 마지막 확인 거처로 이동한다. travel의 보호 아동 동행은 실제 보호/인지·동일 장소/생존·연령으로 제한하며 성인 배우자를 자동 이동시키지 않는다. 전체 성인 여행 파티/고급 동행은 미구현이다. 동의/가족/상속 조건의 정본은 CHARACTER_SYSTEM과 DATA_SCHEMA를 따른다.

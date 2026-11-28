@@ -1,5 +1,25 @@
 # DATA SCHEMA v1.1
 
+
+## P2.1B~E 추가 계약 — schema/content2 유지
+
+기존 v1/v2를 로드할 때 아래 필드의 기본값을 보충하되 과거 관계 보상·출생·사망·인물/재산/일정을 재생성하지 않는다. 이전 player ID는 첫 인물의 영구 ID이며 player/npcs가 유일한 신체 상태 원본이다. NPC20은 초기 수량이고 동적 child_*/guardian_*를 실제 참조 검증한다.
+
+| 필드/모듈 | 현재 계약 |
+|---|---|
+| playerCharacterId / control.ts | 조작 인물 ID. 최초 player 또는 기존 NPC. 몸·자산을 교환하지 않음 |
+| lives / controlSchema.ts | 계승한 인물 자신의 claims/goals/activity/seen/newsSummary/lastResult. 최초 인물의 해당 필드는 root에 영구 보존 |
+| social / socialSchema.ts | sparse 방향 edge의 신뢰 외5축·types/sources, 인지 receipt, 의무 원장, 양자 proposal, 경계 합의·원고 재독 방지 |
+| 신뢰 호환 셀 | NPC→최초 player는 relations[id], 나머지는 eventSystem.bonds[A>B]. 공통 relationship/getTrust/changeFeeling이 한 셀만 읽고 씀. 별도 trust 복제 필드 없음 |
+| family / familySchema.ts | 실제 ID/근거/인지자의 links, 개별 자산을 유지한 households,270일 pregnancies, 기존 메시지에 연결한 notices, 월별 careRecords/nextCareAt |
+| mortality / controlSchema.ts | 생일 검사 age cursor, 사망/원인·worldFacts/knownFacts, 현금/약초 배분/수령 receipt, 고유 from/to 계승 이력·반응 receipt·생애 종료 |
+| Run.controllerId / Encounter.owner | 생성/참여 당시 조작 인물. 기존 누락은 player로 해석. 과거 예약 수신자·참여자를 현재 조작 인물로 치환하지 않음 |
+| Character / Fact / seen | sex/education, deathCause 추가. seen.location은 직접 관찰/서신 발송지의 마지막 정보이며 현재 위치의 자동 추적이 아님 |
+
+부모 최소18세·출생일/시간·혈연 순환·중복 혼인·실제 부모2인·가족/원장/열전/계승의 ID/Fact를 검사한다. 계승 기록은 첫 player부터 단일 chain이며 반복/순환/미적격 참조를 거부한다. 후계자의 원래 eventSystem 지식과 자기 기억에서 공개 문맥을 구성하고 root의 사적 claims를 복사하지 않는다. 새 제어 대상의 일정을 정산/중단하며 과거 서신은 원래 수신자 사망 규칙을 따른다.
+
+IndexedDB 트랜잭션/백업/충돌 계약은 유지한다. 파일 내보내기는 compact JSON,1MB 초과는 지원 브라우저에서 gzip(.json.gz)이다. 가져오기는 기존 파일10MB 제한을 유지하고 gzip은 streaming 복원64MB 상한 후 동일 envelope/StateSchema로 검증한다. 손상/초과/참조 오류는 기존 저장을 변경하지 않는다. 이 상한 이상 세대 장기 저장/과도한 journal 성장은 후속 마일스톤 검수 대상이다.
+
 이 문서는 데이터 계약의 기준이다. **현재 계약은 아래 TypeScript/Zod 및 저장 구현**이다. 문서 버전 v1.1, 제품 단계, 저장 버전은 서로 다르다. 목표 예시와 맞추기 위해 저장 파일을 변환하지 않는다. 구현·검증 상태 정의는 [PROJECT_SPEC](PROJECT_SPEC.md), 검증 결과는 [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md)를 따른다.
 
 ## 현재 계약 — IMPLEMENTED
@@ -42,7 +62,7 @@ profile은 origin, biography, attributes, personality, values, traits, longGoal,
 | messages | `{id, from, to, origin, destination, sentAt, at, kind, factId, status, settledAt?}`. kind letter/information/item, 상태 pending/delivered/expired/failed. 경로는 발송 시 고정 |
 | autonomy | version=1, completed(행동별 완료 집계), nextHookAt, schedules, decisions, failures |
 | schedules[NPC ID] | `{next, task, serial, lastAction, lastTarget?, goal, cooldown, cycles}` |
-| task | null 또는 `{action, target?, amount?, started, at, origin, fee}`. 실제 허용된 NPC 행동 17종, 수련 amount=1, 경로·기간·예약금 교차 검증 |
+| task | null 또는 `{action, target?, amount?, started, at, origin, fee}`. 실제 허용된 NPC 행동18종(social 포함), 수련 amount=1, 경로·기간·예약금 교차 검증 |
 
 구형 v2 runs/bonds는 빈 배열/사전 기본값이다. 약초 발송은 보유량을 차감해 작업에 귀속시키고, 수신 또는 환원 때 이전한다. 현재 전달 가능한 물품 종류는 약초다. 기록된 수신 상태/효과 원장/완료 작업 ID가 재실행을 막는다. 상세 생명주기와 같은 시각 처리 순서는 [EVENT_DESIGN](EVENT_DESIGN.md), [WORLD_SIMULATION](WORLD_SIMULATION.md)이 기준이다.
 
