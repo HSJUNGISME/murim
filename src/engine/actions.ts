@@ -70,6 +70,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   const q:Offer={action,label:def?.label??'',target,minutes:action==='train'?(amount??0)*1440:def?.minutes??0,fee:def?.fee??0,reason:'',detail:contest(action)?social[action].detail:''};
   if(!def||!p?.alive||p.hp<=0)q.reason='행동할 수 없는 상태입니다.';
   else if(activeCombat(s,actorId)&&action!=='exchange')q.reason='현재 무학공방을 마치거나 이탈하세요.';
+  else if(injuryPenalty(s,actorId)>=5&&['train','hostile','spar','work','travel'].includes(action))q.reason='심한 부상을 치료하거나 회복해야 합니다.';
   else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
   else if(actorId===s.playerCharacterId&&personal(s).activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
@@ -115,6 +116,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(action==='gift')q.detail='약초 1묶음 · 직접 전달';
   }else if(def.target==='art'){
     const art=content.martial.find(x=>x.id===target);
+    if(!art&&s.wuxue.creations.some(c=>c.id===target)&&action==='train'){if(p.martial[target!]===undefined)q.reason='실제로 배운 무학만 수련합니다.';else if(!periods.some(n=>n===amount))q.reason='수련 기간을 선택하세요.';return q}
     if(!art)q.reason='존재하지 않는 무공입니다.';
     else if(!art.playable)q.reason='설정 등록 무공입니다. 현재 전수·수련·사용은 미개방입니다.';
     else if(action==='learn'){
@@ -196,7 +198,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
   if(q.reason)return q.reason;
   const p=personById(s,actorId)!,n=personById(s,target??'');
   const finish=(minutes:number)=>{if(!options.scheduled)advance(s,minutes,undefined,undefined,p)};
-  const art=content.martial.find(m=>m.id===target);
+  const art=content.martial.find(m=>m.id===target)??(s.wuxue.creations.find(c=>c.id===target)&&{id:target!,name:s.wuxue.creations.find(c=>c.id===target)!.name,teacher:s.wuxue.creations.find(c=>c.id===target)!.creator});
   const other=n??(q.action==='learn'&&art?s.npcs[art.teacher]:undefined);
   if(other&&['talk','buy','learn'].includes(q.action)&&getTrust(s,other.id,p.id)<12){
     record(s,p,other,'refused',narrate('refused',{target:other.name}));
