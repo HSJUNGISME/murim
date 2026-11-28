@@ -46,3 +46,7 @@
 ## P1.4D 연결 결과 (2026-11-27)
 
 시각 방향은 [ART_DIRECTION](docs/ART_DIRECTION.md), 인물별 초기 콘셉트와 최종 외형 미확인은 [CHARACTER_DESIGN_BIBLE](docs/CHARACTER_DESIGN_BIBLE.md), 메타데이터/실제 장면 표시/fallback은 [ASSET_GUIDELINES](docs/ASSET_GUIDELINES.md)가 관리한다. 이 문서의 선정/권리 정본과 기존 승인 정책은 유지한다. 추가 외부 에셋0, 등록 이미지0이며 기존 Pretendard 파일·OFL은 보존했다. 이미지404 검증은 테스트 manifest fixture로 실제 사용/권리 확인된 에셋에 포함하지 않는다. 현재 약2MB 폰트와735kB 이상JS의 로딩 비용은 IMPLEMENTATION_STATUS에 기록하며 저속망/실기기 성능은 미검증이다.
+
+## P1.5 적용 환경 (2026-11-28)
+
+5개 표시 유형(초상/대표/장소/서사 장면/Key Visual)의 실제 UI 슬롯과 생존·장소·인지·유형 조건, 로딩 실패 텍스트 fallback을 연결했다. asset-inbox는 Git 제외, public/art 유형별 폴더를 준비했다. 이번 전달 자료는 WORLD & LORE 문서이며 실제 이미지 파일은 제공되지 않아 assets.json 등록0, 신규 외부 에셋0을 유지한다. 테스트의 인라인1픽셀 PNG/manifest는 화면 연결 확인용이며 확정 디자인/실제 도입 이미지로 집계하지 않는다.

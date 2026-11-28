@@ -22,3 +22,6 @@ murim-save*.json
 /saves/
 /backups/
 /exports/
+
+# Unreviewed original artwork; only registered derivatives belong in public/art
+/asset-inbox/

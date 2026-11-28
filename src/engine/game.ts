@@ -1,4 +1,4 @@
-import {sceneArtwork} from './assets';
+import {sceneArtwork,characterArtwork,locationArtwork,campaignArtwork} from './assets';
 import {visibleMemories} from './knowledge';
 import {publicText} from './publicText';
 import {goalsSchema,initialGoals,processGoals,selectGoals} from './goals';
@@ -160,7 +160,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const known=new Set(s.claims.map(c=>c.factId));
  const sharedMemories=visibleMemories(s);
  const people=Object.values(visible).filter(n=>n.alive&&n.hp>0&&n.location===s.player.location&&!travelling(s,n.id)).map(n=>({
-  id:n.id,name:n.name,affiliation:n.affiliation,profession:n.profession,
+  id:n.id,name:n.name,portrait:characterArtwork(s,n.id,'portrait'),affiliation:n.affiliation,profession:n.profession,
   activity:(()=>{const task=s.autonomy?.schedules[n.id]?.task;return task?definitions[task.action]?.label+' 중':'머무는 중'})(),
   actions:['talk','persuade','aid','gift','deceive','threaten','hostile','spar',...(n.profession==='의원'?['buy']:[])].map(id=>quote(s,'player',id,n.id))
  }));
@@ -178,7 +178,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
   if(!memories.length)return [];
   const nearby=people.find(p=>p.id===n.id);
   const news=chronicle.find(c=>memories.some(m=>m.factId===c.id)||facts.get(c.id)?.actorIds?.includes(n.id));
-  return [{id:n.id,name:n.name,affiliation:nearby?.affiliation??s.seen[n.id]?.affiliation??'소속 미확인',
+  return [{id:n.id,name:n.name,portrait:characterArtwork(s,n.id,'portrait'),artwork:characterArtwork(s,n.id,'character'),affiliation:nearby?.affiliation??s.seen[n.id]?.affiliation??'소속 미확인',
     relation:memories.some(m=>facts.get(m.factId)?.kind==='learn')?'무공을 전수한 인물':
       memories.some(m=>facts.get(m.factId)?.kind==='hostile')?'무력 충돌이 있었던 인물':
       memories.some(m=>facts.get(m.factId)?.kind==='buy')?'약초를 거래한 인물':'교류한 인물',memories:memories.map(m=>publicText(m.text)),news:news?.text,at:news?.at??memories.at(-1)!.at}];
@@ -197,7 +197,10 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const sentReply=!!reply&&reply.kind!=='delivery_returned';
  const knownDeath=s.facts.some(f=>known.has(f.id)&&f.deaths?.includes('tang_soyeon'));
  const publicRequest=!knownDeath&&requestDeadline!==null&&s.now<requestDeadline&&!sentReply&&s.request==='open';
- return {artwork:sceneArtwork(s,selectGameMaster(s)?.id??''),goals:selectGoals(s),opportunities:[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})],dialogue:selectDialogue(s),gm:selectGameMaster(s),revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
+ const gm=selectGameMaster(s),dialogue=selectDialogue(s);
+ const options=[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})];
+ const opportunities=options.filter(q=>!q.reason&&!(gm?.source==='encounter'&&q.target?.startsWith(gm.id+':'))).filter((q,i,all)=>all.findIndex(other=>other.action===q.action&&other.target===q.target)===i);
+ return {artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,'player','character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:s.player,scenario:s.scenario,lastResult:publicText(s.lastResult),activity:s.activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
   requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,'player','trial').reason,
   people,relationships,chronicle,suggestions,newsSummary:s.newsSummary,

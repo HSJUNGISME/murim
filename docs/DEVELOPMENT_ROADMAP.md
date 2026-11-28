@@ -12,7 +12,7 @@
 | P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | IMPLEMENTED(이번 유한 화제 범위) / D14 자동 PASS·사용자30분 NOT RUN |
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
-| P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | PLANNED / NOT RUN |
+| P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | IMPLEMENTED(기본 안정화·5유형 표시 환경, 실제 이미지0) / P15 기본·관련 브라우저 PASS, 종합 검수 NOT RUN |
 | P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | PLANNED(우선 개발 대기) / NOT RUN |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | DEFERRED / NOT RUN |
 | P2.3 | Character & Fate | P2.1 인물·이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | DEFERRED / NOT RUN |

@@ -11,20 +11,20 @@ function campaignScene(s:State){
  const known=!!c?.clues.origin&&s.claims.some(f=>f.factId===c.clues.origin);
  let nodeId:string;
  if(!c){if(s.player.location!=='chengdu')return null;nodeId='sign';}
+ else if(campaignResultKnown(s))nodeId=c.phase==='settled'?'aftermath':'closed';
  else if(c.focus){
   const focused=data.nodes.find(n=>n.id===c.focus);
   nodeId=focused&&(!focused.person||campaignHere(s,focused.person))?focused.id:'approach';
- }else if(campaignResultKnown(s))nodeId=c.phase==='settled'?'aftermath':'closed';
- else if(c.runId)nodeId='waiting';
+ }else if(c.runId)nodeId='waiting';
  else if(c.declined||s.player.location!=='chengdu')return null;
  else nodeId=known?'approach':'sign';
  const node=data.nodes.find(n=>n.id===nodeId)!;
  const options=data.choices.filter(choice=>{
-  if(!known)return choice.kind==='discover';
+  if(!known&&!campaignResultKnown(s))return choice.kind==='discover';
   if(choice.kind==='discover')return false;
   if(choice.kind==='leave')return !!c;
   if(choice.kind==='review')return campaignResultKnown(s)&&!c?.focus;
-  if(choice.kind==='report'||choice.kind==='continue')return nodeId==='aftermath'||nodeId==='closed';
+  if(choice.kind==='report'||choice.kind==='continue')return (nodeId==='aftermath'||nodeId==='closed')&&!(choice.kind==='report'&&c?.reportId);
   if(choice.kind==='inquire')return canInquire(s)&&!campaignResultKnown(s);
   if(choice.kind==='wait')return nodeId==='waiting';
   if(['aftermath','closed','waiting'].includes(nodeId))return false;
@@ -36,7 +36,7 @@ function campaignScene(s:State){
   .filter(q=>!q.reason||['resolve','report'].includes(data.choices.find(c=>c.id===q.target)?.kind??''));
  if(!options.length)return null;
  // No internal phase, progress, pressure, goals, cast scores or unreceived result is projected.
- return {title:node.title,type:names[node.type],text:node.text,focused:!!c?.focus,
+ return {nodeId,title:node.title,type:names[node.type],text:node.text,focused:!!c?.focus,
   participant:node.person?s.npcs[node.person].name:undefined,deadline:known&&!campaignResultKnown(s)?c?.deadline??null:null,
   check:known&&c?.outcome?({critical_success:'대성공',success:'성공',partial:'부분 성공',failure:'실패',critical_failure:'대실패',refused:'거절'}[c.outcome]):undefined,
   clues:known?Object.entries(c!.clues).filter(([,id])=>s.claims.some(f=>f.factId===id)).map(([key,id])=>({id,label:key==='invoice'?'두 장의 인수증':key==='wages'?'품삯과 인수 조건':'멈춘 약재 운송'})):[],options};
@@ -50,7 +50,7 @@ import {availableStorylets} from './events';
 import {stories} from './correspondence';
 import {travelling} from './autonomy';
 import type {Command} from './game';
-export type GMScene={id:string;source:'campaign'|'encounter'|'dialogue'|'request'|'message'|'activity';title:string;type:string;text:string;focused:boolean;participant?:string;deadline:number|null;check?:string;clues:{id:string;label:string}[];options:(Offer&{intent?:string;approach:string;risk?:string;effect?:string})[]};
+export type GMScene={id:string;nodeId?:string;source:'campaign'|'encounter'|'dialogue'|'request'|'message'|'activity';title:string;type:string;text:string;focused:boolean;participant?:string;deadline:number|null;check?:string;clues:{id:string;label:string}[];options:(Offer&{intent?:string;approach:string;risk?:string;effect?:string})[]};
 const decorate=(q:Offer,approach='선택')=>({...q,approach,intent:q.detail,risk:''});
 function allowedFact(s:State,id:string){return !s.eventSystem.encounters.dismissed.includes(id)&&(s.eventSystem.encounters.deferred[id]??0)<=s.now}
 export function sceneControlOffer(s:State,target?:string):Offer{

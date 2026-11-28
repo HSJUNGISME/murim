@@ -1,23 +1,71 @@
 import {z} from 'zod';
 import raw from '../data/assets.json';
+import eventData from '../data/events.json';
+import correspondence from '../data/correspondence.json';
 import {content,martialCatalogue} from './content';
+import {campaignContent} from './campaignContent';
 import {allEncounters} from './encounterContent';
 import {personIds} from './characters';
 import {travelling} from './autonomy';
 import type {State} from './game';
 const key=z.string().min(1),path=z.string().regex(/^\/art\/[a-zA-Z0-9_/-]+\.(webp|avif|png|jpg)$/);
-export const assetManifestSchema=z.array(z.object({id:key,characterId:key.optional(),locationId:key.optional(),eventId:key.optional(),sceneId:z.enum(['active','ended']).optional(),martialArtId:key.optional(),techniqueId:key.optional(),
+const eventIds=new Set([...eventData.map(t=>t.id),...correspondence.map(t=>t.id),...allEncounters().map(t=>t.id),campaignContent.id]);
+export const assetManifestSchema=z.array(z.object({id:key,characterId:key.optional(),locationId:key.optional(),eventId:key.optional(),campaignId:key.optional(),campaignNode:key.optional(),sceneId:z.enum(['active','ended']).optional(),martialArtId:key.optional(),techniqueId:key.optional(),
  type:z.enum(['portrait','character','scene','key_visual','martial_card','location']),path,alt:key,version:key,status:z.enum(['DRAFT','REVIEW','CANON','DEPRECATED']),source:key,creator:key,license:key,rightsRecord:key,
- conditions:z.object({alive:z.boolean().default(true),present:z.boolean().default(true)}).default({alive:true,present:true})
+ conditions:z.object({alive:z.boolean().default(true),present:z.boolean().default(true),affiliation:key.optional(),profession:key.optional()}).default({alive:true,present:true})
 }).strict()).superRefine((all,ctx)=>{
- const fail=()=>ctx.addIssue({code:'custom',message:'에셋 참조/고지 오류'});
+ const fail=()=>ctx.addIssue({code:'custom',message:'에셋 유형/참조/고지 오류'});
  if(new Set(all.map(a=>a.id)).size!==all.length)fail();
- for(const a of all)if(!a.locationId&&!a.characterId&&!a.eventId&&!a.martialArtId||a.characterId&&!personIds.has(a.characterId)||a.locationId&&!content.hubs.some(h=>h.id===a.locationId)||a.eventId&&!allEncounters().some(t=>t.id===a.eventId)||a.martialArtId&&!content.martial.some(m=>m.id===a.martialArtId)||a.techniqueId&&!martialCatalogue.some(m=>m.id===a.martialArtId&&m.techniques.some(t=>t.id===a.techniqueId)))fail();
+ for(const a of all){
+  if(a.characterId&&!personIds.has(a.characterId)||a.locationId&&!content.hubs.some(h=>h.id===a.locationId)||a.eventId&&!eventIds.has(a.eventId)||a.campaignId&&a.campaignId!==campaignContent.id||a.campaignNode&&(!campaignContent.nodes.some(n=>n.id===a.campaignNode)||a.eventId!==campaignContent.id)||a.martialArtId&&!content.martial.some(m=>m.id===a.martialArtId)||a.techniqueId&&!martialCatalogue.some(m=>m.id===a.martialArtId&&m.techniques.some(t=>t.id===a.techniqueId)))fail();
+  if(['portrait','character'].includes(a.type)&&(!a.characterId||a.eventId||a.campaignId||a.campaignNode||a.sceneId||a.martialArtId||a.techniqueId))fail();
+  if(a.type==='location'&&(!a.locationId||a.characterId||a.eventId||a.campaignId||a.campaignNode||a.sceneId||a.martialArtId||a.techniqueId))fail();
+  if(a.type==='scene'&&(!a.eventId||a.campaignId||a.martialArtId||a.techniqueId))fail();
+  if(a.type==='key_visual'&&(!a.campaignId||a.eventId||a.campaignNode||a.martialArtId||a.techniqueId))fail();
+  if(a.type==='martial_card'&&(!a.martialArtId||a.eventId||a.campaignId||a.campaignNode||a.sceneId))fail();
+ }
 });
 export const assets=assetManifestSchema.parse(raw);
-/** Presentation only: artwork cannot grant knowledge or create a past event. */
-export function sceneArtwork(s:State,sceneId:string,manifest=assets){
+type Asset=typeof assets[number];
+const known=(s:State,id?:string)=>!!id&&s.claims.some(c=>c.factId===id);
+const person=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
+function fits(s:State,a:Asset,id:string,requirePresent=false){
+ const p=person(s,id);return !!p&&(!a.conditions.alive||p.alive&&p.hp>0)&&(!(requirePresent||a.conditions.present)||p.alive&&p.hp>0&&p.location===s.player.location&&!travelling(s,id))&&(!a.locationId||p.location===a.locationId)&&(!a.conditions.affiliation||p.affiliation===a.conditions.affiliation)&&(!a.conditions.profession||p.profession===a.conditions.profession);
+}
+function find(manifest:Asset[],type:Asset['type'],check:(a:Asset)=>boolean){return manifest.find(a=>a.type===type&&a.status==='CANON'&&check(a))??null}
+export function characterArtwork(s:State,id:string,type:'portrait'|'character',manifest=assets){
+ const p=person(s,id);if(!p?.alive||p.hp<=0)return null;
+ const familiar=id==='player'||p.location===s.player.location&&!travelling(s,id)||!!s.seen[id]||s.facts.some(f=>f.actorIds?.includes(id)&&known(s,f.id));
+ return familiar?find(manifest,type,a=>a.characterId===id&&fits(s,a,id)):null;
+}
+export function locationArtwork(s:State,location=s.player.location,manifest=assets){
+ return s.player.alive&&s.player.location===location?find(manifest,'location',a=>a.locationId===location):null;
+}
+function campaignContext(s:State){
+ const c=s.campaign;if(!c||!s.player.alive||s.player.hp<=0)return null;
+ const ended=['settled','fractured','cancelled'].includes(c.phase);
+ if(ended?!known(s,c.resultFact):!known(s,c.clues.origin))return null;
+ const actors=s.facts.filter(f=>known(s,f.id)&&f.kind.startsWith('campaign_')).flatMap(f=>f.actorIds??[]);
+ return {c,phase:ended?'ended' as const:'active' as const,actors};
+}
+export function campaignArtwork(s:State,manifest=assets){
+ const ctx=campaignContext(s);if(!ctx)return null;
+ return find(manifest,'key_visual',a=>a.campaignId===ctx.c.id&&(!a.locationId||a.locationId===s.player.location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
+}
+/** Asset selection is a pure projection. No picture can grant knowledge or restart an event. */
+export function sceneArtwork(s:State,sceneId:string,manifest=assets,nodeId?:string){
+ if(sceneId==='campaign'){
+  const ctx=campaignContext(s);if(!ctx)return null;
+  return find(manifest,'scene',a=>a.eventId===ctx.c.id&&(!a.campaignNode||a.campaignNode===nodeId)&&(!a.locationId||a.locationId===s.player.location)&&(!a.sceneId||a.sceneId===ctx.phase)&&(!a.characterId||ctx.actors.includes(a.characterId)&&fits(s,a,a.characterId,true)));
+ }
  const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===sceneId);
- if(!i||s.player.location!==i.location||!s.claims.some(c=>c.factId===(i.status==='active'?i.sign:i.result)))return null;
- return manifest.find(a=>a.status==='CANON'&&!a.martialArtId&&!a.techniqueId&&(!a.eventId||a.eventId===i.template)&&(!a.locationId||a.locationId===i.location)&&(!a.sceneId||a.sceneId===(i.status==='active'?'active':'ended'))&&(!a.characterId||Object.values(i.bindings).includes(a.characterId)&&(!a.conditions.alive||s.npcs[a.characterId]?.alive)&&(!a.conditions.present||s.npcs[a.characterId]?.location===s.player.location&&!travelling(s,a.characterId))))??null;
+ if(i){
+  if(s.player.location!==i.location||!known(s,i.status==='active'?i.sign:i.result))return null;
+  if(i.status==='active'&&Object.values(i.bindings).some(id=>{const p=person(s,id);return !p?.alive||p.hp<=0||p.location!==i.location||travelling(s,id)||!!s.autonomy?.schedules[id]?.task}))return null;
+  return find(manifest,'scene',a=>a.eventId===i.template&&(!a.locationId||a.locationId===i.location)&&(!a.sceneId||a.sceneId===(i.status==='active'?'active':'ended'))&&(!a.characterId||Object.values(i.bindings).includes(a.characterId)&&fits(s,a,a.characterId,true)));
+ }
+ const fact=s.facts.find(f=>f.id===sceneId&&known(s,f.id));
+ if(!fact)return null;
+ // Older remote messages have no location field: show them only with an explicit current-location constraint.
+ return find(manifest,'scene',a=>a.eventId===fact.kind&&a.locationId===s.player.location&&!a.sceneId&&(!a.characterId||!!fact.actorIds?.includes(a.characterId)&&fits(s,a,a.characterId,true)));
 }

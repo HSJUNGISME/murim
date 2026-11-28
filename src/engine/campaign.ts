@@ -49,7 +49,7 @@ export function campaignOffer(s:State,id?:string):Offer{
  if(!s.player.alive||s.player.hp<=0||s.activity)q.reason='지금은 장면에 참여할 수 없습니다.';
  else if(choice.kind==='leave')q.reason=c?'':'현재 이어가는 장면이 없습니다.';
  else if(choice.kind==='discover')q.reason=s.player.location!=='chengdu'?'성도의 현장에서 살필 수 있습니다.':c?.clues.origin?'이미 확인한 장부입니다.':!c&&(!campaignHere(s,'han_seok')||!campaignHere(s,'seo_yeon'))?'지금은 현장의 인수 당사자를 확인할 수 없습니다.':'';
- else if(!c||!c.clues.origin)q.reason='먼저 현장의 사정을 확인하세요.';
+ else if(!c||!c.clues.origin&&!(campaignResultKnown(s)&&['review','report','continue'].includes(choice.kind)))q.reason='먼저 현장의 사정을 확인하세요.';
  else if(choice.requestOpen&&s.request!=='open')q.reason='현재 진행 중인 부탁이 아닙니다.';
  else if(choice.knownKind&&!s.claims.some(cl=>s.facts.some(f=>f.id===cl.factId&&f.kind===choice.knownKind)))q.reason='아직 전해 듣지 못한 부탁입니다.';
  else if(choice.requires.some(id=>!c.heard.includes(id)))q.reason='아직 듣지 못한 증언이 있습니다.';
