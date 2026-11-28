@@ -48,7 +48,8 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
   if(emotion.types.some(t=>t==='lover'||t==='spouse')&&(emotion.fear>=10||emotion.resentment>=35))possible.push({action:'social',target:(emotion.types.includes('spouse')?'end_marriage':'separate')+':'+target.id,motive:'survival',base:90});
   if(emotion.fear>=30&&profile.personality.courage<65)continue;
-  if(relationship(s,id,target.id).types.includes('lover')){for(const verb of ['marry','household','family_plan'])possible.push({action:'social',target:verb+':'+target.id,motive:'social',base:30})}
+  if(relationship(s,id,target.id).types.some(t=>t==='lover'||t==='spouse')&&profile.values.includes('가족')&&emotion.affection<10)possible.push({action:'social',target:'company:'+target.id,motive:'social',base:42});
+  if(relationship(s,id,target.id).types.includes('lover')){for(const verb of ['marry','household','family_plan'])possible.push({action:'social',target:verb+':'+target.id,motive:'social',base:profile.values.includes('가족')?42:30})}
   for(const link of s.family.links.filter(l=>l.from===id&&l.to===target.id&&l.kind==='guardian'&&l.knownBy.includes(id)&&l.endedAt===undefined))for(const verb of ['protect','educate'])possible.push({action:'social',target:verb+':'+target.id,motive:'aid',base:verb==='protect'&&target.hp<70?70:32});
   if(known>=30&&profile.shortGoal==='social'&&sharedExperiences(s,id,target.id).length>=2){
    for(const verb of ['company','counsel','friend','mentor'])possible.push({action:'social',target:verb+':'+target.id,motive:verb==='mentor'?'study':'social',base:verb==='company'?25:verb==='counsel'?20:15});
@@ -133,7 +134,7 @@ export function processAutonomy(s:State,exclude?:string,away?:string){
    else{
     s.autonomy.completed[task.action]=(s.autonomy.completed[task.action]??0)+1;
     const fatigue=p.profile!.fatigue;
-    p.profile!.fatigue=Math.max(0,Math.min(100,fatigue+(task.action==='rest'?-55:task.action==='wait'?-25:task.action==='train'||task.action==='work'?24:7)));
+    p.profile!.fatigue=Math.max(0,Math.min(100,fatigue+(task.action==='rest'?-25:task.action==='wait'?-25:task.action==='train'||task.action==='work'?24:7)));
    }
    if(!error&&task.action==='travel'&&p.location===controlled(s).location&&away!==s.playerCharacterId){
     const fact=s.facts.at(-1)!;

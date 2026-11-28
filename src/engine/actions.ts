@@ -106,7 +106,8 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     }
   }else if(def.target==='person'){
     const other=personById(s,target??'');
-    if(!other?.alive||other.hp<=0||other===p||other.location!==p.location||travelling(s,other.id))q.reason='이곳에서 만날 수 없는 상대입니다.';
+    if(activeCombat(s,target??''))q.reason='상대는 실제 공방에 참여 중입니다.';
+    else if(!other?.alive||other.hp<=0||other===p||other.location!==p.location||travelling(s,other.id))q.reason='이곳에서 만날 수 없는 상대입니다.';
     else if(action==='gift'&&!p.herbs)q.reason='건넬 약초 한 묶음이 필요합니다.';
     else if(action==='buy'){q.fee=50;if(other.herbs<1)q.reason='살 수 있는 약초가 없습니다.'}
     else if(action==='spar'&&!Object.keys(p.martial).some(id=>content.martial.some(m=>m.id===id&&m.playable)))q.reason='먼저 무공을 배워야 합니다.';
@@ -234,7 +235,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
     case 'work':p.money+=100;text=narrate('work');break;
-    case 'rest':healInjuries(s,p.id);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
+    case 'rest':healInjuries(s,p.id);if(p.profile)p.profile.fatigue=Math.max(0,p.profile.fatigue-30);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
     case 'explore':p.herbs++;text=narrate('explore');break;
     case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));teaching(s,art!.teacher,p.id,art!.id,s.facts.at(-1)!.id);break;
     case 'train':

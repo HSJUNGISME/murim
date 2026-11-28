@@ -71,3 +71,5 @@ export function sceneArtwork(s:State,sceneId:string,manifest=assets,nodeId?:stri
  // Older remote messages have no location field: show them only with an explicit current-location constraint.
  return find(manifest,'scene',a=>a.eventId===fact.kind&&a.locationId===controlled(s).location&&!a.sceneId&&(!a.characterId||!!fact.actorIds?.includes(a.characterId)&&fits(s,a,a.characterId,true)));
 }
+
+export function martialArtwork(s:State,art:string,techniqueId:string,manifest=assets){if(controlled(s).martial[art]===undefined)return null;return find(manifest,'martial_card',a=>a.martialArtId===art&&(!a.techniqueId||a.techniqueId===techniqueId))}

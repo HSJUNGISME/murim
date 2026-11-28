@@ -64,13 +64,14 @@ function PersonalGoals({v,act}:{v:View;act:Act}){
  <div className="topic-options">{g.choices.map(q=><Action key={q.target} q={q} act={act}/>)}</div>
  {g.records.slice(-3).map(r=><p key={r.id}>{r.label} · {r.status==='completed'?'이룸':'내려놓음'} · {dateText(r.at)}</p>)}</details>
 }
+function Loadout({v,act}:{v:View;act:Act}){const m=v.martial;return <details className="loadout"><summary>무학편성 · 활성 초식 {m.loadout.cards.length}/10</summary><Action q={m.auto} act={act}/><p>주심법의 호흡, 보법 뒤의 권로, 지킨 뒤의 반격을 비교하세요. 기본행동은 별도로 사용할 수 있습니다.</p>{m.slots.map(slot=><section key={slot.id}><h3>{slot.label}</h3><div className="action-grid">{slot.choices.map(c=><Action q={c.offer} act={act} key={c.id} label={c.name+' 편성'}/>)}</div></section>)}<h3>해금한 초식</h3><div className="technique-hand">{m.cards.map(t=><div key={t.id}><Artwork art={t.artwork}/><Action q={t.offer} act={act} label={(t.selected?'편성 해제 · ':'편성 · ')+t.name}/><small>{t.description} · 내공 {t.cost}</small></div>)}</div></details>}
 function Arts({v,act}:{v:View;act:Act}){
  const [id,select]=useState<string>(),[days,setDays]=useState(7);
  const m=v.arts.find(x=>x.id===id);const known=v.arts.filter(x=>x.days!==undefined);
  const unlearned=v.arts.filter(x=>x.days===undefined&&x.playable),catalogue=v.arts.filter(x=>x.days===undefined&&!x.playable);
  const detailPanel=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{if(id){detailPanel.current?.focus({preventScroll:true});detailPanel.current?.scrollIntoView({block:'start'})}},[id]);
- return <><h1>무공</h1><div className="summary-line"><strong>{rank(v.player.realm)}</strong><span>내공 {v.player.qi} / {v.player.maxQi}</span></div>
+ return <><h1>무공</h1><Loadout v={v} act={act}/><div className="summary-line"><strong>{rank(v.player.realm)}</strong><span>내공 {v.player.qi} / {v.player.maxQi}</span></div>
  {m&&<section ref={detailPanel} className="sheet-detail" tabIndex={-1}><h2>{m.name}</h2><p>{m.description}</p><p>{m.catalogue.principle}</p><p className="quiet">{m.catalogue.limits}</p><Facts values={[[ '계열',m.kind],['전수자',m.teacherName],['등급',m.catalogue.grade],['습득 조건',m.catalogue.requirements],['누적 수련',m.days===undefined?'미습득':m.days+'일']]}/>
  <p>숙련 · {m.mastery}</p>{m.techniques.map(t=><p key={t.id}>{t.name} · {t.unlocked?'해금':'수련 '+t.unlock+'일 필요'} · 내공 {t.cost}<br/>{t.description}</p>)}{m.days===undefined?m.playable?<Action q={m.lesson} label={m.name+' 배우기'} act={act}/>:<p className="quiet">설정 등록 · 전수/운용 미개방</p>:<><label className="inline-label">수련 기간<select value={days} onChange={e=>setDays(+e.target.value)}>{[1,7,30,90].map(n=><option key={n} value={n}>{n}일</option>)}</select></label><Action q={m.training.find(q=>q.minutes===DAY*days)!} amount={days} act={act}/></>}</section>}
  {[{label:'습득한 무공',rows:known},{label:'전수 목록',rows:unlearned}].map(g=><section key={g.label}><h2>{g.label}</h2>

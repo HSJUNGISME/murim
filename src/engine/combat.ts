@@ -54,7 +54,7 @@ export function boutOffer(s:State,actor:string,target?:string):Offer{const [mode
  return q;
 }
 export function beginCombat(s:State,cmd:Command){const actor=cmd.actorId??s.playerCharacterId,q=boutOffer(s,actor,cmd.target);if(q.reason)return q.reason;const [mode,id,cause]=cmd.target!.split(':'),p=characterById(s,actor)!;
- for(const who of [actor,id])if(!s.wuxue.loadouts[who])s.wuxue.loadouts[who]=autoLoadout(s,who);
+ for(const who of [actor,id])if(who!==s.playerCharacterId||!s.wuxue.loadouts[who])s.wuxue.loadouts[who]=autoLoadout(s,who);
  const c:Combat={id:'combat-'+s.nextId++,actors:[actor,id],mode:mode as Combat['mode'],location:p.location,at:s.now,deadline:s.now+60,round:1,distance:1,postures:Object.fromEntries([actor,id].map(id=>[id,{stance:'steady' as const,pressure:0,previous:'',observed:[],streak:0}])),committed:{},status:'active',exchanges:[],...(cause?{cause}:{} )};s.wuxue.combats.push(c);commitNPC(s,c);observeMartial(s,[actor,id],{kind:'combat_start',text:p.name+'과 '+characterById(s,id)!.name+'이 '+(mode==='debate'?'무학의 원리를 논하기로 했다.':mode==='spar'?'끝낼 뜻을 존중하며 겨루기로 했다.':'물러설 길을 확인하며 맞섰다.'),actorIds:[actor,id],...(cause?{causeIds:[cause]}:{})});return '';
 }
 function endCombat(s:State,c:Combat,result:NonNullable<Combat['result']>,winner?:string){if(c.status!=='active')return;c.status=result==='invalid'?'cancelled':'ended';c.result=result;c.winner=winner;c.endedAt=s.now;
@@ -76,11 +76,11 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
   const outcome=checked?classify(die!+p.insight+mod+realm-(11+n.insight+(['attack','counter','argue'].includes(t.intent)?defense.guard:0))):'success';outcomes[id]=outcome;
   const success=['critical_success','success'].includes(outcome),partial=outcome==='partial';
   if(['attack','counter','argue'].includes(t.intent)){
-   const force=success?t.power+(outcome==='critical_success'?2:0):partial?Math.max(1,Math.floor(t.power/2)):0;
+   const force=t.intent==='counter'&&!['attack','counter'].includes(defense.intent)?0:success?t.power+(outcome==='critical_success'?2:0):partial?Math.max(1,Math.floor(t.power/2)):0;
    if(c.mode==='debate')against.pressure+=force;else{damage[other]+=force;if(outcome==='critical_failure')damage[id]+=2}
   }
   if(t.recover){p.qi=Math.min(p.maxQi,p.qi+t.recover);if(p.profile)p.profile.fatigue=Math.min(100,p.profile.fatigue+8)}
-  movement+=t.move;if(t.intent==='observe'&&!post.observed.includes('attack'))post.observed.push('attack');
+  movement+=t.move;if(t.intent==='observe'&&!post.observed.includes('stance'))post.observed.push('stance');
   if(['attack','counter'].includes(defense.intent)&&!post.observed.includes('attack'))post.observed.push('attack');
   if(t.art!=='basic')experience(s,id,t.art,outcome==='critical_success');
  }
@@ -88,7 +88,7 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
  c.distance=Math.max(0,Math.min(2,c.distance+movement));
  const text=c.round+'합 · '+c.actors.map(id=>characterById(s,id)!.name+'의 '+technique(s,choices[id])!.name+' — '+names[outcomes[id]]).join(' / ')+'\n'+(c.distance===0?'두 사람의 간격이 붙었다.':c.distance===1?'한 걸음 사이에서 다시 중심을 잡는다.':'두 걸음의 간격이 열렸다.');
  const f=observeMartial(s,c.actors,{kind:'combat_exchange',text,actorIds:[...c.actors]});c.exchanges.push({at:s.now,number:c.round,choices,outcomes,dice,publicModifiers:mods,text,factId:f.id});c.round++;
- if(c.mode==='lethal')for(const id of c.actors)if(damage[id]>=6)s.wuxue.injuries.push({id:'injury-'+s.nextId++,person:id,kind:damage[id]>=8?'internal':'trauma',severity:damage[id]>=8?2:1,at:s.now,until:s.now+(damage[id]>=8?7:3)*1440,source:f.id,treated:false});
+ if(c.mode==='lethal')for(const id of c.actors)if(damage[id]>=6){const kind=damage[id]>=8?'internal':'trauma',old=s.wuxue.injuries.find(i=>i.person===id&&i.kind===kind&&i.until>s.now);if(old){old.severity=Math.min(3,old.severity+1);old.until=Math.max(old.until,s.now+7*1440)}else s.wuxue.injuries.push({id:'injury-'+s.nextId++,person:id,kind:damage[id]>=8?'internal':'trauma',severity:damage[id]>=8?2:1,at:s.now,until:s.now+(damage[id]>=8?7:3)*1440,source:f.id,treated:false});}
  const dead=c.actors.filter(id=>!characterById(s,id)!.alive),yielded=c.actors.find(id=>technique(s,choices[id])!.intent==='yield'),left=c.actors.find(id=>technique(s,choices[id])!.intent==='leave'&&['success','critical_success'].includes(outcomes[id])),negotiator=c.actors.find(id=>technique(s,choices[id])!.intent==='negotiate'&&['success','critical_success'].includes(outcomes[id]));
  if(dead.length)endCombat(s,c,dead.length===2?'draw':'win',dead.length===1?c.actors.find(id=>id!==dead[0]):undefined);
  else if(yielded)endCombat(s,c,'yield',c.actors.find(id=>id!==yielded));
@@ -99,3 +99,6 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
  return '';
 }
 export function selectCombat(s:State){const c=activeCombat(s,s.playerCharacterId)??[...s.wuxue.combats].reverse().find(c=>c.actors.includes(s.playerCharacterId));if(!c)return null;const id=s.playerCharacterId,other=c.actors.find(a=>a!==id)!,p=characterById(s,other)!;return {id:c.id,active:c.status==='active',mode:({debate:'논검',spar:'비무',lethal:'생사결'})[c.mode],round:c.round,distance:['맞붙은 거리','한 걸음','두 걸음'][c.distance],stance:({steady:'중심을 세움',open:'자세가 열림',guarded:'몸을 지킴'})[c.postures[id].stance],opponent:p.name,sign:p.hp<30?'호흡이 거칠고 몸이 흔들린다.':c.postures[other].stance==='guarded'?'몸을 낮추고 중심을 지키는 모습이다.':'호흡과 발의 움직임을 살핀다.',history:c.exchanges.slice(-4).map(e=>({text:e.text,die:e.dice[id],modifier:e.publicModifiers[id],outcome:names[e.outcomes[id]]})),result:c.factId?(id==='player'?s.claims:s.lives[id]?.claims??[]).find(f=>f.factId===c.factId)?.text:undefined,options:c.status==='active'?combatOptions(s,c,id).map(({t})=>({...combatOffer(s,id,t.id),id:t.id,art:t.art,cost:t.cost})):[]}}
+
+export function nextCombat(s:State){return Math.min(Infinity,...s.wuxue.combats.filter(c=>c.status==='active').map(c=>c.actors.includes(s.playerCharacterId)?c.deadline:Math.min(c.deadline,(c.exchanges.at(-1)?.at??c.at)+1)))}
+export function processNPCCombats(s:State){for(const c of s.wuxue.combats)if(c.status==='active'&&!c.actors.includes(s.playerCharacterId)&&(c.exchanges.at(-1)?.at??c.at)<s.now){const id=c.actors[0];const error=resolveExchange(s,{id:c.id+'-'+c.round,expectedRevision:s.revision,actorId:id,action:'exchange',target:c.committed[id]});if(error)endCombat(s,c,'invalid')}}

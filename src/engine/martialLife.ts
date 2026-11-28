@@ -38,6 +38,6 @@ export function performLifeMartial(s:State,cmd:Command,prepaid=0){const actor=cm
  if(op==='permission'){const f=observeMartial(s,[actor,n!.id],{kind:'martial_permission',text:n!.name+'은 '+p.name+'에게 배운 무학을 책임 있게 전할 허락을 주었다.',actorIds:[actor,n!.id]});s.wuxue.teachings.push({id:'license-'+s.nextId++,teacher:n!.id,student:actor,art:id,cards:[],at:s.now,factId:f.id,allowTeaching:true})}
  if(op==='reflect'){experience(s,actor,id,true);s.wuxue.research[actor+'>'+id]=s.now;observeMartial(s,[actor],{kind:'martial_insight',text:p.name+'은 실제 '+artName(s,id)+' 공방의 흐트러진 호흡과 보폭을 되짚었다.',actorIds:[actor]})}
  if(op==='observe'){p.martial.fist=0;observeMartial(s,[actor],{kind:'martial_observation',text:p.name+'은 두 번의 실제 관측을 비교하고 평산권의 기초를 재구성했다. 정식 사승이 성립한 것은 아니다.',actorIds:[actor]})}
- if(op==='treat'){p.herbs--;n!.money+=q.fee;healInjuries(s,n!.id,true);n!.hp=Math.min(100,n!.hp+10);observeMartial(s,[actor,n!.id],{kind:'care',text:p.name+'은 '+n!.name+'의 실제 부상을 살피고 치료했다.',actorIds:actor===n!.id?[actor]:[actor,n!.id]})}
+ if(op==='treat'){p.herbs--;healInjuries(s,n!.id,true);n!.hp=Math.min(100,n!.hp+10);observeMartial(s,[actor,n!.id],{kind:'care',text:p.name+'은 '+n!.name+'의 실제 부상을 살피고 치료했다.',actorIds:actor===n!.id?[actor]:[actor,n!.id]})}
  return '';
 }

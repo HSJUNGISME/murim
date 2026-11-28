@@ -15,6 +15,7 @@ export function injuryPenalty(s:State,id:string){return s.wuxue.injuries.filter(
 export function equipped(s:State,id:string){return s.wuxue.loadouts[id]??defaultLoadout()}
 export function equipError(s:State,id:string,l:Loadout){const p=characterById(s,id);if(!p)return '인물이 없습니다.';const arts=[l.foundation,l.main,...l.aux,l.movement,...l.special].filter((v):v is string=>!!v);
  if(new Set(arts).size!==arts.length||new Set(l.cards).size!==l.cards.length||arts.some(a=>p.martial[a]===undefined))return '중복 또는 미습득 무학입니다.';
+ if(l.special.some(a=>!['암기','독','특수'].includes(artKind(s,a))))return '현재 특수무학 운용은 미개방입니다.';
  if(l.foundation&&artKind(s,l.foundation)!=='심법'||l.movement&&!['경공','신법'].includes(artKind(s,l.movement))||[l.main,...l.aux].some(a=>a&&['심법','경공','신법'].includes(artKind(s,a))))return '편성 자리와 무공 계열이 맞지 않습니다.';
  if(l.cards.some(id=>!unlocked(s,p.id).some(t=>t.id===id&&arts.includes(t.art))))return '편성한 무공의 해금 초식만 고를 수 있습니다.';return '';
 }
@@ -29,12 +30,13 @@ export function teaching(s:State,teacher:string,student:string,art:string,factId
 export function martialOffer(s:State,actor:string,target?:string):Offer{
  const [op,id,extra]=target?.split(':')??[],p=characterById(s,actor),q:Offer={action:'martial',target,label:'무학',minutes:0,fee:0,reason:'',detail:''};
  if(!p?.alive||activeCombat(s,actor)||travelling(s,actor)||s.autonomy?.schedules[actor]?.task){q.reason='진행 중인 공방이나 일정부터 마쳐야 합니다.';return q}
- if(op==='slot'){
+ if(op==='auto'){q.label='익힌 무학으로 자동 편성한다';}
+ else if(op==='slot'){
   q.label='편성을 바꾼다';const l=structuredClone(equipped(s,actor));if(['foundation','main','movement'].includes(id))l[id as 'main']=extra==='none'?null:extra;else if(id==='aux'||id==='special'){const a=l[id];if(a.includes(extra))a.splice(a.indexOf(extra),1);else a.push(extra);if(a.length>(id==='aux'?2:2))q.reason='보조 편성은 두 무공까지입니다.'}else q.reason='편성 자리가 없습니다.';q.reason||=equipError(s,actor,l);
  }else if(op==='card'){q.label='활성 초식을 바꾼다';const l=structuredClone(equipped(s,actor));l.cards=l.cards.includes(id)?l.cards.filter(t=>t!==id):[...l.cards,id];if(l.cards.length>10)q.reason='활성 초식은10개까지입니다.';q.reason||=equipError(s,actor,l);
  }else q.reason='알 수 없는 무학 명령입니다.';return q;
 }
-export function performMartial(s:State,cmd:Command){const actor=cmd.actorId??s.playerCharacterId,q=martialOffer(s,actor,cmd.target);if(q.reason)return q.reason;const [op,id,extra]=cmd.target!.split(':'),l=s.wuxue.loadouts[actor]??=defaultLoadout();if(op==='card')l.cards=l.cards.includes(id)?l.cards.filter(x=>x!==id):[...l.cards,id];else if(['foundation','main','movement'].includes(id)){l[id as 'main']=extra==='none'?null:extra;l.cards=l.cards.filter(x=>!equipError(s,actor,{...l,cards:[x]}))}else{const list=l[id as 'aux'];if(list.includes(extra))list.splice(list.indexOf(extra),1);else list.push(extra);l.cards=l.cards.filter(x=>!equipError(s,actor,{...l,cards:[x]}))}return ''}
+export function performMartial(s:State,cmd:Command){const actor=cmd.actorId??s.playerCharacterId,q=martialOffer(s,actor,cmd.target);if(q.reason)return q.reason;const [op,id,extra]=cmd.target!.split(':');if(op==='auto'){s.wuxue.loadouts[actor]=autoLoadout(s,actor);return ''}const l=s.wuxue.loadouts[actor]??=defaultLoadout();if(op==='card')l.cards=l.cards.includes(id)?l.cards.filter(x=>x!==id):[...l.cards,id];else if(['foundation','main','movement'].includes(id)){l[id as 'main']=extra==='none'?null:extra;l.cards=l.cards.filter(x=>!equipError(s,actor,{...l,cards:[x]}))}else{const list=l[id as 'aux'];if(list.includes(extra))list.splice(list.indexOf(extra),1);else list.push(extra);l.cards=l.cards.filter(x=>!equipError(s,actor,{...l,cards:[x]}))}return ''}
 export function healInjuries(s:State,id:string,treatment=false){for(const i of s.wuxue.injuries)if(i.person===id&&i.until>s.now){if(treatment){i.until=Math.max(s.now,i.until-3*1440);i.treated=true}else i.until=Math.max(s.now,i.until-1440)}}
 export function martialError(s:State){const people=new Set(allCharacters(s).map(p=>p.id)),facts=new Map(s.facts.map(f=>[f.id,f])),all=allTechniques(s),arts=new Set([...content.martial.map(m=>m.id),...s.wuxue.creations.map(c=>c.id)]);
  if(Object.entries(s.wuxue.loadouts).some(([id,l])=>!people.has(id)||!!equipError(s,id,l))||Object.entries(s.wuxue.experience).some(([id,es])=>!people.has(id)||Object.keys(es).some(a=>!arts.has(a))))return '무학 편성/경험 참조 오류';
