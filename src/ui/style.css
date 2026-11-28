@@ -33,3 +33,5 @@ button{border:1px solid var(--line);border-radius:0;background:transparent;color
 @media(max-width:800px){.scene-artwork img,.location-artwork img,.key_visual-artwork img{max-height:260px}.character-artwork{max-width:220px}.portrait-artwork{flex-basis:36px;width:36px;height:36px}}
 
 .technique-hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.technique-hand .action-row{min-width:0;border:1px solid var(--line,#41463e);padding:16px;text-align:left}.martial-combat .exchange-result{border-left:2px solid #b8a16b;padding-left:16px;white-space:pre-line}.martial-combat>p{line-height:1.8}@media(max-width:600px){.technique-hand{grid-template-columns:minmax(0,1fr)}}
+
+.martial_card-artwork{margin:0 0 8px;max-height:240px}.martial_card-artwork img{width:100%;max-height:240px;object-fit:contain}

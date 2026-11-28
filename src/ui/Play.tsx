@@ -10,7 +10,7 @@ export type Tab='현재'|'인물'|'무공'|'인연'|'천하'|'기록'|'저장';
 const tabs:Tab[]=['현재','인물','무공','인연','천하','기록','저장'];
 const groups=['교류','생활','사연'] as const;
 type Group=typeof groups[number];
-const rank=(n:number)=>['범인','삼류','이류'][n]??'무인';
+const rank=(n:number)=>['범인','삼류','이류','일류','절정','초절정','화경','현경','생사경'][n]??'무인';
 const money=(n:number)=>String(n/100)+'량';
 const moment=(n:number)=>dateText(n)+' '+Math.floor(n%DAY/60)+'시 '+n%60+'분';
 const duration=(n:number)=>n===0?'시간 소모 없음':n%DAY===0?n/DAY+'일':n%60===0?n/60+'시간':n+'분';
@@ -56,7 +56,7 @@ function DialogueScene({v,act}:{v:View;act:Act}){
  {d.opportunities.length>0&&<section><h3>이야기에서 이어지는 행동</h3>{d.opportunities.map((q,i)=><Action key={i} q={q} act={act}/>)}</section>}
  {d.history.length>0&&<details><summary>이전 대화의 기억</summary>{d.history.map((text,i)=><p key={i}>{text}</p>)}</details>}</section>
 }
-function CombatScene({v,act}:{v:View;act:Act}){const c=v.combat;if(!c)return null;return <section className="martial-combat" aria-label="무학공방"><div className="meta">{c.mode} · {c.active?c.round+'합':'종료'}</div><h1>{c.opponent}과의 공방</h1><p>{c.distance} · {c.stance}</p><p>{c.sign}</p><p>체력 {v.player.hp} / 100 · 내공 {v.player.qi} / {v.player.maxQi}</p>{c.history.map((h,i)=><p className="exchange-result" key={i}>{h.text}<br/>{h.die!==undefined&&<small>D20 {h.die} · 내 공개 보정 {h.modifier} · {h.outcome}</small>}</p>)}{c.result&&<p>{c.result}</p>}<div className="technique-hand">{c.options.map(q=><Action q={q} act={act} key={q.id}/>)}</div></section>}
+function CombatScene({v,act}:{v:View;act:Act}){const c=v.combat;if(!c)return null;return <section className="martial-combat" aria-label="무학공방"><div className="meta">{c.mode} · {c.active?c.round+'합':'종료'}</div><h1>{c.opponent}과의 공방</h1><p>{c.distance} · {c.stance}</p><p>{c.sign}</p><p>체력 {v.player.hp} / 100 · 내공 {v.player.qi} / {v.player.maxQi}</p>{c.history.map((h,i)=><p className="exchange-result" key={i}>{h.text}<br/>{h.die!==undefined&&<small>D20 {h.die} · 내 공개 보정 {h.modifier} · {h.outcome}</small>}</p>)}{c.result&&<p>{c.result}</p>}<div className="technique-hand">{[...c.options.filter(q=>q.art!=='basic'),...c.options.filter(q=>q.art==='basic'&&!['논검에서 다룰 원리입니다.','논검에서는 몸을 공격하지 않습니다.'].includes(q.reason))].map(q=><div key={q.id}><Artwork art={v.martial.cards.find(t=>t.id===q.id)?.artwork??null} variant="martial_card"/><Action q={q} act={act}/></div>)}</div></section>}
 function PersonalGoals({v,act}:{v:View;act:Act}){
  const g=v.goals,last=g.records.at(-1);return <details className="personal-goals"><summary>{g.active?'나의 목표 · '+g.active.label:last?.status==='completed'?'이룬 목표 · '+last.label:'나의 목표 · 정하지 않음'}</summary>
  {g.active&&<><p>{g.active.detail}</p><p>{g.active.id==='wealth'?money(g.active.progress)+' / '+money(g.active.target):g.active.progress+' / '+g.active.target}</p><Action q={g.abandon} act={act}/></>}
@@ -64,9 +64,9 @@ function PersonalGoals({v,act}:{v:View;act:Act}){
  <div className="topic-options">{g.choices.map(q=><Action key={q.target} q={q} act={act}/>)}</div>
  {g.records.slice(-3).map(r=><p key={r.id}>{r.label} · {r.status==='completed'?'이룸':'내려놓음'} · {dateText(r.at)}</p>)}</details>
 }
-function Loadout({v,act}:{v:View;act:Act}){const m=v.martial;return <details className="loadout"><summary>무학편성 · 활성 초식 {m.loadout.cards.length}/10</summary><Action q={m.auto} act={act}/><p>주심법의 호흡, 보법 뒤의 권로, 지킨 뒤의 반격을 비교하세요. 기본행동은 별도로 사용할 수 있습니다.</p>{m.slots.map(slot=><section key={slot.id}><h3>{slot.label}</h3><div className="action-grid">{slot.choices.map(c=><Action q={c.offer} act={act} key={c.id} label={c.name+' 편성'}/>)}</div></section>)}<h3>해금한 초식</h3><div className="technique-hand">{m.cards.map(t=><div key={t.id}><Artwork art={t.artwork}/><Action q={t.offer} act={act} label={(t.selected?'편성 해제 · ':'편성 · ')+t.name}/><small>{t.description} · 내공 {t.cost}</small></div>)}</div></details>}
+function Loadout({v,act}:{v:View;act:Act}){const m=v.martial;return <details className="loadout"><summary>무학편성 · 활성 초식 {m.loadout.cards.length}/10</summary><Action q={m.auto} act={act}/><p>주심법의 호흡, 보법 뒤의 권로, 지킨 뒤의 반격을 비교하세요. 기본행동은 별도로 사용할 수 있습니다.</p>{m.slots.map(slot=><section key={slot.id}><h3>{slot.label}</h3><div className="action-grid">{slot.choices.map(c=><Action q={c.offer} act={act} key={c.id} label={c.name+' 편성'}/>)}</div></section>)}<h3>해금한 초식</h3><div className="technique-hand">{m.cards.map(t=><div key={t.id}><Artwork art={t.artwork} variant="martial_card"/><Action q={t.offer} act={act} label={(t.selected?'편성 해제 · ':'편성 · ')+t.name}/><small>{t.description} · 내공 {t.cost} · 운용 {t.uses}회</small></div>)}</div></details>}
 function Arts({v,act}:{v:View;act:Act}){
- const [id,select]=useState<string>(),[days,setDays]=useState(7);
+ const [id,select]=useState<string>(),[days,setDays]=useState(7),[artName,setArtName]=useState('');
  const m=v.arts.find(x=>x.id===id);const known=v.arts.filter(x=>x.days!==undefined);
  const unlearned=v.arts.filter(x=>x.days===undefined&&x.playable),catalogue=v.arts.filter(x=>x.days===undefined&&!x.playable);
  const detailPanel=useRef<HTMLElement>(null);
@@ -78,6 +78,8 @@ function Arts({v,act}:{v:View;act:Act}){
  {g.rows.length?g.rows.map(a=><button key={a.id} className="pick-line" aria-pressed={m?.id===a.id} onClick={()=>select(a.id)}><b>{a.name}</b><small>{a.kind} · {a.days===undefined?(a.lesson.reason||'지금 배울 수 있음'):'수련 '+a.days+'일'}</small><i>→</i></button>):<p className="quiet">아직 습득한 무공이 없습니다. 아래에서 전수자를 확인하세요.</p>}</section>)}
 
  <details className="martial-catalogue"><summary>설정 무공 도감 · {catalogue.length}종</summary><p className="quiet">설정만 등록되어 전수와 운용은 미개방입니다.</p>{catalogue.map(a=><button key={a.id} className="pick-line" onClick={()=>select(a.id)}><b>{a.name}</b><small>{a.kind}</small></button>)}</details>
+ <section><h2>무학 연구와 전승</h2><p>실제 수련·공방 경험과 재전수 권한을 확인합니다. 새로운 무학은 이름만으로 익혀지지 않습니다.</p>{v.martial.activities.map(q=><Action q={q} act={act} key={q.target}/>)}{v.martial.teachings.map(t=><p key={t.id}>{t.teacher} → {t.student} · {t.name} · {dateText(t.at)}{t.allowTeaching?' · 재전수 허락':''}</p>)}</section>
+ <section><h2>독자 무학</h2><label>무학명<input value={artName} maxLength={20} onChange={e=>setArtName(e.target.value)} placeholder="이름은 효과를 바꾸지 않습니다"/></label>{v.martial.research.length?v.martial.research.map(q=><Action q={{...q,target:q.target+':'+artName}} act={act} key={q.target}/>):<p>서로 다른 두 무공을21일 이상 수련한 뒤 실제 초식 운용과 이해를 쌓을 수 있습니다.</p>}{v.martial.created.map(c=><details key={c.id}><summary>{c.name} · 창안자 {c.creatorName}</summary><p>{c.days}일 수련 · {c.baseNames.join(' / ')}</p>{c.cards.map(t=><p key={t.id}>{t.name} · {t.description}</p>)}<Action q={c.training.find(q=>q.minutes===7*DAY)!} amount={7} act={act} label={c.name+'7일 수련'}/></details>)}</section>
  <section><h2>경지 돌파</h2><p>{v.breakthrough.detail}</p><button disabled={!v.player.alive||!v.breakthrough.ready||!!v.activity} onClick={()=>act('breakthrough')}>경지 돌파 시도 · 1일</button></section>
  <button className="simple" onClick={()=>act('settings')} disabled={!!v.activity}>중요 연락에서 수련 중단 · {v.stopOnNews?'켜짐':'꺼짐'}</button></>
 }
@@ -125,7 +127,7 @@ export function Play({v,act,save}:{v:View;act:Act;save:ReactNode}){
  <div className={'layout'+(v.activity||v.requestKnown?' focused':'')}><aside className="sidebar"><Profile view={v}/><Navigation tab={tab} go={go}/></aside>
  <main className="reader" ref={panel} tabIndex={-1}><div className="breadcrumb">사천 <span>/</span> {place.name} <span>/</span> {tab==='현재'?'현재 장면':tab}</div>
  {tab==='현재'&&<><div className="scene-heading"><h1>{v.dialogue?'대화 · '+v.dialogue.speaker:v.gm?.focused?v.gm.title:heading}</h1><small>{moment(v.now)}</small></div>
- {!v.dialogue&&<div className="scene" aria-live="polite">{prior&&<details className="previous"><summary>앞선 장면</summary><p>{prior.text}</p></details>}
+ {!v.dialogue&&!v.combat?.active&&<div className="scene" aria-live="polite">{prior&&<details className="previous"><summary>앞선 장면</summary><p>{prior.text}</p></details>}
  {v.lastResult.split(/\n+/).filter(Boolean).map((line,i)=><p className={line.startsWith('“')?'dialogue':''} key={i}>{line}</p>)}</div>}
  {v.newsSummary.length>0&&<details className="training-news"><summary>수련 중 직접 알게 된 소식</summary>{v.newsSummary.map((text,i)=><p key={i}>{text}</p>)}</details>}
  {(!v.activity?v.appeals:[]).map(r=><section className="request" key={r.id}><h2>{r.name}의 부탁</h2><p>약초 한 묶음을 부탁받았다. {dateText(r.deadline)}까지 답할 수 있다.</p><div className="action-grid"><Action q={r.give} act={act}/><Action q={r.decline} act={act}/></div></section>)}

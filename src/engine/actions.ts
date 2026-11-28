@@ -6,7 +6,7 @@ import {socialOffer,performSocial} from './social';
 import {characterById} from './people';
 import {ageRestriction} from './lifecycle';
 import {sceneControlOffer,performSceneControl} from './gameMaster';
-import {encounterOffer,performEncounter} from './encounters';
+import {encounterOffer,performEncounter,encounterCombatOffer,openEncounterCombat} from './encounters';
 import {goalOffer,performGoal} from './goals';
 import {dialogueOffer,performDialogue,openDialogue} from './dialogue';
 import {campaignOffer,performCampaign,observeCampaignDialogue} from './campaign';
@@ -38,7 +38,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
+export const definitions:Record<string,Definition>={encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -90,6 +90,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(actorId!==s.playerCharacterId)q.reason='플레이어가 받은 사건입니다.';
     else if(s.playerCharacterId!=='player'&&['trial','care','help','decline','ask_help'].includes(action))q.reason='이전 인물의 사연입니다.';
     else if(action==='scene')return sceneControlOffer(s,target);
+    else if(action==='encounter_bout')return encounterCombatOffer(s,target);
     else if(action==='encounter')return encounterOffer(s,target);
     else if(action==='goal')return goalOffer(s,target);
     else if(action==='dialogue')return dialogueOffer(s,target);
@@ -206,7 +207,8 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
-  if(q.action==='wuxia'){const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
+  if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive)return '';return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
+  if(q.action==='encounter_bout')return openEncounterCombat(s,cmd);
   if(q.action==='bout')return beginCombat(s,cmd);
   if(q.action==='martial')return performMartial(s,cmd);
   if(q.action==='exchange'){const error=resolveExchange(s,cmd);if(!error)finish(1);return error}

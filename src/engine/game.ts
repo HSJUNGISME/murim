@@ -1,5 +1,6 @@
-import {allTechniques} from './martialContent';
-import {lifeMartialOffer} from './martialLife';
+import {creationChoices} from './martialCreation';
+import {allTechniques,artName} from './martialContent';
+import {lifeMartialOffer,martialActivityMinutes,martialActivityFee} from './martialLife';
 import {initialMartial,martialStateSchema} from './martialSchema';
 import {initializeMartial,martialError,selectMartial,teaching,mastery,unlocked} from './martial';
 import {selectCombat,reconcileCombats} from './combat';
@@ -20,7 +21,7 @@ import {martialArtwork,sceneArtwork,characterArtwork,locationArtwork,campaignArt
 import {visibleMemories} from './knowledge';
 import {publicText} from './publicText';
 import {goalsSchema,initialGoals,processGoals,selectGoals} from './goals';
-import {observeEncounters,processEncounters,encounterOpportunities} from './encounters';
+import {observeEncounters,processEncounters,encounterOpportunities,settleEncounterCombats} from './encounters';
 import {allEncounters} from './encounterContent';
 import {dialogueSchema,initialDialogue} from './dialogueSchema';
 import {allDialogueTopics as dialogueTopics} from './dialogueContent';
@@ -84,6 +85,7 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
  s.facts.some(f=>f.actorIds?.some(id=>!people.has(id))||f.causeIds?.some(id=>!facts.has(id)||facts.get(id)!.at>f.at)))error();
  const es=s.eventSystem.encounters;
  const sceneInstances=[...es.instances,...es.episodes];
+ if(s.wuxue.combats.some(c=>c.scene&&!sceneInstances.some(i=>i.id===c.scene!.instance&&allEncounters().some(t=>t.id===i.template&&t.steps.some(st=>st.id===c.scene!.step&&['spar','attack'].includes(st.kind))))))error();
  if(new Set(es.retired).size!==es.retired.length||es.retired.some(id=>!allEncounters().some(t=>t.id===id&&t.worldAt)||sceneInstances.some(i=>i.template===id)))error();
  if(new Set(es.dismissed).size!==es.dismissed.length||[...es.dismissed,...Object.keys(es.deferred)].some(id=>![s,...Object.values(s.lives)].some(l=>l.claims.some(c=>c.factId===id)))||new Set(sceneInstances.map(i=>i.id)).size!==sceneInstances.length||es.focus&&!sceneInstances.some(i=>i.id===es.focus)||sceneInstances.some(i=>{
   const t=allEncounters().find(t=>t.id===i.template);return !!i.owner&&!people.has(i.owner)||!t||!t.followPrincipal&&i.location!==t.location||i.started>s.now||i.deadline!==i.started+t.duration||facts.get(i.sign)?.kind!=='encounter_sign'||facts.get(i.sign)?.at!==i.started||i.source&&!facts.has(i.source)||i.result&&facts.get(i.result)?.kind!=='encounter_end'||
@@ -116,14 +118,14 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
   for(const schedule of Object.values(s.autonomy.schedules)){
    const task=schedule.task;if(!task)continue;
    const edge=routes.find(r=>r.ends.includes(task.origin)&&r.ends.some(h=>h===task.target)&&task.origin!==task.target);
-   const minutes=task.action==='travel'?(edge?.days??0)*DAY:task.action==='train'?DAY:definitions[task.action]?.minutes;
-   const fee=task.action==='social'?socialFee(task.target):task.action==='travel'?edge?.fare:task.action==='buy'?50:definitions[task.action]?.fee??0;
+   const minutes=task.action==='wuxia'?martialActivityMinutes(task.target):task.action==='bout'?15:task.action==='travel'?(edge?.days??0)*DAY:task.action==='train'?DAY:definitions[task.action]?.minutes;
+   const fee=task.action==='wuxia'?martialActivityFee(task.target):task.action==='social'?socialFee(task.target):task.action==='travel'?edge?.fare:task.action==='buy'?50:definitions[task.action]?.fee??0;
    if(task.at!==task.started+minutes||task.fee!==fee||schedule.serial===0||schedule.cycles>=schedule.serial)error();
   }
   if(Object.keys(s.npcs).some(id=>!s.autonomy!.schedules[id])||Object.values(s.npcs).some(p=>!p.profile||!people.has(p.profile.contact))||Object.values(s.autonomy.schedules).some(a=>a.next<s.now||
     a.task&&(a.task.started>s.now||
     a.task.action==='travel'&&!routes.some(r=>r.ends.includes(a.task!.origin)&&r.ends.some(h=>h===a.task!.target))||
-    ['train','learn'].includes(a.task.action)&&!content.martial.some(m=>m.id===a.task!.target)||a.task.target!==undefined&&['talk','gift','buy','aid','spar'].includes(a.task.action)&&!people.has(a.task.target))))error();
+    ['train','learn'].includes(a.task.action)&&!content.martial.some(m=>m.id===a.task!.target)&&!s.wuxue.creations.some(c=>c.id===a.task!.target)||a.task.target!==undefined&&['talk','gift','buy','aid','spar'].includes(a.task.action)&&!people.has(a.task.target))))error();
  }
 });
 export type State = z.infer<typeof StateSchema>;
@@ -164,6 +166,7 @@ export function dispatch(original:State,cmd:Command):{ok:true;state:State}|{ok:f
  default:return fail('알 수 없는 행동입니다.');
  }
  if(s.dialogue.session&&!s.dialogue.session.closed&&!['talk','dialogue','settings','goal'].includes(cmd.action))s.dialogue.session.closed='다른 행동으로 대화를 마쳤습니다.';
+ settleEncounterCombats(s);
  reconcileDialogue(s);
  if((!cmd.actorId||cmd.actorId===s.playerCharacterId)&&!['encounter','goal','settings','scene'].includes(cmd.action)){const previous=selectGameMaster(original);if(previous?.source==='encounter'){const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===previous.id);if(i&&i.status!=='active')i.hidden=true}}
  if(cmd.action!=='goal')observeCampaignAction(s,cmd);
@@ -227,7 +230,7 @@ export function selectPlayerView(s:State){const visible=s.npcs;
  const gm=selectGameMaster(s),dialogue=selectDialogue(s);
  const options=[...encounterOpportunities(s),...selectSceneCandidates(s).slice(1).filter(c=>c.scene.source!=='dialogue').flatMap(c=>{const q=c.scene.options.find(q=>!q.reason);return q?[{...q,label:c.scene.title}]:[]})];
  const opportunities=options.filter(q=>!q.reason&&!(gm?.source==='encounter'&&q.target?.startsWith(gm.id+':'))).filter((q,i,all)=>all.findIndex(other=>other.action===q.action&&other.target===q.target)===i);
- return {martial:{...selectMartial(s),auto:quote(s,s.playerCharacterId,'martial','auto'),cards:selectMartial(s).cards.map(t=>({...t,artwork:martialArtwork(s,t.art,t.id)}))},combat:selectCombat(s),death:selectDeath(s),inheritances:s.mortality.estates.map(e=>inheritanceOffer(s,s.playerCharacterId,'inherit:'+e.id)).filter(q=>!q.reason),originLabel:s.playerCharacterId!=='player'?'세계에서 살아온 인물':s.scenario==='birth'?'성도의 출생 가정':s.scenario==='commoner'?'성도 평민':'청성 입문 후보',growth:quote(s,s.playerCharacterId,'grow'),growthStage:quote(s,s.playerCharacterId,'grow','stage'),family:selectFamily(s),proposals:s.social.proposals.filter(p=>p.to===s.playerCharacterId&&p.status==='pending').map(p=>({id:p.id,from:characterById(s,p.from)?.name,kind:p.kind,reason:p.reason,actions:['accept','decline'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+p.id))})),obligations:s.social.obligations.filter(o=>o.knownBy.includes(s.playerCharacterId)).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,s.playerCharacterId,'character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:controlled(s),scenario:s.scenario,lastResult:publicText(personal(s).lastResult),activity:personal(s).activity,
+ return {martial:{...selectMartial(s),research:creationChoices(s,s.playerCharacterId),created:s.wuxue.creations.filter(c=>controlled(s).martial[c.id]!==undefined).map(c=>({...c,creatorName:characterById(s,c.creator)!.name,baseNames:c.bases.map(id=>artName(s,id)),days:controlled(s).martial[c.id],training:periods.map(days=>quote(s,s.playerCharacterId,'train',c.id,days))})),activities:[lifeMartialOffer(s,s.playerCharacterId,'observe:fist'),...Object.keys(controlled(s).martial).map(id=>lifeMartialOffer(s,s.playerCharacterId,'reflect:'+id)),...people.flatMap(n=>['sword','blade'].map(k=>lifeMartialOffer(s,s.playerCharacterId,'tool:'+k+':'+n.id))),lifeMartialOffer(s,s.playerCharacterId,'treat:'+s.playerCharacterId),...people.map(n=>lifeMartialOffer(s,s.playerCharacterId,'treat:'+n.id)),...people.flatMap(n=>Object.keys(controlled(s).martial).map(id=>lifeMartialOffer(s,s.playerCharacterId,'teach:'+id+':'+n.id))),...people.flatMap(n=>Object.keys(controlled(s).martial).map(id=>lifeMartialOffer(s,s.playerCharacterId,'permission:'+id+':'+n.id))),...people.flatMap(n=>s.wuxue.creations.map(c=>lifeMartialOffer(s,s.playerCharacterId,'learn:'+c.id+':'+n.id)))].filter(q=>!q.reason),auto:quote(s,s.playerCharacterId,'martial','auto'),cards:selectMartial(s).cards.map(t=>({...t,artwork:martialArtwork(s,t.art,t.id)}))},combat:selectCombat(s),death:selectDeath(s),inheritances:s.mortality.estates.map(e=>inheritanceOffer(s,s.playerCharacterId,'inherit:'+e.id)).filter(q=>!q.reason),originLabel:s.playerCharacterId!=='player'?'세계에서 살아온 인물':s.scenario==='birth'?'성도의 출생 가정':s.scenario==='commoner'?'성도 평민':'청성 입문 후보',growth:quote(s,s.playerCharacterId,'grow'),growthStage:quote(s,s.playerCharacterId,'grow','stage'),family:selectFamily(s),proposals:s.social.proposals.filter(p=>p.to===s.playerCharacterId&&p.status==='pending').map(p=>({id:p.id,from:characterById(s,p.from)?.name,kind:p.kind,reason:p.reason,actions:['accept','decline'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+p.id))})),obligations:s.social.obligations.filter(o=>o.knownBy.includes(s.playerCharacterId)).map(o=>({...o,fromName:characterById(s,o.from)?.name,toName:characterById(s,o.to)?.name,actions:['repay','forgive','dispute'].map(verb=>socialOffer(s,s.playerCharacterId,verb+':'+o.id))})),lifecycle:selectLifecycle(s),artwork:sceneArtwork(s,gm?.id??'',undefined,gm?.nodeId),images:{location:locationArtwork(s),campaign:gm?.source==='campaign'?campaignArtwork(s):null,speaker:dialogue&&!dialogue.closed&&s.dialogue.session?characterArtwork(s,s.dialogue.session.speaker,'portrait'):null,player:characterArtwork(s,s.playerCharacterId,'character')},goals:selectGoals(s),opportunities,dialogue,gm,revision:s.revision,now:s.now,player:controlled(s),scenario:s.scenario,lastResult:publicText(personal(s).lastResult),activity:personal(s).activity,
   stopOnNews:s.stopOnNews,invitations:invitations(s),storylets:publicRequest?availableStorylets(s):[],requestDeadline,
   requestKnown:publicRequest,replyInChronicle:sentReply&&requestDeadline!==null&&s.now<requestDeadline,trial:!quote(s,s.playerCharacterId,'trial').reason,
   people,relationships,chronicle,suggestions,newsSummary:personal(s).newsSummary,

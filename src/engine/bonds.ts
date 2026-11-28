@@ -1,3 +1,6 @@
+import {canTransmit} from './martialLife';
+import {allTechniques,artName} from './martialContent';
+import {teaching} from './martial';
 import {controlled,personal} from './control';
 import {finishFamilyProposal,familyOffer,closeKin} from './family';
 import {z} from 'zod';
@@ -81,7 +84,7 @@ export function performBond(s:State,cmd:Command){
  const actor=cmd.actorId??s.playerCharacterId,q=bondOffer(s,actor,cmd.target!);if(q.reason)return q.reason;const [verb,id]=cmd.target!.split(':'),p=characterById(s,actor)!;
  if(['letter','invite'].includes(verb))return beginStory(s,verb==='invite'?'social_invitation':'social_letter',{initiator:actor,context:'social',bindings:{author:actor,reader:id}})?'':'최근 서신이나 전달 조건으로 발송할 수 없습니다.';
  const prior=s.social.proposals.find(r=>r.id===id),other=prior?(prior.from===actor?prior.to:prior.from):id,n=characterById(s,other)!;
- if(verb==='lesson'){if((currentAge(s,actor)??0)<18||(currentAge(s,other)??0)<6)return '가르침의 연령 조건이 맞지 않습니다.';const art=lessonArt(s,actor,other);if(art)n.martial[art]??=0;else n.medicine=Math.min(p.medicine,n.medicine+1);share(s,actor,other,'lesson',p.name+'이 '+n.name+'에게 '+(art?content.martial.find(m=>m.id===art)!.name:'기초 의술')+'을 가르쳤다.');return ''}
+ if(verb==='lesson'){if((currentAge(s,actor)??0)<18||(currentAge(s,other)??0)<6)return '가르침의 연령 조건이 맞지 않습니다.';const art=lessonArt(s,actor,other);if(art)n.martial[art]??=0;else n.medicine=Math.min(p.medicine,n.medicine+1);const f=share(s,actor,other,'lesson',p.name+'이 '+n.name+'에게 '+(art?artName(s,art):'기초 의술')+'을 가르쳤다.');if(art)teaching(s,actor,other,art,f.id);return ''}
  if(['accept','decline'].includes(verb)){
   if(verb==='accept'&&prior!.kind==='mentor'&&!canMentor(s,prior!.to,prior!.from))return '가르침과 자격 조건이 달라졌습니다.';
   if(verb==='accept'&&['spouse','family'].includes(prior!.kind)){const offer=familyOffer(s,prior!.from,(prior!.kind==='spouse'?'marry':'family_plan')+':'+prior!.to,prior!.id);if(offer.reason&&offer.reason!=='이미 전한 혼인 의사를 반복하지 않습니다.')return offer.reason;}
@@ -106,5 +109,5 @@ export function performBond(s:State,cmd:Command){
 }
 export function processProposals(s:State){for(const p of s.social.proposals)if(p.status==='pending'&&(p.expires<=s.now||!characterById(s,p.from)?.alive||!characterById(s,p.to)?.alive)){p.status=p.expires<=s.now?'expired':'cancelled';p.closedAt=s.now}}
 
-export function lessonArt(s:State,id:string,student?:string){const p=characterById(s,id);return p&&content.martial.find(m=>m.playable&&(!student||characterById(s,student)?.martial[m.id]===undefined)&&(p.martial[m.id]??-1)>=7&&(m.teacher===id||s.facts.some(f=>f.kind==='learn'&&f.actorIds?.[0]===id&&f.actorIds[1]===m.teacher&&knows(s,id,f.id))))?.id}
+export function lessonArt(s:State,id:string,student?:string){return allTechniques(s).find(t=>canTransmit(s,id,t.art)&&(!student||characterById(s,student)?.martial[t.art]===undefined))?.art}
 export function canMentor(s:State,teacher:string,student:string){const p=characterById(s,teacher),n=characterById(s,student);return !!p?.alive&&!!n?.alive&&(currentAge(s,teacher)??0)>=18&&sharedExperiences(s,teacher,student).some(f=>f.kind==='learn'&&f.actorIds?.[0]===student&&f.actorIds[1]===teacher||f.kind==='lesson'&&f.actorIds?.[0]===teacher&&f.actorIds[1]===student)&&(content.martial.some(m=>m.teacher===teacher&&n.martial[m.id]!==undefined)||!!lessonArt(s,teacher)||p.medicine>=2)}

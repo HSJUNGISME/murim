@@ -1,3 +1,5 @@
+import {creationChoices} from './martialCreation';
+import {canTransmit} from './martialLife';
 import {activeCombat} from './martial';
 import {allCharacters} from './people';
 import {controlled,personal} from './control';
@@ -41,10 +43,16 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   if(p.martial[m.id]!==undefined)possible.push({action:'train',target:m.id,amount:1,motive:'study',base:22-(p.martial[m.id]%7)});
   else if(s.npcs[m.teacher].location===p.location)possible.push({action:'learn',target:m.id,motive:'study',base:18});
  }
+ for(const c of creationChoices(s,id).filter(q=>!q.reason).slice(0,1))possible.push({action:'wuxia',target:c.target,motive:'study',base:45});
+ if(s.wuxue.injuries.some(i=>i.person===id&&i.until>s.now))possible.push({action:'wuxia',target:'treat:'+id,motive:'survival',base:70});
+ for(const c of s.wuxue.creations)if(p.martial[c.id]!==undefined)possible.push({action:'train',target:c.id,amount:1,motive:'study',base:25});
+ for(const [art,kind] of [['sword','sword'],['escort_blade','blade']])if(p.martial[art]!==undefined&&!s.wuxue.tools.some(t=>t.owner===id&&t.kind===kind))for(const teacher of Object.values(s.npcs).filter(n=>n.alive&&n.location===p.location))possible.push({action:'wuxia',target:'tool:'+kind+':'+teacher.id,motive:'study',base:24});
  if(breakthroughCondition(p).ready)possible.push({action:'breakthrough',motive:'study',base:40});
  const targets=allCharacters(s).filter(n=>n.id!==id&&n.id!==away&&n.alive&&n.hp>0&&n.location===p.location&&!travelling(s,n.id))
   .sort((a,b)=>a.id<b.id?-1:1);
  for(const target of targets){
+  for(const art of Object.keys(p.martial))if(canTransmit(s,id,art)&&target.martial[art]===undefined&&relationship(s,id,target.id).types.includes('mentor'))possible.push({action:'wuxia',target:'teach:'+art+':'+target.id,motive:'study',base:35});
+  if(Object.values(s.wuxue.experience[id]??{}).some(e=>e.uses>0)&&profile.shortGoal==='study')possible.push({action:'bout',target:'spar:'+target.id,motive:'study',base:28});
   const known=getTrust(s,id,target.id),emotion=relationship(s,id,target.id);
   if(emotion.types.some(t=>t==='lover'||t==='spouse')&&(emotion.fear>=10||emotion.resentment>=35))possible.push({action:'social',target:(emotion.types.includes('spouse')?'end_marriage':'separate')+':'+target.id,motive:'survival',base:90});
   if(emotion.fear>=30&&profile.personality.courage<65)continue;

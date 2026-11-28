@@ -102,7 +102,7 @@
       "name": "청성심법",
       "kind": "심법",
       "teacher": "qing_mu",
-      "description": "청성의 호흡을 자신의 보폭과 맞추는 기초 심법. 현재는 전수·누적 수련 기록만 지원한다.",
+      "description": "청성의 호흡을 보폭에 맞추어 운기와 방호를 익힌다. 실제 전수 사연이 필요하다.",
       "playable": true,
       "episode": "qing_legacy"
     },
@@ -151,7 +151,7 @@
       "name": "표국도법",
       "kind": "도법",
       "teacher": "seo_yeon",
-      "description": "동행의 간격과 물러설 길을 남기는 표사의 도법. 현재 전수·누적 수련 기록만 지원한다.",
+      "description": "연습도로 간격을 열고 물러설 길을 남긴다. 실제 전수 사연과 수련 도구가 필요하다.",
       "playable": true,
       "episode": "seo_choice"
     },

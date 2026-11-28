@@ -1,3 +1,4 @@
+import {beginCombat,boutOffer} from './combat';
 import {characterById} from './people';
 import {controlled,personal} from './control';
 import type {Command,State} from './game';
@@ -239,6 +240,7 @@ export function selectEncounterScene(s:State,id?:string){
  const targets:string[]=ended?[...(result?['finish_scene']:['inquire','leave'])]:!available(s,i)?['leave']:
   [...t.intents.map(j=>'intent_'+j.id),...(i.intent?t.steps.filter(st=>(st.kind==='inspect'||st.intent==='any'||st.intent===i.intent)&&st.requires.every(c=>!!i.clues[c])&&!i.done.includes(st.id)&&!i.attempts.includes(preparation(s,i,st))&&(!st.evidence||!!evidence(s,st))).map(st=>st.id):[]),'defer','decline','leave'];
  if(result&&i.status==='resolved'){const q=quote(s,s.playerCharacterId,t.next.action,t.next.role?i.bindings[t.next.role]:t.next.target);if(!q.reason)options.push({...q,label:t.next.label})}
+ for(const st of t.steps.filter(st=>['attack','spar'].includes(st.kind))){const q=encounterCombatOffer(s,i.id+':'+st.id);if(!q.reason)options.push(q)}
  for(const c of targets.filter(c=>c!=='decline'||i.participation!=='declined')){const q=encounterOffer(s,i.id+':'+c);if(!q.reason||!['inquire'].includes(c))options.push(q)}
  const latest=[...personal(s).claims].reverse().find(c=>s.facts.some(f=>f.id===c.factId&&f.causeIds?.includes(i.sign)&&['encounter_step','scene_medicine','encounter_refused'].includes(f.kind)));
  return {instanceId:i.id,title:t.title,type:ended?'결과':t.type==='conflict'?'충돌':'복합 과제',text:result?.text??(!available(s,i)?'함께할 인물이나 일정이 달라졌다. 지금 이 구성의 이야기를 이어갈 수 없다.':ended?'그 뒤의 일을 아직 전해 듣지 못했다.':fill(s,i,i.intent?t.brief:t.sign)),focused:es.focus===i.id,
@@ -249,3 +251,19 @@ export function selectEncounterScene(s:State,id?:string){
   }),recent:latest?.text};
 }
 export function encounterOpportunities(s:State){return [...instances(s).filter(i=>known(s,i.sign)&&i.snoozedUntil<=s.now&&controlled(s).location===i.location&&(i.status==='active'||!!i.result&&!known(s,i.result))).map(i=>({...encounterOffer(s,i.id+':resume'),label:catalog(i).title})),...expansionEncounters.filter(t=>t.discovery).map(t=>encounterOffer(s,'discover:'+t.id)).filter(q=>!q.reason)]}
+
+/** Optional detailed resolution reuses the existing step and its effect table exactly once. */
+export function encounterCombatOffer(s:State,target?:string):Offer{const q=encounterOffer(s,target),{i,choice}=parse(s,target),st=i&&catalog(i).steps.find(st=>st.id===choice);q.action='encounter_bout';q.label='공방으로 — '+q.label;q.minutes=0;
+ if(!i||!st||!['attack','spar'].includes(st.kind))q.reason='현재 공방으로 풀 접근이 없습니다.';
+ if(!q.reason){const opening=boutOffer(s,s.playerCharacterId,(st!.kind==='spar'?'spar':'lethal')+':'+i!.bindings[st!.role]+':'+i!.sign);q.reason=opening.reason;q.detail+=' · 합별 공방 결과로 이 접근의 후속 효과를 한 번 처리합니다.';}return q;
+}
+export function openEncounterCombat(s:State,cmd:Command){const q=encounterCombatOffer(s,cmd.target);if(q.reason)return q.reason;const {i:i0,choice}=parse(s,cmd.target),i=i0!,st=catalog(i).steps.find(st=>st.id===choice)!;
+ const error=beginCombat(s,{...cmd,action:'bout',target:(st.kind==='spar'?'spar':'lethal')+':'+i.bindings[st.role]+':'+i.sign});if(error)return error;apply(s,i,costs(st));i.owner??=s.playerCharacterId;i.participation='involved';s.wuxue.combats.at(-1)!.scene={instance:i.id,step:st.id,settled:false};return '';
+}
+export function settleEncounterCombats(s:State){for(const c of s.wuxue.combats){if(!c.scene||c.scene.settled||c.status==='active')continue;c.scene.settled=true;const i=instances(s).find(i=>i.id===c.scene!.instance);if(!i||i.status!=='active'||i.owner!==s.playerCharacterId||i.deadline<=s.now||!controlled(s).alive)continue;const t=catalog(i),st=t.steps.find(st=>st.id===c.scene!.step);if(!st||i.done.includes(st.id)||i.attempts.includes(preparation(s,i,st)))continue;
+ const own=c.actors[0],last=c.exchanges.at(-1)?.outcomes[own],won=c.winner===own;
+ const outcome=c.result==='win'||c.result==='yield'?(won?(last==='critical_success'?'critical_success':'success'):(last==='critical_failure'?'critical_failure':'failure')):c.result==='escape'?'failure':'partial';
+ const resolved=st.outcomes?.[outcome]??st.result;if(!resolved)continue;const effects=resolved.effects.filter(e=>e.op!=='health'||!c.actors.includes(i.bindings[e.who]??(e.who==='player'?own:e.who)));if(!affordable(s,i,effects)){emit(s,i,'encounter_refused','공방은 끝났으나 현재 자원으로 후속 약속을 이행할 수 없었다.',true,c.factId?[c.factId]:[]);continue}
+ apply(s,i,effects);i.attempts.push(preparation(s,i,st));i.outcome=outcome;i.progress=Math.min(t.goal,i.progress+resolved.progress);const f=emit(s,i,'encounter_step',resolved.text,true,c.factId?[c.factId]:[],outcome);if(st.clue)i.clues[st.clue]=f.id;if(!['failure','critical_failure'].includes(outcome))i.done.push(st.id);
+ if(i.progress>=t.goal){i.status='resolved';i.result=emit(s,i,'encounter_end',t.conclusion,true,[f.id]).id}else if(resolved.terminal){i.status='failed';i.result=emit(s,i,'encounter_end',t.failure,true,[f.id]).id}
+ }}
