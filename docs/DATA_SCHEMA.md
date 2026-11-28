@@ -11,6 +11,7 @@
 | schemaVersion / contentVersion | `2` / `'2'` |
 | worldId, revision, seed, rng, nextId, now | 세계 ID, 비음수 revision, 문자열 seed, 저장 가능한 RNG 정수, 다음 ID, 정수 게임 분 |
 | player / npcs | 단일 Character / NPC ID→Character 사전. 고정 5명과 `resident_01`~`resident_15` |
+| characterDefinitions | 인물 ID→세계별 초기 정의 snapshot. P2.1A 절 참조; 누락된 구형 v2는 이관 시 보충 |
 | relations | NPC ID→플레이어에 대한 신뢰 0~100. 인물 간 신뢰는 eventSystem.bonds |
 | facts | `{id, at, kind, text, actorIds?, causeIds?, outcome?, deaths?}` 원본 사실. outcome은 D20 5단계 |
 | claims | `{factId, at, text, source}` 플레이어가 인지한 기록. 사실 발생 시각과 수신 시각을 구분 |
@@ -24,7 +25,7 @@
 
 ### Character와 profile
 
-Character는 `id, name, age, location, alive, affiliation, profession, goal, money, herbs, hp, insight, medicine, realm, qi, maxQi, martial, profile?`이다. location은 chengdu/tang/qingcheng만 가능하다. 나이는 저장된 정수이며 현재 노화로 증가하지 않는다. hp 0~100, insight 1~10, medicine 0~5(누락 시 0), realm 0~8, 자산과 무공별 누적 수련일은 비음수 정수, qi≤maxQi다. `martial`은 XP가 아닌 무공 ID→수련일 사전이다. 플레이로 지원하는 경지 성장 범위는 0~2이며 schema 허용 범위와 다르다.
+Character는 `id, name, age, location, alive, affiliation, profession, goal, money, herbs, hp, insight, medicine, realm, qi, maxQi, martial, profile?, life?`이다. location은 chengdu/tang/qingcheng만 가능하다. age는 기존 정수 필드를 유지하며 출생 시각/현재 시간(사망자는 사망 시각)에 맞춰 검증·갱신한다. hp 0~100, insight 1~10, medicine 0~5(누락 시 0), realm 0~8, 자산과 무공별 누적 수련일은 비음수 정수, qi≤maxQi다. `martial`은 XP가 아닌 무공 ID→수련일 사전이다. 플레이로 지원하는 경지 성장 범위는 0~2이며 schema 허용 범위와 다르다.
 
 profile은 origin, biography, attributes, personality, values, traits, longGoal, shortGoal, home, hook, contact, knownHubs, fatigue를 갖는다. attributes는 근골·민첩·감각·지략·화술·정신 1~10, 오성은 Character.insight다. personality는 9축 0~100, values는 기존 12가지 중 2~3개, traits는 등록 ID 최대 3개(현재 생성 인물 각 1개, 고정 인물은 빈 배열)다. shortGoal은 wealth/study/aid/social/travel/survival, hook은 obligation/apprentice/exile/loss다. longGoal은 구조화된 Goal 배열이 아닌 문자열이다. 정확한 인물 모델의 목표와 현재 한계는 [CHARACTER_SYSTEM](CHARACTER_SYSTEM.md), 행동 정책은 [NPC_AUTONOMY](NPC_AUTONOMY.md)를 따른다.
 
@@ -68,10 +69,10 @@ S01/S02/S04 회귀는 PASS, 저장 실패 주입 S03 전체는 NOT RUN이다. �
 | 목표 | 현재와의 차이·상태 |
 |---|---|
 | 통합 WorldState.characters + playerCharacterId + controller | 현재 player/npcs 분리. 후계자 교체와 다세대에 필요한 목표, P2.1 DEFERRED |
-| birth/death, 부모·배우자 ID, Goal[]·Membership[] | 현재 age/alive/문자열 goal·affiliation. 혈연 순환·출생≤사망·제한 상속 검사는 해당 모델 도입 시 필수 |
+| 부모·배우자 ID, Goal[]·Membership[] | P2.1A의 출생/사망 시각·age/alive는 구현. 가족/목표 배열은 미구현. 혈연 순환·제한 상속 검사는 B~E 도입 시 필수 |
 | 7능력 통합 Attributes, aptitudes, 발견 특성, skills/XP, qiControl | 현재 오성 분리·무공 수련일·NPC profile 일부만 구현. P2.2/P2.3 DEFERRED |
 | health/mental/피로/상처 entity | 현재 hp와 NPC profile.fatigue 중심. 상세 상태·effectiveRealm 규칙은 DRAFT, Q03/Q05 참조 |
-| Relation 6축·관계 유형, Obligation 독립 원장 | 현재 단일 방향 신뢰와 기억 기반 공개 관계. P2.3 DEFERRED |
+| Relation 6축·관계 유형, Obligation 독립 원장 | 현재 단일 방향 신뢰와 기억 기반 공개 관계. 6축은 P2.1B PLANNED, 연애/혼인보다 선행 |
 | Claim confidence/status/sourceId·왜곡/반증, Memory 중요도/감정/감쇠 | 현재 사실 참조와 텍스트·출처 중심. 지식 추론 확장은 PLANNED |
 | Faction/RegionState, 인구·재정·결속·지도자·동적 경제 | 현재 소속 문자열·3거점. P2.4/Alpha DEFERRED |
 | Settings 출생/천명/난이도/철인, activeSceneId | 현재 두 scenario와 stopOnNews. 장면 잠금은 미확정 Q04, 나머지는 장기 목표 |
@@ -140,3 +141,20 @@ schema/contentVersion은 기존2를 유지하며 v1/v2 이관을 보존한다. `
 content.martial의12종은 playable(default true)와 선택적episode 전수 선행 조건을 가진다. martial_catalogue.json은12항목의 계보/등급/원리/전수/수련/6단계/초식ID/전술/한계/호환/CCG·설정 상태를 검증한다. 설정 전용6종은 배우기/수련/해당 항목만으로 비무 권한을 얻지 못한다. 기존 저장4종의 ID/누적일/효과는 보존한다. 상세 카드/무기/독/내상 저장 모델은 PLANNED다.
 
 assets.json/엔진 projection 계약은 ASSET_GUIDELINES, 출처/권리 정본은 루트 ASSET_REGISTRY다. 현재 manifest는0항목. artwork projection은 인지한 실제 장면에만 연결하고 미등록/실패는 텍스트 fallback이다. 월드 사실을 에셋이나 UI 상태에 따로 저장하지 않는다.
+
+## P2.1A 저장 확장 (2026-11-28)
+
+저장 envelope/state 버전은 **2 / contentVersion 2**를 유지하는 하위 호환 추가 필드다. characterDefinitions와 Character.life를 추가하고 v1/v2는 기존 migrateState 경로로 정규화한다. IndexedDB store/transaction/revision/백업/import10MB 계약은 변경하지 않는다.
+
+| 필드 | 실제 계약 |
+|---|---|
+| characterDefinitions[id] | definitionSchema. id/name/kind(player,fixed,generated), birth, initial, 선택 narrative |
+| birth | signed safe integer minute(현재 강호력 시작 이전은 음수), provenance estimated_creation/estimated_migration/canon_confirmed. 현재 활성 인물은 모두 추정 |
+| initial | at/age/origin/affiliation/profession/goal, optional personality9축, values/traits/aptitudes. 생성 또는 이관 시점 snapshot이며 역사 전체를 소급 확정하지 않음 |
+| narrative | character_definitions.json에서 선별한 기존5인 DRAFT 메모. authoringId/source/revision·earlyLife/desires/fears/needs/contradictions·적성/특성/개인서사 후보·외형 참조·도덕 저작 메타데이터. 실제 기억/지식/인연과 별개 |
+| Character.life.death? | at(비음수 게임 분), provenance observed/estimated_migration. 실제 사망 정책을 변경하지 않고 이미 사망한 상태의 나이 기준만 보존 |
+| birthday fact | 기존 facts에 kind=birthday, actorIds=[해당 인물]. 자기 기억/NPC 자기 지식만 추가하며 플레이어 생일만 claim. 기존 원장/ID와 같은 저장 경로 |
+
+생성 시 seedWord(seed+'-birth-'+id)%360으로 직전 생일 이후의 일수를 정한다. 출생 분 = floor(now/DAY)*DAY - 저장 나이*360*DAY - 그 일수*DAY. RNG 상태를 소비하지 않는다. 구형 저장은 **로드 시각과 저장된 나이를 기준**으로 같은 계산을 하여 갑작스러운 나이 증가·가짜 과거 생일·자산/관계 재생성을 방지한다. 기존 정수 나이가 수년 동안 고정이었을 때 그 과거 전체를 소급 재계산하지 않는다. 새 정의를 처음 보충할 때만 수행하며 이후 로드에서는 저장된 출생/초기 정의를 우선한다.
+
+정의 목록과 인물 ID, 출생≤초기 시각·초기 나이 일치·현재 나이·사망≤현재 시각과 생존 모순을 검증한다. 부분 정의/불량 birth/age 불일치는 import 거부하며 유효한 기존 슬롯을 보존한다. Character의 age는 기존 참조 호환을 위한 검증된 캐시이며 별도 가변 인물 집합을 만들지 않는다. 공통 접근자는 player/npcs를 직접 참조한다. 향후 WorldState.characters/playerCharacterId 통합은 B~E에서 저장 이관과 함께 검토하며 이번에 ID/세계/대상을 바꾸지 않는다.

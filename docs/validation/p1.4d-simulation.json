@@ -1,10 +1,10 @@
 {
-  "milliseconds": 10553,
+  "milliseconds": 15408,
   "rows": [
     {
       "seed": "확장1",
       "days": 30,
-      "facts": 86,
+      "facts": 88,
       "decisions": 86,
       "fronts": [
         {
@@ -26,7 +26,7 @@
     {
       "seed": "확장1",
       "days": 360,
-      "facts": 764,
+      "facts": 785,
       "decisions": 1107,
       "fronts": [
         {
@@ -80,7 +80,7 @@
     {
       "seed": "확장1",
       "days": 1800,
-      "facts": 3568,
+      "facts": 3673,
       "decisions": 5568,
       "fronts": [
         {
@@ -134,7 +134,7 @@
     {
       "seed": "확장2",
       "days": 30,
-      "facts": 92,
+      "facts": 93,
       "decisions": 89,
       "fronts": [
         {
@@ -159,7 +159,7 @@
     {
       "seed": "확장2",
       "days": 360,
-      "facts": 725,
+      "facts": 746,
       "decisions": 1106,
       "fronts": [
         {
@@ -204,7 +204,7 @@
     {
       "seed": "확장2",
       "days": 1800,
-      "facts": 3445,
+      "facts": 3550,
       "decisions": 5550,
       "fronts": [
         {
@@ -249,7 +249,7 @@
     {
       "seed": "확장3",
       "days": 30,
-      "facts": 91,
+      "facts": 97,
       "decisions": 89,
       "fronts": [
         {
@@ -271,7 +271,7 @@
     {
       "seed": "확장3",
       "days": 360,
-      "facts": 777,
+      "facts": 798,
       "decisions": 1109,
       "fronts": [
         {
@@ -325,7 +325,7 @@
     {
       "seed": "확장3",
       "days": 1800,
-      "facts": 3479,
+      "facts": 3584,
       "decisions": 5559,
       "fronts": [
         {
@@ -399,7 +399,7 @@
     {
       "seed": "확장4",
       "days": 360,
-      "facts": 791,
+      "facts": 812,
       "decisions": 1114,
       "fronts": [
         {
@@ -459,7 +459,7 @@
     {
       "seed": "확장4",
       "days": 1800,
-      "facts": 3813,
+      "facts": 3918,
       "decisions": 5606,
       "fronts": [
         {
@@ -519,7 +519,7 @@
     {
       "seed": "확장5",
       "days": 30,
-      "facts": 87,
+      "facts": 93,
       "decisions": 87,
       "fronts": [
         {
@@ -541,7 +541,7 @@
     {
       "seed": "확장5",
       "days": 360,
-      "facts": 753,
+      "facts": 774,
       "decisions": 1111,
       "fronts": [
         {
@@ -595,7 +595,7 @@
     {
       "seed": "확장5",
       "days": 1800,
-      "facts": 3555,
+      "facts": 3660,
       "decisions": 5569,
       "fronts": [
         {

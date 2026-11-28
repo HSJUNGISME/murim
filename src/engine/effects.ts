@@ -1,6 +1,7 @@
+import {characterById} from './people';
 import type {State} from './game';
 
-const person=(s:State,id:string)=>id==='player'?s.player:s.npcs[id];
+const person=characterById;
 export function getTrust(s:State,id:string,toward:string){
  return (toward==='player'?s.relations[id]:s.eventSystem.bonds[id+'>'+toward])??30;
 }

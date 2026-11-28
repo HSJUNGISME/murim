@@ -1,11 +1,11 @@
 {
-  "milliseconds": 9514,
+  "milliseconds": 13604,
   "runs": [
     {
       "seed": "길4",
       "days": 30,
       "decisions": 86,
-      "facts": 87,
+      "facts": 88,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -14,7 +14,7 @@
       "seed": "길4",
       "days": 360,
       "decisions": 1112,
-      "facts": 773,
+      "facts": 794,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -23,7 +23,7 @@
       "seed": "길4",
       "days": 1800,
       "decisions": 5573,
-      "facts": 3579,
+      "facts": 3684,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -32,7 +32,7 @@
       "seed": "길7",
       "days": 30,
       "decisions": 87,
-      "facts": 86,
+      "facts": 89,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -41,7 +41,7 @@
       "seed": "길7",
       "days": 360,
       "decisions": 1103,
-      "facts": 740,
+      "facts": 761,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -50,7 +50,7 @@
       "seed": "길7",
       "days": 1800,
       "decisions": 5555,
-      "facts": 3507,
+      "facts": 3612,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -68,7 +68,7 @@
       "seed": "길10",
       "days": 360,
       "decisions": 1106,
-      "facts": 767,
+      "facts": 788,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -77,7 +77,7 @@
       "seed": "길10",
       "days": 1800,
       "decisions": 5561,
-      "facts": 3535,
+      "facts": 3640,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -86,7 +86,7 @@
       "seed": "길18",
       "days": 30,
       "decisions": 87,
-      "facts": 94,
+      "facts": 96,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -95,7 +95,7 @@
       "seed": "길18",
       "days": 360,
       "decisions": 1114,
-      "facts": 794,
+      "facts": 815,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -104,7 +104,7 @@
       "seed": "길18",
       "days": 1800,
       "decisions": 5578,
-      "facts": 3636,
+      "facts": 3741,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -113,7 +113,7 @@
       "seed": "길19",
       "days": 30,
       "decisions": 86,
-      "facts": 86,
+      "facts": 90,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -122,7 +122,7 @@
       "seed": "길19",
       "days": 360,
       "decisions": 1104,
-      "facts": 739,
+      "facts": 760,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20
@@ -131,7 +131,7 @@
       "seed": "길19",
       "days": 1800,
       "decisions": 5553,
-      "facts": 3474,
+      "facts": 3579,
       "sceneStatus": "resolved",
       "people": 20,
       "living": 20

@@ -1,0 +1,161 @@
+[
+  {
+    "runtimeId": "tang_soyeon",
+    "authoringId": "NPC-001",
+    "source": "docs/world_lore/source/01_CHARACTERS/profiles/NPC-001.md",
+    "status": "DRAFT",
+    "revision": "world-lore-v1-selected-1",
+    "earlyLife": "약재와 환자의 생활을 함께 살핀다",
+    "desires": [
+      "자신이 선택한 의술을 지속한다"
+    ],
+    "fears": [
+      "진로를 결정할 권리를 잃는다"
+    ],
+    "needs": [
+      "도움의 조건을 스스로 선택할 여지"
+    ],
+    "contradictions": [
+      "가문에 대한 감사와 자율성"
+    ],
+    "aptitudeCandidates": [
+      "`medicine_gift` 의재"
+    ],
+    "traitCandidates": [
+      "tem_compassion",
+      "rel_autonomy",
+      "rel_actionlove"
+    ],
+    "personalArcCandidates": [
+      "w11_personal_001"
+    ],
+    "appearanceRef": "docs/CHARACTER_DESIGN_BIBLE.md",
+    "moralOrientation": "선"
+  },
+  {
+    "runtimeId": "qing_mu",
+    "authoringId": "NPC-002",
+    "source": "docs/world_lore/source/01_CHARACTERS/profiles/NPC-002.md",
+    "status": "DRAFT",
+    "revision": "world-lore-v1-selected-1",
+    "earlyLife": "산문의 배움과 잡무를 함께 익힌 과거 후보",
+    "desires": [
+      "자신 없이도 판단하는 제자를 남긴다"
+    ],
+    "fears": [
+      "의심 없이 따르던 제자가 다친다"
+    ],
+    "needs": [
+      "규율의 목적을 설명할 시간"
+    ],
+    "contradictions": [
+      "제자 보호와 문파 규율"
+    ],
+    "aptitudeCandidates": [],
+    "traitCandidates": [
+      "tem_cautious",
+      "soc_mentor",
+      "mar_teaching"
+    ],
+    "personalArcCandidates": [
+      "w11_personal_002"
+    ],
+    "appearanceRef": "docs/CHARACTER_DESIGN_BIBLE.md",
+    "moralOrientation": "선"
+  },
+  {
+    "runtimeId": "jin_mugyeol",
+    "authoringId": "NPC-003",
+    "source": "docs/world_lore/source/01_CHARACTERS/profiles/NPC-003.md",
+    "status": "DRAFT",
+    "revision": "world-lore-v1-selected-1",
+    "earlyLife": "사문에 대한 책임과 타인의 평가를 의식한다",
+    "desires": [
+      "자신의 실력으로 검을 설명한다"
+    ],
+    "fears": [
+      "사문의 이름을 욕보였다는 평가"
+    ],
+    "needs": [
+      "잘못을 인정하고 다시 수련할 여지"
+    ],
+    "contradictions": [
+      "무학과 명예, 은의와 명예"
+    ],
+    "aptitudeCandidates": [
+      "`sword_gift` 검재"
+    ],
+    "traitCandidates": [
+      "tem_competitive",
+      "tem_proud",
+      "mar_duelist"
+    ],
+    "personalArcCandidates": [
+      "w11_personal_003"
+    ],
+    "appearanceRef": "docs/CHARACTER_DESIGN_BIBLE.md",
+    "moralOrientation": "중도"
+  },
+  {
+    "runtimeId": "seo_yeon",
+    "authoringId": "NPC-004",
+    "source": "docs/world_lore/source/01_CHARACTERS/profiles/NPC-004.md",
+    "status": "DRAFT",
+    "revision": "world-lore-v1-selected-1",
+    "earlyLife": "품삯과 날짜를 구체적으로 따지며 살아왔다",
+    "desires": [
+      "생계를 안정시키고 맡은 일에 신용을 쌓는다"
+    ],
+    "fears": [
+      "아무 소득 없이 돌아간다"
+    ],
+    "needs": [
+      "자신의 휴식과 동료 부담을 함께 나눌 여지"
+    ],
+    "contradictions": [
+      "가족·재산·직업의 명예"
+    ],
+    "aptitudeCandidates": [],
+    "traitCandidates": [
+      "tem_pragmatic",
+      "soc_humor",
+      "rel_familyduty"
+    ],
+    "personalArcCandidates": [
+      "w11_personal_004"
+    ],
+    "appearanceRef": "docs/CHARACTER_DESIGN_BIBLE.md",
+    "moralOrientation": "중도"
+  },
+  {
+    "runtimeId": "han_seok",
+    "authoringId": "NPC-005",
+    "source": "docs/world_lore/source/01_CHARACTERS/profiles/NPC-005.md",
+    "status": "DRAFT",
+    "revision": "world-lore-v1-selected-1",
+    "earlyLife": "의술의 한계를 인정하며 약방의 일상을 지킨다",
+    "desires": [
+      "자신이 없는 날에도 찾을 약방을 남긴다"
+    ],
+    "fears": [
+      "능력 밖의 결과를 약속한다"
+    ],
+    "needs": [
+      "환자 보호와 자신의 휴식을 함께 지킬 여지"
+    ],
+    "contradictions": [
+      "환자 보호와 약방의 지속 가능성"
+    ],
+    "aptitudeCandidates": [],
+    "traitCandidates": [
+      "tem_compassion",
+      "tem_pragmatic",
+      "psy_selfreliant"
+    ],
+    "personalArcCandidates": [
+      "w11_personal_005"
+    ],
+    "appearanceRef": "docs/CHARACTER_DESIGN_BIBLE.md",
+    "moralOrientation": "선"
+  }
+]

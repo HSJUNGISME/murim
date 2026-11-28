@@ -1,3 +1,5 @@
+import {characterById} from './people';
+import {ageRestriction} from './lifecycle';
 import {sceneControlOffer,performSceneControl} from './gameMaster';
 import {encounterOffer,performEncounter} from './encounters';
 import {goalOffer,performGoal} from './goals';
@@ -45,7 +47,7 @@ export const definitions:Record<string,Definition>={
   work:{label:'생업에 힘쓰다',target:'here',minutes:1440},rest:{label:'쉬어 가다',target:'here',minutes:1440,fee:100},
   explore:{label:'산길을 살피다',target:'here',minutes:1440},wait:{label:'시간을 보내다',target:'here',minutes:1440}
 };
-export const personById=(s:State,id:string)=>id==='player'?s.player:Object.hasOwn(s.npcs,id)?s.npcs[id]:undefined;
+export const personById=characterById;
 export function breakthroughCondition(p:Person){
   const practice=p.realm===0?7:21,capacity=p.realm===0?5:12;
   const detail=p.realm>=2?'이류에 도달했다.':`기초토납과 다른 무공 각각 ${practice}일 · 최대 내공 ${capacity}${p.realm===1?' · 체력 80 이상':''}`;
@@ -59,6 +61,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   const p=personById(s,actorId);
   const q:Offer={action,label:def?.label??'',target,minutes:action==='train'?(amount??0)*1440:def?.minutes??0,fee:def?.fee??0,reason:'',detail:contest(action)?social[action].detail:''};
   if(!def||!p?.alive||p.hp<=0)q.reason='행동할 수 없는 상태입니다.';
+  else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
   else if(actorId==='player'&&s.activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
   else if(def.target==='event'){

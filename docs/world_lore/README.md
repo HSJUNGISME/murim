@@ -28,3 +28,7 @@
 [INTEGRATION_CHECK.json](INTEGRATION_CHECK.json)은 이번 실행의 파일별 SHA256·수량·참조 결과다. 패키지의 REFERENCE_CHECK는 이전 저작 검토 이력이며 이번 게임 검수로 재사용하지 않는다. 원본 합본의 깨진 상대경로 8건(고유7쌍)은 [REFERENCE_MAP.json](REFERENCE_MAP.json)에서 올바른 원본 경로를 찾을 수 있다. 원본 내용은 수정하지 않았다. Markdown 앵커·문장 속 과거 경로·외부 URL 전수 유효성은 미검증이다.
 
 후속 수정 시 source를 조용히 덮어쓰지 않고 원본 보존과 변경 이력을 남긴다. 이번 통합은 세계 설정 승인, 에셋 권리 승인, 게임 구현 또는 신규 개발 관문을 의미하지 않는다. 기존 개발 순서와 검수 기준은 [로드맵](../DEVELOPMENT_ROADMAP.md)을 따른다.
+
+## 후속 선택 적용 — P2.1A
+
+2026-11-28 기존5인(NPC-001~005)의 동기·초기 생애/적성/특성·개인서사 후보·외형 참조·도덕 저작 메타데이터를 작은 DRAFT 정의 자료로 선별했다. 전체 registry의 런타임 직접 import는0이며 추가 고정인물/관계 후보/552서사 활성화0이다. 상세 구현/이관은 [CHARACTER_SYSTEM](../CHARACTER_SYSTEM.md)·[DATA_SCHEMA](../DATA_SCHEMA.md), 실제 검수는 IMPLEMENTATION_STATUS L21 절을 따른다. 원본 source204파일·registry 상태는 변경하지 않았다.

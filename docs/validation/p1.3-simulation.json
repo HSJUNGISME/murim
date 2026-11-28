@@ -1,11 +1,11 @@
 {
-  "milliseconds": 9910,
+  "milliseconds": 15394,
   "runs": [
     {
       "seed": 0,
       "days": 30,
       "decisions": 86,
-      "facts": 85,
+      "facts": 88,
       "people": 20,
       "completed": {
         "talk": 32,
@@ -24,7 +24,7 @@
       "seed": 0,
       "days": 360,
       "decisions": 1102,
-      "facts": 705,
+      "facts": 726,
       "people": 20,
       "completed": {
         "talk": 508,
@@ -45,7 +45,7 @@
       "seed": 0,
       "days": 1800,
       "decisions": 5544,
-      "facts": 3371,
+      "facts": 3476,
       "people": 20,
       "completed": {
         "talk": 2719,
@@ -86,7 +86,7 @@
       "seed": 1,
       "days": 360,
       "decisions": 1102,
-      "facts": 728,
+      "facts": 749,
       "people": 20,
       "completed": {
         "work": 77,
@@ -107,7 +107,7 @@
       "seed": 1,
       "days": 1800,
       "decisions": 5547,
-      "facts": 3383,
+      "facts": 3488,
       "people": 20,
       "completed": {
         "work": 366,
@@ -131,7 +131,7 @@
       "seed": 2,
       "days": 30,
       "decisions": 86,
-      "facts": 91,
+      "facts": 93,
       "people": 20,
       "completed": {
         "talk": 33,
@@ -150,7 +150,7 @@
       "seed": 2,
       "days": 360,
       "decisions": 1116,
-      "facts": 778,
+      "facts": 799,
       "people": 20,
       "completed": {
         "talk": 553,
@@ -171,7 +171,7 @@
       "seed": 2,
       "days": 1800,
       "decisions": 5607,
-      "facts": 3693,
+      "facts": 3798,
       "people": 20,
       "completed": {
         "talk": 2864,
@@ -213,7 +213,7 @@
       "seed": 3,
       "days": 360,
       "decisions": 1106,
-      "facts": 751,
+      "facts": 772,
       "people": 20,
       "completed": {
         "talk": 511,
@@ -235,7 +235,7 @@
       "seed": 3,
       "days": 1800,
       "decisions": 5573,
-      "facts": 3588,
+      "facts": 3693,
       "people": 20,
       "completed": {
         "talk": 2643,
@@ -277,7 +277,7 @@
       "seed": 4,
       "days": 360,
       "decisions": 1106,
-      "facts": 762,
+      "facts": 783,
       "people": 20,
       "completed": {
         "talk": 523,
@@ -298,7 +298,7 @@
       "seed": 4,
       "days": 1800,
       "decisions": 5564,
-      "facts": 3561,
+      "facts": 3666,
       "people": 20,
       "completed": {
         "talk": 2620,

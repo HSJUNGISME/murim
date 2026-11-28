@@ -93,7 +93,7 @@ function Chronicle({v}:{v:View}){
 }
 function Sheet({v}:{v:View}){
  const p=v.player;return <><h1>인물 시트</h1><h2 className="sheet-name">{p.name}</h2><Artwork art={v.images.player} variant="character"/>
- <section><h2>신분과 생애</h2><Facts values={[[ '시작',v.scenario==='commoner'?'성도 평민':'청성 입문 후보'],['나이',p.age+'세'],['소속',p.affiliation],['직업',p.profession],['시작 후 경과',Math.floor(v.now/DAY)+'일']]}/></section>
+ <section><h2>신분과 생애</h2><Facts values={[[ '시작',v.scenario==='commoner'?'성도 평민':'청성 입문 후보'],['나이',p.age+'세'+(v.lifecycle?' · '+v.lifecycle.stage:'')],['출생 기록',v.lifecycle?.birth?`강호력 ${v.lifecycle.birth.year}년 ${v.lifecycle.birth.month}월 ${v.lifecycle.birth.day}일${v.lifecycle.estimated?' (추정)':''}`:'미확인'],['소속',p.affiliation],['직업',p.profession],['시작 후 경과',Math.floor(v.now/DAY)+'일']]}/></section>
  <section><h2>건강과 능력</h2><Facts values={[[ '체력',p.hp+' / 100'],['오성',p.insight],['의술 숙련',p.medicine],['근골',p.profile?.attributes.strength??'미확인'],['민첩',p.profile?.attributes.agility??'미확인'],
  ['감각',p.profile?.attributes.perception??'미확인'],['지략',p.profile?.attributes.strategy??'미확인'],
  ['화술',p.profile?.attributes.speech??'미확인'],['정신',p.profile?.attributes.will??'미확인'],['현재 경지',rank(p.realm)],['내공',p.qi+' / '+p.maxQi]]}/></section>
