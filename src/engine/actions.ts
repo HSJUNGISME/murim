@@ -207,7 +207,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
-  if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive)return '';return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
+  if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive){p.money+=q.fee;return ''}return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='encounter_bout')return openEncounterCombat(s,cmd);
   if(q.action==='bout')return beginCombat(s,cmd);
   if(q.action==='martial')return performMartial(s,cmd);

@@ -89,21 +89,26 @@
   ],
   "now": 3554700,
   "worldId": "world-2335176755",
-  "population": 22,
+  "population": 23,
   "children": [
     {
-      "id": "child_718",
+      "id": "child_730",
       "age": 6,
       "alive": true
     },
     {
-      "id": "child_4303",
-      "age": 1,
+      "id": "child_1878",
+      "age": 4,
+      "alive": true
+    },
+    {
+      "id": "child_3468",
+      "age": 2,
       "alive": true
     }
   ],
-  "households": 4,
-  "npcOnlyMarriages": 5,
-  "bytes": 3697382,
+  "households": 7,
+  "npcOnlyMarriages": 6,
+  "bytes": 3618910,
   "valid": true
 }

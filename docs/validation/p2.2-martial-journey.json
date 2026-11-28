@@ -1,0 +1,190 @@
+{
+  "method": "정상 생성/공통 command와 실제 수련 시간. 습득/경험/승패/창안/전수 상태 변조 없음",
+  "worldId": "world-2244870539",
+  "seed": "martial-life-0",
+  "trace": [
+    {
+      "action": "learn",
+      "target": "steps",
+      "at": 1440
+    },
+    {
+      "action": "travel",
+      "target": "chengdu",
+      "at": 4320
+    },
+    {
+      "action": "learn",
+      "target": "fist",
+      "at": 5760
+    },
+    {
+      "action": "learn",
+      "target": "breathing",
+      "at": 7200
+    },
+    {
+      "action": "train",
+      "target": "breathing",
+      "at": 17280
+    },
+    {
+      "action": "train",
+      "target": "fist",
+      "at": 60480
+    },
+    {
+      "action": "train",
+      "target": "steps",
+      "at": 103680
+    },
+    {
+      "action": "bout",
+      "target": "spar:han_seok",
+      "at": 103680
+    },
+    {
+      "action": "exchange",
+      "target": "steps_1",
+      "at": 103681
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 103682
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 103683
+    },
+    {
+      "action": "wait",
+      "at": 105123
+    },
+    {
+      "action": "bout",
+      "target": "spar:han_seok",
+      "at": 105123
+    },
+    {
+      "action": "exchange",
+      "target": "steps_1",
+      "at": 105124
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 105125
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 105126
+    },
+    {
+      "action": "exchange",
+      "target": "basic_recover",
+      "at": 105127
+    },
+    {
+      "action": "wait",
+      "at": 106567
+    },
+    {
+      "action": "bout",
+      "target": "spar:han_seok",
+      "at": 106567
+    },
+    {
+      "action": "exchange",
+      "target": "steps_1",
+      "at": 106568
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 106569
+    },
+    {
+      "action": "exchange",
+      "target": "basic_recover",
+      "at": 106570
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 106571
+    },
+    {
+      "action": "exchange",
+      "target": "basic_recover",
+      "at": 106572
+    },
+    {
+      "action": "exchange",
+      "target": "fist_1",
+      "at": 106573
+    },
+    {
+      "action": "wait",
+      "at": 108013
+    },
+    {
+      "action": "wuxia",
+      "target": "create:flow:fist,steps:회천보권",
+      "at": 118093
+    },
+    {
+      "action": "train",
+      "target": "created_291",
+      "at": 128173
+    },
+    {
+      "action": "wuxia",
+      "target": "teach:created_291:han_seok",
+      "at": 129613
+    }
+  ],
+  "now": 129613,
+  "combats": [
+    {
+      "mode": "spar",
+      "exchanges": 3,
+      "result": "win"
+    },
+    {
+      "mode": "spar",
+      "exchanges": 4,
+      "result": "win"
+    },
+    {
+      "mode": "spar",
+      "exchanges": 6,
+      "result": "win"
+    }
+  ],
+  "creation": {
+    "id": "created_291",
+    "name": "회천보권",
+    "bases": [
+      "fist",
+      "steps"
+    ]
+  },
+  "teaching": [
+    {
+      "id": "teaching-312",
+      "teacher": "player",
+      "student": "han_seok",
+      "art": "created_291",
+      "allowTeaching": false,
+      "cards": [
+        "created_291_1"
+      ],
+      "at": 128173,
+      "factId": "fact-310"
+    }
+  ],
+  "valid": true
+}

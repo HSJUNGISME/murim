@@ -35,7 +35,7 @@ export function combatOptions(s:State,c:Combat,id:string){return [...basics,...a
 export function chooseIntent(s:State,c:Combat,id:string){const p=characterById(s,id)!,n=characterById(s,c.actors.find(a=>a!==id)!)!,personality=p.profile?.personality,e=relationship(s,id,n.id),post=c.postures[id];
  return combatOptions(s,c,id).filter(o=>!o.reason).map(({t})=>{let score=0;
  if(t.intent==='yield')score=c.mode!=='lethal'&&p.hp<30?100:-50;
- if(t.intent==='leave')score=p.hp<30||p.realm-n.realm<=-3?80:0;
+ if(t.intent==='leave'){const dependents=s.family.links.some(l=>l.kind==='guardian'&&l.from===id&&l.knownBy.includes(id)&&!s.facts.some(f=>f.deaths?.includes(l.to)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)));score=p.hp<(dependents?50:30)||post.observed.includes('attack')&&p.realm-n.realm<=-3?80:0;}
  if(t.intent==='negotiate')score=e.fear>=20||p.hp<45?45:0;
  if(t.intent==='attack'||t.intent==='argue')score=28+(personality?.courage??50)/10+(e.resentment/10)+(t.power??0);
  if(t.intent==='counter')score=35+(personality?.patience??50)/10;
@@ -93,6 +93,7 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
  if(c.mode==='lethal')for(const id of c.actors)if(damage[id]>=4){const kind=damage[id]>=8?'internal':'trauma',old=s.wuxue.injuries.find(i=>i.person===id&&i.kind===kind&&i.until>s.now);if(old){old.severity=Math.min(3,old.severity+1);old.until=Math.max(old.until,s.now+7*1440)}else s.wuxue.injuries.push({id:'injury-'+s.nextId++,person:id,kind:damage[id]>=8?'internal':'trauma',severity:damage[id]>=8?2:1,at:s.now,until:s.now+(damage[id]>=8?7:3)*1440,source:f.id,treated:false});}
  const dead=c.actors.filter(id=>!characterById(s,id)!.alive),yielded=c.actors.find(id=>technique(s,choices[id])!.intent==='yield'),left=c.actors.find(id=>technique(s,choices[id])!.intent==='leave'&&['success','critical_success'].includes(outcomes[id])),negotiator=c.actors.find(id=>technique(s,choices[id])!.intent==='negotiate'&&['success','critical_success'].includes(outcomes[id]));
  if(dead.length)endCombat(s,c,dead.length===2?'draw':'win',dead.length===1?c.actors.find(id=>id!==dead[0]):undefined);
+ else if(c.actors.every(id=>technique(s,choices[id])!.intent==='yield'))endCombat(s,c,'draw');
  else if(yielded)endCombat(s,c,'yield',c.actors.find(id=>id!==yielded));
  else if(left)endCombat(s,c,'escape');
  else if(negotiator&&(c.mode!=='lethal'||relationship(s,c.actors.find(id=>id!==negotiator)!,negotiator).resentment<40))endCombat(s,c,'negotiated');

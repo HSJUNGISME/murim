@@ -1,5 +1,21 @@
 # DATA SCHEMA v1.1
 
+## P2.2 무학 계약 — schema/content2 하위 호환 추가
+
+`wuxue`/martialSchema.ts를 추가하며 누락 시 빈 기본값으로 이관한다. 기존 v1/v2/P2.1의 worldId/분/RNG·인물ID/제어·무학일수/내공·가족/기억/예약은 재생성하지 않는다. Character.martial 외 별도의 신체/무공 소유 원본은 없다.
+
+| 필드 | 책임 |
+|---|---|
+| loadouts / techniqueUses / experience | 실제 ID별 편성·초식 운용 횟수·무공 운용/이해. 숙련 표시는 파생값 |
+| combats | actors 영구ID·유형/장소/세계분/기한·거리/자세/압박·사전 committed/합별 판정·종료 Fact. HP/qi 복제 없음 |
+| Combat.scene | 기존 사건 instance/step와 settled receipt. 원래 결과표 단일 정산, 간략 재처리/HP 중복0 |
+| injuries | 실제 인물/원인 Fact·외상/내상/정도/발생·회복 시각·치료 여부. 사망 원장은 기존 mortality만 사용 |
+| tools | 최소 수련 도구의 실제 소유자/지급자/시각. 전체 장비/경제나 자동 상속이 아님 |
+| creations / teachings / research | created_고유ID·창안자/기반/원리/두 typed 초식·근거, 실제 전수/재전수 허락, 되짚기 cooldown |
+
+기존12/24 ID를 보존하고 활성 초식은 declarative JSON/Zod로 검증한다. 창안 효과도 같은 bounded schema이며 코드/eval/실행 문자열이 없다. ID/참조·중복·소유/해금·편성·상태/시간·전승·기존 사건 연결을 검사한다. 새 인물에게 선대의 loadout/techniqueUses/experience/injury/creation ownership을 복사하지 않는다. 전투 저장/복원은 확정한 NPC 의도·내공/체력·RNG를 다시 생성하지 않는다. 기존 IndexedDB 원자성/백업과 JSON/gzip 검증은 동일하다.
+
+
 
 ## P2.1B~E 추가 계약 — schema/content2 유지
 

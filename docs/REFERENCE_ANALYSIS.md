@@ -1,5 +1,19 @@
 # REFERENCE ANALYSIS v1.1
 
+## P2.2 게임 디자인 공개 자료 확인 (2026-11-28)
+
+| 실제 확인한 공개 근거 | 확인 범위 | MURIM의 독자 적용/제안 |
+|---|---|---|
+| [Library of Ruina 공식 상점](https://store.steampowered.com/app/1256670/Library_Of_Ruina/) | 공식 검색 발췌의 카드/주사위 전투 소개. 직접 재열람은 연령 확인 화면으로 제한되어 전체 세부 규칙 미검증 | 카드간 공방을 선택→판정→다음 상태의 합으로 해석. 원작 주사위/카드 효과/수치 복제 없음 |
+| [Card Hunter 공식 플레이 가이드](https://www.cardhunter.com/how-to-play-card-hunter/) | 장비/편성에 따른 대처, 거리/이동·피해 카드와 기본 이동 접근을 설명 | 실제 소유 도구·거리 조건, 카드 밖 기본행동, 목적별 편성. 격자/장비 카드 드로우를 복제하지 않음 |
+| [Griftlands 공식 상점](https://store.steampowered.com/app/601840/Griftlands/) | 싸움/협상과 선택·관계/덱을 연결한다고 소개 | 비무/생사결 중 협상·이탈, 실제 Fact/관계·후속 사연 연결. 원작 협상 카드 규칙은 구현하지 않음 |
+| [The Scroll of Taiwu 공식 상점](https://store.steampowered.com/app/838350/The_Scroll_Of_Taiwu/) | 무학 조합/내공·길고 짧은 무기의 간격과 NPC 생애/전승을 소개 | 거리0~2·운용/내공·실제 전승자/계보를 생애와 연결. 부위별 타격·무기/문파 전체 체계는 미구현 |
+
+원작 전체 플레이나 수치 분석을 완료했다고 주장하지 않는다. MURIM의 D20·기존 경지 gate·관측 경계와 bounded 효과를 유지한다. 표의 적용은 설계자의 독자 제안/구현이며 원작 원고/카드/이미지/소스를 재배포하지 않았다.
+
+W&L MARTIAL_ARTS_LIBRARY의 기존6무공/12초식 ID·원리를 대조했다. CHARACTER_MARTIAL_ASSIGNMENT의 청무 초절정 등 상위 경지와 추가 무학은 저작 후보로 보존하고 실제 경지/비활성6종을 일괄 변경하지 않았다. 신규 효과 원고는 MURIM용으로 작성했다.
+
+
 외부 개념의 출처·확인 범위와 MURIM의 자체 설계를 분리한다. 원고·아트·코드·판정 규칙을 복제하지 않는다. 2026-11-27 문서 감사에서 접근한 결과를 기록한다. 엔진 계약은 EVENT_DESIGN/NPC_AUTONOMY가 기준이다.
 
 ## Wildermyth — 배역과 후보 평가
