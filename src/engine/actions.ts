@@ -1,3 +1,5 @@
+import {activeCombat,performMartial,martialOffer,teaching,healInjuries,injuryPenalty} from './martial';
+import {beginCombat,boutOffer,resolveExchange,combatOffer} from './combat';
 import {controlled,personal} from './control';
 import {socialOffer,performSocial} from './social';
 import {characterById} from './people';
@@ -35,7 +37,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={
+export const definitions:Record<string,Definition>={bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -66,6 +68,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   const p=personById(s,actorId);
   const q:Offer={action,label:def?.label??'',target,minutes:action==='train'?(amount??0)*1440:def?.minutes??0,fee:def?.fee??0,reason:'',detail:contest(action)?social[action].detail:''};
   if(!def||!p?.alive||p.hp<=0)q.reason='행동할 수 없는 상태입니다.';
+  else if(activeCombat(s,actorId)&&action!=='exchange')q.reason='현재 무학공방을 마치거나 이탈하세요.';
   else if(ageRestriction(s,actorId,action))q.reason=ageRestriction(s,actorId,action);
   else if(actorId===s.playerCharacterId&&personal(s).activity)q.reason='멈춘 수련을 먼저 마무리하세요.';
   else if(s.autonomy?.schedules[actorId]?.task&&!options.completing)q.reason='진행 중인 일정이 있습니다.';
@@ -76,6 +79,9 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
+  else if(action==='bout')return boutOffer(s,actorId,target);
+  else if(action==='exchange')return combatOffer(s,actorId,target);
+  else if(action==='martial')return martialOffer(s,actorId,target);
   else if(action==='social')return socialOffer(s,actorId,target,options.prepaid??0);
   else if(def.target==='event'){
     if(actorId!==s.playerCharacterId)q.reason='플레이어가 받은 사건입니다.';
@@ -195,6 +201,9 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='bout')return beginCombat(s,cmd);
+  if(q.action==='martial')return performMartial(s,cmd);
+  if(q.action==='exchange'){const error=resolveExchange(s,cmd);if(!error)finish(1);return error}
   if(q.action==='social'){const error=performSocial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='scene')return performSceneControl(s,cmd);
   if(q.action==='encounter'||q.action==='goal'){
@@ -222,9 +231,9 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
     case 'work':p.money+=100;text=narrate('work');break;
-    case 'rest':p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
+    case 'rest':healInjuries(s,p.id);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
     case 'explore':p.herbs++;text=narrate('explore');break;
-    case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));break;
+    case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));teaching(s,art!.teacher,p.id,art!.id,s.facts.at(-1)!.id);break;
     case 'train':
       record(s,p,undefined,'train',narrate('train',{art:art!.name}));
       if(options.scheduled){

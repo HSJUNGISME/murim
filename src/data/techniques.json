@@ -1,0 +1,236 @@
+[
+  {
+    "id": "breathing_1",
+    "art": "breathing",
+    "name": "정식",
+    "unlock": 0,
+    "cost": 0,
+    "range": [
+      0,
+      2
+    ],
+    "stance": "any",
+    "intent": "recover",
+    "power": 0,
+    "guard": 0,
+    "move": 0,
+    "recover": 2,
+    "tag": "breath",
+    "description": "날숨을 고르고 내공을 회복한다."
+  },
+  {
+    "id": "breathing_2",
+    "art": "breathing",
+    "name": "환식",
+    "unlock": 7,
+    "cost": 1,
+    "range": [
+      0,
+      2
+    ],
+    "stance": "any",
+    "intent": "guard",
+    "power": 0,
+    "guard": 3,
+    "move": 0,
+    "recover": 1,
+    "tag": "breath",
+    "description": "한 박자 지켜 몸을 정돈한다."
+  },
+  {
+    "id": "fist_1",
+    "art": "fist",
+    "name": "평산",
+    "unlock": 0,
+    "cost": 1,
+    "range": [
+      0,
+      0
+    ],
+    "stance": "any",
+    "intent": "attack",
+    "power": 6,
+    "guard": 0,
+    "move": 0,
+    "recover": 0,
+    "tag": "root",
+    "description": "붙은 거리에서 중심을 밀어 무너뜨린다."
+  },
+  {
+    "id": "fist_2",
+    "art": "fist",
+    "name": "귀근",
+    "unlock": 7,
+    "cost": 1,
+    "range": [
+      0,
+      0
+    ],
+    "stance": "any",
+    "intent": "counter",
+    "power": 4,
+    "guard": 2,
+    "move": 0,
+    "recover": 0,
+    "tag": "root",
+    "description": "지킨 다음 합에 되받는 짧은 권로.",
+    "requires": "guard"
+  },
+  {
+    "id": "steps_1",
+    "art": "steps",
+    "name": "등계",
+    "unlock": 0,
+    "cost": 0,
+    "range": [
+      1,
+      2
+    ],
+    "stance": "any",
+    "intent": "advance",
+    "power": 0,
+    "guard": 1,
+    "move": -1,
+    "recover": 0,
+    "tag": "flow",
+    "description": "간격을 좁히며 발의 중심을 세운다."
+  },
+  {
+    "id": "steps_2",
+    "art": "steps",
+    "name": "회계",
+    "unlock": 7,
+    "cost": 1,
+    "range": [
+      0,
+      1
+    ],
+    "stance": "any",
+    "intent": "retreat",
+    "power": 0,
+    "guard": 3,
+    "move": 1,
+    "recover": 0,
+    "tag": "flow",
+    "description": "물러서며 다음 공세의 거리를 바꾼다."
+  },
+  {
+    "id": "sword_1",
+    "art": "sword",
+    "name": "청풍인",
+    "unlock": 0,
+    "cost": 1,
+    "range": [
+      0,
+      1
+    ],
+    "stance": "any",
+    "intent": "attack",
+    "power": 6,
+    "guard": 0,
+    "move": 0,
+    "recover": 0,
+    "tag": "edge",
+    "description": "검로를 곧게 펴 중간 거리를 압박한다.",
+    "tool": "sword"
+  },
+  {
+    "id": "sword_2",
+    "art": "sword",
+    "name": "회풍",
+    "unlock": 7,
+    "cost": 2,
+    "range": [
+      0,
+      1
+    ],
+    "stance": "any",
+    "intent": "counter",
+    "power": 5,
+    "guard": 2,
+    "move": 0,
+    "recover": 0,
+    "tag": "edge",
+    "description": "관측한 공격을 회수 검로로 되받는다.",
+    "requires": "observed_attack",
+    "tool": "sword"
+  },
+  {
+    "id": "qing_breath_1",
+    "art": "qing_breath",
+    "name": "송정",
+    "unlock": 0,
+    "cost": 1,
+    "range": [
+      0,
+      2
+    ],
+    "stance": "any",
+    "intent": "recover",
+    "power": 0,
+    "guard": 1,
+    "move": 0,
+    "recover": 3,
+    "tag": "breath",
+    "description": "몸을 고정하고 호흡의 흐름을 잇는다."
+  },
+  {
+    "id": "qing_breath_2",
+    "art": "qing_breath",
+    "name": "계류",
+    "unlock": 7,
+    "cost": 1,
+    "range": [
+      0,
+      2
+    ],
+    "stance": "any",
+    "intent": "protect",
+    "power": 0,
+    "guard": 4,
+    "move": 0,
+    "recover": 0,
+    "tag": "shelter",
+    "description": "고른 호흡으로 자세를 지키고 피로를 줄인다."
+  },
+  {
+    "id": "escort_blade_1",
+    "art": "escort_blade",
+    "name": "개로",
+    "unlock": 0,
+    "cost": 2,
+    "range": [
+      0,
+      1
+    ],
+    "stance": "any",
+    "intent": "attack",
+    "power": 5,
+    "guard": 1,
+    "move": -1,
+    "recover": 0,
+    "tag": "edge",
+    "description": "앞으로 나서며 퇴로를 확보한다.",
+    "tool": "blade"
+  },
+  {
+    "id": "escort_blade_2",
+    "art": "escort_blade",
+    "name": "호행",
+    "unlock": 7,
+    "cost": 1,
+    "range": [
+      0,
+      1
+    ],
+    "stance": "any",
+    "intent": "protect",
+    "power": 2,
+    "guard": 4,
+    "move": 1,
+    "recover": 0,
+    "tag": "shelter",
+    "description": "공세를 거두어 상대와 거리를 벌린다.",
+    "tool": "blade"
+  }
+]

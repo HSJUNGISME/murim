@@ -1,3 +1,4 @@
+import {activeCombat} from './martial';
 import {allCharacters} from './people';
 import {controlled,personal} from './control';
 import {familyOffer} from './family';
@@ -22,7 +23,7 @@ export function initializeAutonomy(s:State){
 export {travelling} from './people';
 import {travelling} from './people';
 export function nextAutonomy(s:State,exclude?:string){
- return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude&&id!==s.playerCharacterId).map(([,a])=>a.next)):Infinity;
+ return s.autonomy?Math.min(...Object.entries(s.autonomy.schedules).filter(([id])=>id!==exclude&&id!==s.playerCharacterId&&!activeCombat(s,id)).map(([,a])=>a.next)):Infinity;
 }
 type Choice=Offer&{amount?:number;score:number;motive:Profile['shortGoal']};
 export function candidates(s:State,id:string,away?:string):Choice[]{
@@ -120,7 +121,7 @@ export function processAutonomy(s:State,exclude?:string,away?:string){
  if(!s.autonomy)return;
  const ids=Object.keys(s.autonomy.schedules).sort();
  for(const id of ids){
-  if(id===exclude||id===s.playerCharacterId)continue;
+  if(id===exclude||id===s.playerCharacterId||activeCombat(s,id))continue;
   const a=s.autonomy.schedules[id],p=s.npcs[id];
   if(a.next>s.now)continue;
   if(!p.alive||p.hp<=0){a.task=null;a.next=Number.MAX_SAFE_INTEGER;continue}
