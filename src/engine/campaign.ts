@@ -102,6 +102,7 @@ function discover(s:State,focus=true){
 export function observeCampaignDialogue(s:State,target:string){
  const c=s.campaign;
  if(s.playerCharacterId!=='player'||!c||c.phase!=='open'||!['han_seok','seo_yeon'].includes(target)||!campaignHere(s,target))return;
+ if(c.declined&&s.story&&s.story.phase!=='prologue')return;
  c.declined=false;discover(s,false);
  const first=target==='han_seok'?'han':'seo',second=first+'_detail';
  if(!c.heard.includes(first))visit(s,first,undefined,false);
@@ -139,7 +140,7 @@ export function performCampaign(s:State,cmd:Command){
  if(choice.kind==='discover'){discover(s);return ''}
  const c=s.campaign!;
  switch(choice.kind){
-  case 'dialogue':visit(s,choice.node!,choice.clue==='origin'?undefined:choice.clue);break;
+  case 'dialogue':c.declined=false;visit(s,choice.node!,choice.clue==='origin'?undefined:choice.clue);break;
   case 'plan':c.focus='approach';visit(s,'approach');break;
   case 'resolve':resolve(s,choice,cmd);break;
   case 'leave':c.focus=null;c.dismissed=campaignResultKnown(s);break;

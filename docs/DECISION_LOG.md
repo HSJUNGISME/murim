@@ -1,10 +1,25 @@
 # DECISION LOG v1.1
 
+## G2 · Story-driven Reformation (2026-11-30)
+
+근거: 최신 사용자 G2 통합 지시(기준5afa3d8). 새 제품 방향은 기존 세계/인물의 인과·단일 생애/폐기 정책을 유지하며 이야기-육성의 교차를 중심으로 삼는다.
+
+| ID | 상태 | 결정 |
+|---|---|---|
+| G2-01 | CONFIRMED | Story-driven Wuxia RPG. 무제한 자유 행동 중심 제품 방향을 이야기의 선택·육성 기간·실제 분기로 대체. NPC 독립 의사/지식·D20/공방·보호/카르마 배제는 보존 |
+| G2-02 | CONFIRMED | 기존 GM 위 Story Director. Chapter/Episode/Beat/Development/Branch/Outcome/Ending 역할 구분, 실제 결과와 인물 상태는 기존 원본을 참조 |
+| G2-03 | CONFIRMED | 기존 분 시간축/단일 scheduler. 수련의 정확한 장 경계 중단·잔여 보존, 비중단 활동의 사전 기간 검사. 읽기/메뉴 무효과 |
+| G2-04 | CONFIRMED | Narrative UI V4, Story/Development/Combat 중심·기존 V3 관리는 보조 화면. 기존 저장은 명시 진입하며 대화/공방/활동/캠페인·현재 인물 보존 |
+| G2-05 | DRAFT | 제1장 원고/3·10·14·16·24·32·40일 편성 및 상태별 연결. 실제 존재하는 기존 기한/결과를 우선하며 없는 운송을 소급 생성하지 않음. 전체 장편/최종 다중 엔딩은 미구현 |
+
+G1-01과 V11-01의 제품 중심 표현만 PARTIALLY SUPERSEDED → G2-01이다. G1-02~04의 회빙환 배경/전용 진행 폐기·단일 생애·구형 계승 보존, Q03/Q05의 미확정은 유지한다. 기존 개발 이력에 남은 P2.3 PLANNED/다세대 목표는 현행 목표가 아니다. 현재 구조는 STORY_ARCHITECTURE를 정본으로 따른다.
+
+
 ## G1 · Integrated Gameplay Reformation (2026-11-29)
 
 | ID | 상태 | 최신 사용자 결정/적용 |
 |---|---|---|
-| G1-01 | CONFIRMED | Character-driven Wuxia Sandbox RPG / Narrative-driven Sandbox / Single-Life Wuxia Experience. 성장·발견·인연, 실제 상황 속 자유 행동을 중심으로 재정렬 |
+| G1-01 | PARTIALLY SUPERSEDED → G2-01 (제품 중심) | Character-driven Wuxia Sandbox RPG / Narrative-driven Sandbox / Single-Life Wuxia Experience. 성장·발견·인연, 실제 상황 속 자유 행동을 중심으로 재정렬 |
 | G1-02 | CONFIRMED | 회귀/빙의/환생은 일반인과 함께 선택하는 스타팅 배경. 기존 공통 특성만 부여, 천명/체질/적성/난이도/저장과 분리. 전용 기억 해금/몸 적응·별도 과거 세계·역사 엔진 폐기 |
 | G1-03 | CONFIRMED | 실제 플레이어 사망으로 한 생애 종료. 사망 후 조작자 전환/후계자 선택/다세대 제품 목표 폐기. 기존 계승 저장의 현재 인물·실제 세계/과거 기록/인물 참조는 보존 |
 | G1-04 | CONFIRMED | 출생/성장·NPC 가족/혼인/자녀/사제/노화/사망·창안/전수·필요한 상속은 유지. 상황→인지→판단→행동→결과→변화→새 상황을 기존 공통 계약에 연결 |
@@ -100,7 +115,7 @@ CONFIRMED는 명시적인 사용자 결정, BASELINE은 개발 기준, DRAFT는 
 
 | ID | 상태 | 근거와 내용 | 대체·영향 |
 |---|---|---|---|
-| <a id="v11-01"></a>V11-01 | CONFIRMED | 사용자 v1.1 감사 요청. ABSOLUTE SANDBOX TRPG, 공통 행동·독립 의사, 핵심 인물 보호와 전역 선악 배제 | C03 제품 표현을 대체. C15의 판정·세계 제약은 유지 |
+| <a id="v11-01"></a>V11-01 | PARTIALLY SUPERSEDED → G2-01 (제품 중심) | 사용자 v1.1 감사 요청. ABSOLUTE SANDBOX TRPG, 공통 행동·독립 의사, 핵심 인물 보호와 전역 선악 배제 | C03 제품 표현을 대체. C15의 판정·세계 제약은 유지 |
 | <a id="v11-02"></a>V11-02 | CONFIRMED | 같은 요청. 20대 남성 무협 웹소설 독자, 성숙한 인간 군상, 결과와 서술 분리, NARRATIVE_POLICY 유지 | 기존 P1.1 FINAL 방향과 C24·C25·C28·C29를 구체화 |
 | <a id="v11-03"></a>V11-03 | CONFIRMED | 같은 요청의 13단계 로드맵. 규칙 기반 엔진 우선, Advanced AI Game Master는 P3 | D10 중 Alpha AI 시점과 기존 Alpha의 AI 실험 배치를 대체. C06의 장기 하이브리드 목표 유지 |
 | <a id="v11-04"></a>V11-04 | CONFIRMED | P1.2 UI 요청 및 이번 확인. Pretendard·로고 한자 서체·PC/모바일 구조 | 종전 UI v1.0의 제목 명조 및 모바일 하단 메뉴 제안을 대체 |

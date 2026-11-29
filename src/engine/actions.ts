@@ -1,3 +1,4 @@
+import {storyActionReason} from './storyDirector';
 import {excursionOffer,excursionClue,completeExcursion} from './excursions';
 import {checkAttribute,practice,potentialAfterAction,potentialOffer,performPotential,traitAmount,traitCheckBonus} from './characterPotential';
 import {lifeMartialOffer,performLifeMartial} from './martialLife';
@@ -67,6 +68,10 @@ export function breakthroughCondition(p:Person){
 }
 export type Offer={action:string;label:string;target?:string;minutes:number;fee:number;reason:string;detail:string};
 export function quote(s:State,actorId:string,action:string,target?:string,amount?:number,options:{completing?:boolean;prepaid?:number}={}):Offer {
+ const q=rawQuote(s,actorId,action,target,amount,options);if(!q.reason&&!options.completing)q.reason=storyActionReason(s,actorId,action,q.minutes);
+ if(!q.reason&&actorId===s.playerCharacterId&&action==='train'&&s.story?.phase==='development')q.detail+=' · 이야기 경계에서 정확히 멈추고 남은 수련을 보존한다.';return q;
+}
+function rawQuote(s:State,actorId:string,action:string,target?:string,amount?:number,options:{completing?:boolean;prepaid?:number}={}):Offer {
   const def=Object.hasOwn(definitions,action)?definitions[action]:undefined;
   const p=personById(s,actorId);
   const q:Offer={action,label:def?.label??'',target,minutes:action==='train'?(amount??0)*1440:def?.minutes??0,fee:def?.fee??0,reason:'',detail:contest(action)?social[action].detail:''};

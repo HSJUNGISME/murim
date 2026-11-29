@@ -11,9 +11,10 @@ export type {View,Act,Tab} from './shared';
 export function Play({v,act,save,newLife}:{v:View;act:Act;save:ReactNode;newLife:()=>void}){
  const [tab,setTab]=useState<Tab>('강호'),[personId,setPerson]=useState(v.selfId),[interactId,setInteract]=useState(''),[artId,setArt]=useState(''),[martialSection,setMartialSection]=useState<MartialSection>('도감'),[days,setDays]=useState(7),[card,setCard]=useState('');
  const person=(id:string)=>{setPerson(id);setTab('인물')};const art=(id:string)=>{setArt(id);setMartialSection(v.martial.created.some(c=>c.id===id)?'창안·전승':'도감');setTab('무학')};
- const perform:Act=(action,target,amount)=>{if(tab==='인물'||tab==='인연'||['talk','dialogue','bout','exchange','campaign','encounter','story','succeed','life_end','resume','cancel','travel','visit'].includes(action))setTab('강호');act(action,target,amount)};
+ const perform:Act=(action,target,amount)=>{if(tab==='인물'||tab==='인연'||['talk','dialogue','bout','exchange','campaign','encounter','director','story','succeed','life_end','resume','cancel','travel','visit'].includes(action))setTab('강호');act(action,target,amount)};
  useEffect(()=>{setPerson(v.selfId);setInteract('');setArt('');setCard('')},[v.selfId]);
  useEffect(()=>{setCard('')},[v.combat?.id,v.combat?.round]);
+ useEffect(()=>{if(v.story.mode==='story'||v.story.mode==='conclusion')setTab('강호')},[v.story.mode]);
  const context=(close:()=>void)=><ContextPanel v={v} person={id=>{close();person(id)}} go={t=>{close();setTab(t)}} act={(a,t,n)=>{close();perform(a,t,n)}}/>;
  return <GameShell v={v} tab={tab} go={setTab} self={()=>person(v.selfId)} context={context}>
  {tab==='강호'&&<NarrativeWorkspace newLife={newLife} v={v} act={perform} go={setTab} person={person} interactId={interactId} remember={setInteract} card={card} setCard={setCard}/>}
