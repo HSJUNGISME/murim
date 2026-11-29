@@ -1,4 +1,4 @@
-import {checkAttribute,practice,potentialAfterAction,potentialOffer,performPotential} from './characterPotential';
+import {checkAttribute,practice,potentialAfterAction,potentialOffer,performPotential,traitAmount} from './characterPotential';
 import {lifeMartialOffer,performLifeMartial} from './martialLife';
 import {activeCombat,performMartial,martialOffer,teaching,healInjuries,injuryPenalty} from './martial';
 import {beginCombat,boutOffer,resolveExchange,combatOffer} from './combat';
@@ -243,9 +243,9 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
-    case 'work':p.money+=s.characterRules.difficulty==='easy'?120:s.characterRules.difficulty==='hard'?80:100;text=narrate('work');break;
-    case 'rest':healInjuries(s,p.id);if(p.profile)p.profile.fatigue=Math.max(0,p.profile.fatigue-30);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
-    case 'explore':p.herbs++;text=narrate('explore');break;
+    case 'work':{const wage=s.characterRules.difficulty==='easy'?120:s.characterRules.difficulty==='hard'?80:100;p.money+=wage;text=s.characterRules.contextual?'하루 동안 일하고 품삯 '+((wage+traitAmount(p,'work','money'))/100)+'량을 받았다.':narrate('work');break;}break;
+    case 'rest':healInjuries(s,p.id);if(p.profile)p.profile.fatigue=Math.max(0,p.profile.fatigue-30);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=s.characterRules.contextual?'하루를 쉬며 몸과 기운을 추슬렀다. 숙박비 '+q.fee/100+'량을 냈다.':narrate('rest');break;
+    case 'explore':p.herbs+=s.characterRules.contextual&&checkAttribute(s,p,'perception')>=8?2:1;text=s.characterRules.contextual&&checkAttribute(s,p,'perception')>=8?'작은 잎맥의 차이를 살펴 약초 두 묶음을 골랐다.':narrate('explore');break;
     case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));teaching(s,art!.teacher,p.id,art!.id,s.facts.at(-1)!.id);break;
     case 'train':
       record(s,p,undefined,'train',narrate('train',{art:art!.name}));

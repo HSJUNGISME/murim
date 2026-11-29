@@ -1,3 +1,4 @@
+import {reactToExperience} from './characterPotential';
 import {personal} from './control';
 import {observeRelationship} from './social';
 import {characterById} from './people';
@@ -27,6 +28,7 @@ export function learnFact(s:State,owner:string,factId:string,text:string,source:
  observeRelationship(s,owner,factId);
  if(owner!=='player'&&!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===factId))
   s.eventSystem.knowledge.push({owner,factId,at:s.now,source});
+ reactToExperience(s,owner,factId);
 }
 export function recordWorldFact(s:State,data:Omit<State['facts'][number],'id'|'at'>){
  const fact={id:'fact-'+s.nextId++,at:s.now,...data};s.facts.push(fact);return fact;
@@ -34,5 +36,5 @@ export function recordWorldFact(s:State,data:Omit<State['facts'][number],'id'|'a
 export function informPlayer(s:State,factId:string,text:string,source='직접 경험'){
  if(s.playerCharacterId!=='player'&&!s.eventSystem.knowledge.some(k=>k.owner===s.playerCharacterId&&k.factId===factId))learnFact(s,s.playerCharacterId,factId,text,source==='직접 경험'?'experienced':'received');
  if(!personal(s).claims.some(c=>c.factId===factId))personal(s).claims.push({factId,at:s.now,text,source});
- personal(s).lastResult=text;
+ personal(s).lastResult=text;reactToExperience(s,s.playerCharacterId,factId);
 }

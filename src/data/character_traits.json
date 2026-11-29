@@ -7,7 +7,11 @@
     "description": "오래 버티는 몸. 생업 뒤 피로가 덜 쌓인다.",
     "action": "work",
     "effect": "fatigue",
-    "amount": -5
+    "amount": -5,
+    "rarity": "U",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "bod_recovery",
@@ -17,7 +21,11 @@
     "description": "휴식에서 체력을 조금 더 회복한다. 중상 치료를 대신하지 않는다.",
     "action": "rest",
     "effect": "health",
-    "amount": 5
+    "amount": 5,
+    "rarity": "U",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_quiet",
@@ -27,7 +35,12 @@
     "description": "긴 말보다 몸에 익히는 공부를 택한다. 수련 진척이 늘지만 사교 후보 선호가 낮다.",
     "action": "train",
     "effect": "practice",
-    "amount": 5
+    "amount": 5,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": [],
+    "socialPenalty": -5
   },
   {
     "id": "tem_cautious",
@@ -37,7 +50,11 @@
     "description": "위험한 겨룸보다 준비와 휴식을 우선한다.",
     "action": "spar",
     "effect": "utility",
-    "amount": -12
+    "amount": -12,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_competitive",
@@ -47,7 +64,11 @@
     "description": "합의된 겨룸에서 자신을 확인하려 한다.",
     "action": "spar",
     "effect": "utility",
-    "amount": 12
+    "amount": 12,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_diligent",
@@ -57,7 +78,11 @@
     "description": "생업을 꾸준히 이어가며 품삯을 조금 더 모은다.",
     "action": "work",
     "effect": "money",
-    "amount": 10
+    "amount": 10,
+    "rarity": "C",
+    "acquisition": "initial_or_sustained_work",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_curious",
@@ -67,7 +92,11 @@
     "description": "알 수 없는 원리를 실제 수련에서 더 오래 살핀다.",
     "action": "train",
     "effect": "practice",
-    "amount": 10
+    "amount": 10,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_rulebound",
@@ -77,7 +106,11 @@
     "description": "약속된 절차를 중시하며 기만을 꺼린다.",
     "action": "deceive",
     "effect": "utility",
-    "amount": -18
+    "amount": -18,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_pragmatic",
@@ -87,7 +120,11 @@
     "description": "생계와 자산을 먼저 확보하려 한다.",
     "action": "work",
     "effect": "utility",
-    "amount": 12
+    "amount": 12,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "tem_flexible",
@@ -97,7 +134,11 @@
     "description": "대안을 찾는 문답을 선호한다.",
     "action": "persuade",
     "effect": "utility",
-    "amount": 10
+    "amount": 10,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "mar_counter",
@@ -107,7 +148,11 @@
     "description": "다시 겨룰 때를 기다리며 회복을 우선한다.",
     "action": "rest",
     "effect": "utility",
-    "amount": 8
+    "amount": 8,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   },
   {
     "id": "mar_matchup",
@@ -117,6 +162,10 @@
     "description": "실제 무학의 차이를 수련으로 비교한다.",
     "action": "train",
     "effect": "practice",
-    "amount": 5
+    "amount": 5,
+    "rarity": "C",
+    "acquisition": "initial",
+    "revealAfter": 3,
+    "incompatible": []
   }
 ]
