@@ -3,7 +3,7 @@ import {dateText} from '../engine/game';
 import {type View} from './shared';
 export function ChronicleWorkspace({v,person}:{v:View;person:(id:string)=>void}){
  const [scope,setScope]=useState('전체'),[filter,setFilter]=useState('전체'),[fold,compress]=useState(true),[subject,setSubject]=useState('');
- const records=v.chronicle.filter(e=>(filter==='전체'||e.category===filter)&&(!subject||e.actors.some(a=>a.id===subject))&&(scope==='전체'||scope==='개인 기록'&&e.actors.some(a=>a.id===v.selfId)||scope==='생애 기록'&&/^(birth|grow|birthday|social|family|learn|breakthrough|succession|death|life_end)(_|$)/.test(e.kind)||scope==='강호열전'&&e.deaths.length>0||scope==='강호 소식'&&e.category==='강호 소식'));
+ const records=v.chronicle.filter(e=>(filter==='전체'||e.category===filter)&&(!subject||e.actors.some(a=>a.id===subject))&&(scope==='전체'||scope==='개인 기록'&&e.actors.some(a=>a.id===v.selfId)||scope==='생애 기록'&&/^(birth|grow|birthday|social|family|learn|breakthrough|succession|death|life_end|character|fate)(_|$)/.test(e.kind)||scope==='강호열전'&&e.deaths.length>0||scope==='강호 소식'&&e.category==='강호 소식'));
  const people=[...new Map(v.chronicle.flatMap(c=>c.actors).map(a=>[a.id,a])).values()];
  const rows:{entry:typeof records[number];count:number}[]=[];
  for(const entry of records){const prev=rows.at(-1);if(fold&&entry.category==='일상'&&prev?.entry.kind===entry.kind&&prev.entry.text===entry.text){prev.count++;continue}rows.push({entry,count:1})}

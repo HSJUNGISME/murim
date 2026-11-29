@@ -57,3 +57,6 @@ button{border:1px solid var(--line);border-radius:0;background:transparent;color
 .action-dock .action-row{width:auto;padding:8px 13px;min-width:90px;border:0;gap:0}.action-dock .action-row small{font-size:11px}
 .personal-goals progress{width:100%;height:4px;accent-color:var(--jade)}
 .skip-link:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* P2.3: extend the existing editorial workspaces without a new navigation layer. */
+.creation-settings{border:0;border-top:1px solid var(--line);padding:20px 0;margin:24px 0}.creation-settings legend{font-size:18px;font-weight:500;padding-right:14px}.creation-preview{margin:20px 0}.creation-preview .attribute-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.known-qualities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}.known-qualities p{margin:8px 0}.advanced .fields{margin:16px 0}.new-game select{max-width:100%}@media(max-width:800px){.known-qualities{grid-template-columns:repeat(2,minmax(0,1fr))}.creation-preview .attribute-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

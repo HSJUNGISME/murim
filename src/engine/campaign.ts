@@ -118,7 +118,7 @@ function resolve(s:State,choice:CampaignChoice,cmd:Command){
  }
  let outcome:State['facts'][number]['outcome']='success';
  if(choice.action){
-  const error=performAction(s,{...cmd,action:choice.action,target:choice.person},{scheduled:true});
+  const error=performAction(s,{...cmd,action:choice.action,target:choice.person},{scheduled:true,preserveCheck:true});
   if(error)throw Error(error);
   if(choice.method==='mediate')outcome=s.facts.at(-1)!.outcome!;
  }else transferAsset(s,'player','seo_yeon','money',choice.cost);

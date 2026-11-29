@@ -160,7 +160,7 @@ function record(s:State,p:Person,other:Person|undefined,kind:string,text:string,
     personal(s).claims.push({factId:hiddenDeceit&&other===controlled(s)?receipt!.id:id,at:s.now,text,source:'직접 경험'});personal(s).lastResult=text;
   }
 }
-function resolveContest(s:State,p:Person,n:Person,id:Contest){
+function resolveContest(s:State,p:Person,n:Person,id:Contest,preserveCheck=false){
   if(id==='aid'&&p.id!==s.playerCharacterId&&n.id===s.playerCharacterId){
     const template=stories.find(t=>t.intent==='aid');
     if(template)beginStory(s,template.id,{initiator:p.id});
@@ -174,7 +174,8 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest){
   const physical=id==='spar'||id==='hostile';
   const willingness=Math.max(-4,Math.min(4,Math.floor((trust-30)/10)+(n.affiliation===p.affiliation?1:0)
     +(id==='aid'&&n.goal.includes('환자')?2:0)));
-  const check={die:roll(s),modifier:checkAttribute(s,p,physical?'strength':id==='deceive'?'strategy':id==='threaten'?'will':'speech')+(physical?4*(p.realm-n.realm):willingness),dc:11+checkAttribute(s,n,physical?'agility':'will')};
+  const attribute=(who:Person,a:Parameters<typeof checkAttribute>[2])=>preserveCheck?who.insight:checkAttribute(s,who,a);
+  const check={die:roll(s),modifier:attribute(p,physical?'strength':id==='deceive'?'strategy':id==='threaten'?'will':'speech')+(physical?4*(p.realm-n.realm):willingness),dc:11+attribute(n,physical?'agility':'will')};
   const margin=check.die+check.modifier-check.dc;
   const result=classify(margin);
   applyContest(s,p,n,id,result,check);
@@ -195,8 +196,8 @@ function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typ
 function narrate(key:keyof typeof prose,values:Record<string,string>={}){
   return prose[key].replace(/\{(actor|target|art|place|fare)\}/g,(_,field:string)=>values[field]??'');
 }
-export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{const start=s.facts.length,now=s.now;const error=executeAction(s,cmd,options);if(!error&&(options.scheduled||s.now>now))potentialAfterAction(s,cmd,start);return error;}
-function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{
+export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number;preserveCheck?:boolean}={}):string{const start=s.facts.length,now=s.now;const error=executeAction(s,cmd,options);if(!error&&(options.scheduled||s.now>now))potentialAfterAction(s,cmd,start);return error;}
+function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number;preserveCheck?:boolean}={}):string{
   const actorId=cmd.actorId??s.playerCharacterId;
   const target=cmd.target??(cmd.action==='buy'?'han_seok':cmd.action==='spar'?'jin_mugyeol':undefined);
   const q=quote(s,actorId,cmd.action,target,cmd.amount,{completing:options.scheduled,prepaid:options.prepaid});
@@ -230,7 +231,7 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
   }
   p.money-=q.fee-(options.prepaid??0);
   let text='';
-  if(contest(q.action))resolveContest(s,p,n!,q.action);
+  if(contest(q.action))resolveContest(s,p,n!,q.action,options.preserveCheck);
   else switch(q.action){
     case 'story':if(!beginStory(s,target!))return '사건 조건이 바뀌었습니다.';break;
     case 'trial':if(!triggerEvent(s,'trial','qing_mu'))return '시험 조건이 바뀌었습니다.';break;
@@ -243,7 +244,7 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
-    case 'work':{const wage=s.characterRules.difficulty==='easy'?120:s.characterRules.difficulty==='hard'?80:100;p.money+=wage;text=s.characterRules.contextual?'하루 동안 일하고 품삯 '+((wage+traitAmount(p,'work','money'))/100)+'량을 받았다.':narrate('work');break;}break;
+    case 'work':{const wage=s.characterRules.difficulty==='easy'?120:s.characterRules.difficulty==='hard'?80:100;p.money+=wage;text=s.characterRules.contextual?'하루 동안 일하고 품삯 '+(wage/100)+'량을 받았다.'+(traitAmount(p,'work','money')?' 근면성실한 일손의 추가 품삯 '+traitAmount(p,'work','money')/100+'량을 더 받았다.':''):narrate('work');break;}break;
     case 'rest':healInjuries(s,p.id);if(p.profile)p.profile.fatigue=Math.max(0,p.profile.fatigue-30);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=s.characterRules.contextual?'하루를 쉬며 몸과 기운을 추슬렀다. 숙박비 '+q.fee/100+'량을 냈다.':narrate('rest');break;
     case 'explore':p.herbs+=s.characterRules.contextual&&checkAttribute(s,p,'perception')>=8?2:1;text=s.characterRules.contextual&&checkAttribute(s,p,'perception')>=8?'작은 잎맥의 차이를 살펴 약초 두 묶음을 골랐다.':narrate('explore');break;
     case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));teaching(s,art!.teacher,p.id,art!.id,s.facts.at(-1)!.id);break;
