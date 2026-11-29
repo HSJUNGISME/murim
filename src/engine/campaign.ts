@@ -101,7 +101,7 @@ function discover(s:State,focus=true){
 }
 export function observeCampaignDialogue(s:State,target:string){
  const c=s.campaign;
- if(!c||c.phase!=='open'||!['han_seok','seo_yeon'].includes(target)||!campaignHere(s,target))return;
+ if(s.playerCharacterId!=='player'||!c||c.phase!=='open'||!['han_seok','seo_yeon'].includes(target)||!campaignHere(s,target))return;
  c.declined=false;discover(s,false);
  const first=target==='han_seok'?'han':'seo',second=first+'_detail';
  if(!c.heard.includes(first))visit(s,first,undefined,false);

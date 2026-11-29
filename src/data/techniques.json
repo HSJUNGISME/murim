@@ -66,7 +66,7 @@
       0,
       0
     ],
-    "stance": "any",
+    "stance": "guarded",
     "intent": "counter",
     "power": 4,
     "guard": 2,
@@ -144,7 +144,7 @@
       0,
       1
     ],
-    "stance": "any",
+    "stance": "guarded",
     "intent": "counter",
     "power": 5,
     "guard": 2,
@@ -165,7 +165,7 @@
       0,
       2
     ],
-    "stance": "any",
+    "stance": "steady",
     "intent": "recover",
     "power": 0,
     "guard": 1,
@@ -191,7 +191,8 @@
     "move": 0,
     "recover": 0,
     "tag": "shelter",
-    "description": "고른 호흡으로 자세를 지키고 피로를 줄인다."
+    "description": "고른 호흡으로 자세를 지키고 피로를 줄인다.",
+    "fatigueRelief": 6
   },
   {
     "id": "escort_blade_1",
@@ -203,7 +204,7 @@
       0,
       1
     ],
-    "stance": "any",
+    "stance": "steady",
     "intent": "attack",
     "power": 5,
     "guard": 1,

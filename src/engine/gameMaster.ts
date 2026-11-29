@@ -1,3 +1,4 @@
+import {excursionScene} from './excursions';
 import {controlled,personal} from './control';
 import type {State} from './game';
 import {campaignContent as data} from './campaignContent';
@@ -70,6 +71,11 @@ export function selectSceneCandidates(s:State):{priority:number;scene:GMScene}[]
  const add=(priority:number,scene:GMScene|null)=>{if(scene)candidates.push({priority,scene})};
  const d=selectDialogue(s);
  if(d)add(120,{id:'dialogue',source:'dialogue',title:'대화 · '+d.speaker,type:'대화',text:d.speech,focused:true,participant:d.speaker,deadline:null,clues:[],options:[...d.topics,...d.options].map(q=>decorate(q,'대화'))});
+ const start=personal(s).claims.find(c=>s.facts.some(f=>f.id===c.factId&&f.kind==='start'));
+ if(s.scenario==='aspirant'&&controlled(s).location==='qingcheng'&&start&&allowedFact(s,start.factId)&&!personal(s).claims.some(c=>s.facts.some(f=>f.id===c.factId&&['dialogue','learn','trial'].includes(f.kind)))){
+  const teacher=s.npcs.qing_mu;if(teacher.alive&&teacher.hp>0&&teacher.location==='qingcheng'&&!travelling(s,teacher.id)&&!s.autonomy?.schedules[teacher.id]?.task)add(35,{id:start.factId,source:'activity',title:'산문에서 묻는 까닭',type:'첫 만남',text:'청무는 들고 온 짐보다 산문을 두드린 까닭을 먼저 물었다. 어떤 무공을 배우고 싶은지, 아직 모르겠는지 말할 수 있다. 먼저 생업을 구하거나 다른 길로 떠나도 산문의 시간은 흐른다.',participant:teacher.name,focused:false,deadline:null,clues:[],options:[decorate(quote(s,s.playerCharacterId,'talk',teacher.id),'내 뜻을 말한다'),decorate(quote(s,s.playerCharacterId,'learn','steps'),'기초 보법을 청한다'),decorate(sceneControlOffer(s,'dismiss:'+start.factId),'다른 삶을 선택한다')]});
+ }
+ const journey=excursionScene(s);if(journey&&allowedFact(s,journey.fact.id))add(90,{id:journey.fact.id,source:'activity',title:journey.definition.name+'에서 확인한 것',type:'발견 이후',text:journey.fact.text,focused:false,deadline:null,clues:[{id:journey.fact.id,label:'직접 왕복하며 확인한 길과 배움'}],options:[decorate(sceneControlOffer(s,'dismiss:'+journey.fact.id),'내 일로 돌아간다')]});
  const c=campaignScene(s);
  if(c)add(c.focused?110:s.campaign?.runId||s.campaign?.resultFact?85:30,{...c,id:'campaign',source:'campaign'});
  const e=selectEncounterScene(s);
@@ -101,3 +107,8 @@ export function selectSceneCandidates(s:State):{priority:number;scene:GMScene}[]
 }
 /** Pure provider selection. No world mutation, casting or RNG on read. */
 export function selectGameMaster(s:State){return selectSceneCandidates(s)[0]?.scene??null}
+
+/** A thread is a projection of known cause IDs, not an additional narrative state. */
+export function selectStoryThread(s:State,sceneId?:string){const known=new Map(personal(s).claims.map(c=>[c.factId,c]));const facts=new Map(s.facts.map(f=>[f.id,f]));const i=[...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].find(i=>i.id===sceneId);const root=i?(i.result&&known.has(i.result)?i.result:i.sign):sceneId==='campaign'?s.campaign?.resultFact??s.campaign?.clues.origin:sceneId&&facts.has(sceneId)?sceneId:personal(s).claims.at(-1)?.factId;const visited=new Set<string>(),result:{id:string;at:number;text:string}[]=[];
+ function visit(id:string,depth:number){if(depth>5||visited.has(id)||!known.has(id))return;visited.add(id);const f=facts.get(id);if(!f)return;for(const source of f.causeIds??[])visit(source,depth+1);result.push({id,at:f.at,text:known.get(id)!.text});}if(root)visit(root,0);return result.slice(-5);
+}

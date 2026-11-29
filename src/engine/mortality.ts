@@ -3,7 +3,6 @@ import type {Offer} from './actions';
 import {allCharacters,characterById,travelling} from './people';
 import {controlled,personal} from './control';
 import {currentAge,processLifecycle} from './lifecycle';
-import {initialGoals} from './goalState';
 import {recordWorldFact,learnFact,informPlayer,transferAsset} from './effects';
 import {knows} from './bonds';
 import {queueNotice} from './family';
@@ -28,7 +27,7 @@ export function processMortality(s:State){
   }
   if(p.alive)continue;
   const schedule=s.autonomy?.schedules[p.id];if(schedule?.task){p.money+=schedule.task.fee;schedule.task=null;schedule.next=Number.MAX_SAFE_INTEGER}
-  if(p.id===s.playerCharacterId)personal(s).activity=null;
+  if(p.id===s.playerCharacterId){personal(s).activity=null;s.mortality.ended=true;}
   processLifecycle(s);
   if(!s.mortality.records.some(r=>r.person===p.id)){
    const source=s.facts.find(f=>f.deaths?.includes(p.id));
@@ -79,16 +78,9 @@ export function inherit(s:State,cmd:Command){const actor=cmd.actorId??s.playerCh
  transferAsset(s,dead.id,actor,'money',a.money);transferAsset(s,dead.id,actor,'herbs',a.herbs);
  const f=recordWorldFact(s,{kind:'inheritance',text:characterById(s,actor)!.name+'은 남겨진 은량 '+a.money/100+'량과 약초 '+a.herbs+'묶음을 인수했다.',actorIds:[actor,dead.id]});a.receipt=f.id;learnFact(s,actor,f.id,f.text);if(actor===s.playerCharacterId)informPlayer(s,f.id,f.text);return '';
 }
-export function successors(s:State){const dead=controlled(s);if(dead.alive||s.mortality.ended)return [];
- return allCharacters(s).filter(p=>p.alive&&p.id!==dead.id&&(s.family.links.some(l=>l.kind==='parent'&&l.from===dead.id&&l.to===p.id&&l.knownBy.includes(dead.id))||s.social.proposals.some(r=>r.status==='accepted'&&(r.kind==='mentor'&&r.from===p.id&&r.to===dead.id)&&s.facts.some(f=>f.kind==='lesson'&&f.actorIds?.[0]===dead.id&&f.actorIds[1]===p.id||f.kind==='learn'&&f.actorIds?.[0]===p.id&&f.actorIds[1]===dead.id))));
-}
-export function succeed(s:State,id:string){const from=s.playerCharacterId;if(!successors(s).some(p=>p.id===id))return '현재 적격한 후계자가 아닙니다.';
- if(s.mortality.successions.some(r=>r.from===from))return '이미 계승한 생애입니다.';
- const p=characterById(s,id)!,a=s.autonomy?.schedules[id];if(a){if(a.task)p.money+=a.task.fee;a.task=null;a.next=Number.MAX_SAFE_INTEGER}
- const claims=physicalClaims(s,id);s.lives[id]??={claims:[...new Map(claims.map(c=>[c.factId,{...c}])).values()],goals:initialGoals(),activity:null,seen:{},newsSummary:[],lastResult:p.name+'의 삶을 이어간다.'};
- s.playerCharacterId=id;s.eventSystem.encounters.focus=null;s.dialogue.session=null;if(s.campaign)s.campaign.focus=null;
- const f=recordWorldFact(s,{kind:'succession',text:p.name+'의 시점으로 삶을 이어간다. 앞선 인물의 삶과 기억은 그 인물의 기록에 남았다.',actorIds:[id]});learnFact(s,id,f.id,f.text);informPlayer(s,f.id,f.text);s.mortality.successions.push({from,to:id,at:s.now,factId:f.id});return '';
-}
+export function successors(_s:State){return [] as State['player'][]}
+/** Rejection-only compatibility boundary. Historical succession records remain valid. */
+export function succeed(_s:State,_id:string){return '단일 생애에서는 사망 뒤 다른 인물로 전환할 수 없습니다.'}
 export function mortalityError(s:State){const ids=new Set(allCharacters(s).map(p=>p.id)),facts=new Set(s.facts.map(f=>f.id));
  if(!ids.has(s.playerCharacterId)||s.playerCharacterId!=='player'&&!s.lives[s.playerCharacterId]||Object.keys(s.lives).some(id=>id==='player'||!ids.has(id)))return '조작 인물 참조 오류';
  for(const life of Object.values(s.lives))if(life.claims.some(c=>!facts.has(c.factId)||c.at>s.now)||Object.entries(life.seen).some(([id,r])=>!ids.has(id)||r.at>s.now)||life.goals.records.some(r=>!facts.has(r.factId)||r.ended>s.now))return '개인 생애 참조 오류';
@@ -103,4 +95,4 @@ export function mortalityError(s:State){const ids=new Set(allCharacters(s).map(p
  }
  if(controller!==s.playerCharacterId||Object.keys(s.lives).some(id=>!used.has(id)))return '조작 이력 오류';return '';
 }
-export function selectDeath(s:State){const p=controlled(s);if(p.alive)return null;const r=s.mortality.records.find(r=>r.person===p.id);return {name:p.name,age:p.age,at:r?.at??p.life?.death?.at??s.now,cause:r?.cause??'unknown',biography:(r?.knownFacts??physicalClaims(s,p.id).map(c=>c.factId)).map(id=>s.facts.find(f=>f.id===id)).filter((f):f is State['facts'][number]=>!!f).map(f=>({id:f.id,at:f.at,scope:f.actorIds?.includes(p.id)||f.deaths?.includes(p.id)?'직접 경험':'기억과 전언',text:physicalClaims(s,p.id).find(c=>c.factId===f.id)?.text??f.text})),successors:successors(s).map(p=>({id:p.id,name:p.name,age:p.age,profession:p.profession})),ended:s.mortality.ended}}
+export function selectDeath(s:State){const p=controlled(s);if(p.alive)return null;const r=s.mortality.records.find(r=>r.person===p.id);return {name:p.name,age:p.age,at:r?.at??p.life?.death?.at??s.now,cause:r?.cause??'unknown',biography:(r?.knownFacts??physicalClaims(s,p.id).map(c=>c.factId)).map(id=>s.facts.find(f=>f.id===id)).filter((f):f is State['facts'][number]=>!!f).map(f=>({id:f.id,at:f.at,scope:f.actorIds?.includes(p.id)||f.deaths?.includes(p.id)?'직접 경험':'기억과 전언',text:physicalClaims(s,p.id).find(c=>c.factId===f.id)?.text??f.text})),ended:s.mortality.ended}}

@@ -1,10 +1,11 @@
+import {practice} from './characterPotential';
 import {beginCombat,boutOffer} from './combat';
 import {characterById} from './people';
 import {controlled,personal} from './control';
 import type {Command,State} from './game';
 import type {Offer} from './actions';
 import {quote,performAction} from './actions';
-import {encounters,expansionEncounters,allEncounters,type EncounterTemplate,type SceneEffect} from './encounterContent';
+import {encounters,playableEpisodes as expansionEncounters,allEncounters,type EncounterTemplate,type SceneEffect} from './encounterContent';
 import {matches} from './eventConditions';
 import {bindRoles} from './correspondence';
 import {weightedPick} from './events';
@@ -28,7 +29,7 @@ function available(s:State,i:Instance,away?:string,allowRoutine=false){return (!
 })}
 function affordable(s:State,i:Instance,effects:SceneEffect[]){
  const balances=new Map<string,number>();
- for(const e of effects)if(e.op==='asset'){
+ for(const e of effects)if(e.op==='practice'){const id=e.who==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.who]??e.who);if(byId(s,id)?.martial[e.art]===undefined)return false;}else if(e.op==='asset'){
   const from=e.from==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.from]??e.from),to=e.to==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.to]??e.to),p=byId(s,from);
   if(!p)return false;const key=from+'>'+e.resource,balance=(balances.get(key)??p[e.resource])-e.amount;
   if(balance<0)return false;balances.set(key,balance);
@@ -43,8 +44,9 @@ function apply(s:State,i:Instance,effects:SceneEffect[]){
    const from=e.from==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.from]??e.from),to=e.to==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.to]??e.to);
    if(to==='sink')byId(s,from)[e.resource]-=e.amount;else transferAsset(s,from,to,e.resource,e.amount);
   }else if(e.op==='relation')changeTrust(s,e.who==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.who]??e.who),e.amount,e.toward==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.toward]??e.toward));
-  else {const p=byId(s,i.bindings[e.who]??e.who);if(!p?.alive||p.hp<=0)continue;
-   if(e.op==='purpose'){p.goal=e.goal;if(e.profession)p.profession=e.profession;if(p.profile){p.profile.longGoal=e.goal;p.profile.shortGoal=e.motive}}
+  else {const p=byId(s,e.who==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.who]??e.who));if(!p?.alive||p.hp<=0)continue;
+   if(e.op==='practice')practice(s,p,e.art,e.days);
+   else if(e.op==='purpose'){p.goal=e.goal;if(e.profession)p.profession=e.profession;if(p.profile){p.profile.longGoal=e.goal;p.profile.shortGoal=e.motive}}
    else if(e.op==='health')p.hp=Math.max(1,Math.min(100,p.hp+e.amount));
    else if(p.profile)p.profile.fatigue=Math.max(0,Math.min(100,p.profile.fatigue+e.amount));
   }
@@ -237,13 +239,13 @@ export function selectEncounterScene(s:State,id?:string){
  const t=catalog(i),ended=i.status!=='active';
  const result=i.result&&known(s,i.result)?s.facts.find(f=>f.id===i.result):undefined;
  const options:Offer[]=[];
- const targets:string[]=ended?[...(result?['finish_scene']:['inquire','leave'])]:!available(s,i)?['leave']:
+ const targets:string[]=ended?[...(result?(t.autoContinue?[]:['finish_scene']):['inquire','leave'])]:!available(s,i)?['leave']:
   [...t.intents.map(j=>'intent_'+j.id),...(i.intent?t.steps.filter(st=>(st.kind==='inspect'||st.intent==='any'||st.intent===i.intent)&&st.requires.every(c=>!!i.clues[c])&&!i.done.includes(st.id)&&!i.attempts.includes(preparation(s,i,st))&&(!st.evidence||!!evidence(s,st))).map(st=>st.id):[]),'defer','decline','leave'];
  if(result&&i.status==='resolved'){const q=quote(s,s.playerCharacterId,t.next.action,t.next.role?i.bindings[t.next.role]:t.next.target);if(!q.reason)options.push({...q,label:t.next.label})}
  for(const st of t.steps.filter(st=>['attack','spar'].includes(st.kind))){const q=encounterCombatOffer(s,i.id+':'+st.id);if(!q.reason)options.push(q)}
  for(const c of targets.filter(c=>c!=='decline'||i.participation!=='declined')){const q=encounterOffer(s,i.id+':'+c);if(!q.reason||!['inquire'].includes(c))options.push(q)}
  const latest=[...personal(s).claims].reverse().find(c=>s.facts.some(f=>f.id===c.factId&&f.causeIds?.includes(i.sign)&&['encounter_step','scene_medicine','encounter_refused'].includes(f.kind)));
- return {instanceId:i.id,title:t.title,type:ended?'결과':t.type==='conflict'?'충돌':'복합 과제',text:result?.text??(!available(s,i)?'함께할 인물이나 일정이 달라졌다. 지금 이 구성의 이야기를 이어갈 수 없다.':ended?'그 뒤의 일을 아직 전해 듣지 못했다.':fill(s,i,i.intent?t.brief:t.sign)),focused:es.focus===i.id,
+ return {instanceId:i.id,title:t.title,type:ended?'결과':t.type==='conflict'?'충돌':'복합 과제',text:result?.text??(!available(s,i)?'함께할 인물이나 일정이 달라졌다. 지금 이 구성의 이야기를 이어갈 수 없다.':ended?'그 뒤의 일을 아직 전해 듣지 못했다.':latest?.text??fill(s,i,i.intent?t.brief:t.sign)),focused:es.focus===i.id,
   participant:Object.values(i.bindings).filter(id=>s.npcs[id]?.alive&&s.npcs[id].location===controlled(s).location).map(id=>s.npcs[id].name).join(' · '),
   deadline:ended?null:i.deadline,check:i.outcome?({critical_success:'대성공',success:'성공',partial:'부분 성공',failure:'실패',critical_failure:'대실패',refused:'거절'}[i.outcome]):undefined,
   clues:Object.values(i.clues).filter(id=>known(s,id)).map(id=>({id,label:s.facts.find(f=>f.id===id)!.text})),options:options.map(q=>{

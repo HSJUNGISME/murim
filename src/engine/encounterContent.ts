@@ -2,9 +2,11 @@ import {z} from 'zod';
 import {Condition} from './eventConditions';
 import {roleRule} from './castingSchema';
 import raw from '../data/encounters.json';
+import g1 from '../data/g1_encounters.json';
 import expansion from '../data/expansion.json';
 const key=z.string().regex(/^[a-z][a-z0-9_]*$/),minute=z.number().int().nonnegative();
 export const sceneEffect=z.discriminatedUnion('op',[
+ z.object({op:z.literal('practice'),who:key,art:key,days:minute.min(1).max(3)}),
  z.object({op:z.literal('asset'),from:key,to:key,resource:z.enum(['money','herbs']),amount:minute}),
  z.object({op:z.literal('health'),who:key,amount:z.number().int()}),
  z.object({op:z.literal('fatigue'),who:key,amount:z.number().int()}),
@@ -20,7 +22,7 @@ const step=z.object({id:key,label:z.string(),intent:key,approach:z.string(),kind
  risk:z.string(),effect:z.string(),result:resolution.optional(),outcomes:z.record(outcome,resolution).optional()
 }).strict();
 export const encounterTemplatesSchema=z.array(z.object({id:key,title:z.string(),type:z.enum(['challenge','conflict']),location:z.enum(['chengdu','qingcheng','tang']),
- followPrincipal:z.boolean().default(false),discovery:z.string().optional(),worldAt:minute.positive().optional(),category:z.enum(['campaign','character','wuxia']).optional(),
+ autoContinue:z.boolean().default(false),followPrincipal:z.boolean().default(false),discovery:z.string().optional(),worldAt:minute.positive().optional(),category:z.enum(['campaign','character','wuxia']).optional(),
  triggers:z.array(z.object({action:key,topic:key.optional(),target:z.string().optional()})),roles:z.array(roleRule).min(2),conditions:z.array(Condition),
  weight:z.number().positive(),priority:minute,duration:minute.positive(),repeat:z.enum(['once_world','once_pair']),goal:minute.positive(),
  onStart:z.array(sceneEffect).default([]),sign:z.string(),brief:z.string(),conclusion:z.string(),failure:z.string(),cancelled:z.string(),
@@ -48,7 +50,9 @@ export const encounterTemplatesSchema=z.array(z.object({id:key,title:z.string(),
 export const encounters=encounterTemplatesSchema.parse(raw);
 // Preserve the original content pack as a catalogue; both packs use the same executor.
 export const expansionEncounters=encounterTemplatesSchema.parse(expansion);
-encounterTemplatesSchema.parse([...encounters,...expansionEncounters]);
-export function allEncounters(){return [...encounters,...expansionEncounters]}
+export const g1Encounters=encounterTemplatesSchema.parse(g1);
+export const playableEpisodes=[...expansionEncounters,...g1Encounters];
+encounterTemplatesSchema.parse([...encounters,...playableEpisodes]);
+export function allEncounters(){return [...encounters,...playableEpisodes]}
 export type EncounterTemplate=typeof encounters[number];
 export type SceneEffect=z.infer<typeof sceneEffect>;

@@ -1,7 +1,7 @@
 import {z} from 'zod';
 const n=z.number().int().nonnegative(),key=z.string().min(1);
 export const intent=z.enum(['attack','guard','counter','advance','retreat','recover','observe','protect','negotiate','leave','yield','argue']);
-export const techniqueSchema=z.object({id:key,art:key,name:key,unlock:n,cost:n,range:z.tuple([n,n]),stance:z.enum(['any','steady','open','guarded']),requires:z.string().optional(),tool:z.enum(['sword','blade']).optional(),intent,power:n.max(12),guard:n.max(6),move:z.number().int().min(-1).max(1),recover:n.max(3),tag:z.enum(['flow','root','edge','shelter','breath']),description:key}).strict();
+export const techniqueSchema=z.object({id:key,art:key,name:key,unlock:n,cost:n,range:z.tuple([n,n]),stance:z.enum(['any','steady','open','guarded']),requires:z.string().optional(),tool:z.enum(['sword','blade']).optional(),intent,power:n.max(12),guard:n.max(6),move:z.number().int().min(-1).max(1),recover:n.max(3),tag:z.enum(['flow','root','edge','shelter','breath']),description:key,fatigueRelief:n.max(10).optional()}).strict();
 export const loadoutSchema=z.object({foundation:key.nullable(),main:key.nullable(),aux:z.array(key).max(2),movement:key.nullable(),special:z.array(key).max(2),cards:z.array(key).max(10)}).strict();
 const posture=z.object({stance:z.enum(['steady','open','guarded']),pressure:n,previous:z.string(),observed:z.array(key),streak:n});
 const exchange=z.object({at:n,number:n,choices:z.record(key,key),outcomes:z.record(key,z.enum(['critical_success','success','partial','failure','critical_failure'])),dice:z.record(key,n.min(1).max(20)),publicModifiers:z.record(key,z.number().int()),text:key,factId:key});

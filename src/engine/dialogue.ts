@@ -1,3 +1,5 @@
+import {allEncounters} from './encounterContent';
+import {encounterOffer,performEncounter} from './encounters';
 import {knows} from './bonds';
 import {characterById} from './people';
 import {controlled,personal} from './control';
@@ -14,7 +16,7 @@ const known=knows;
 function shared(s:State,id:string,kind?:string){return s.facts.filter(f=>(!kind||f.kind===kind)&&f.actorIds?.includes(id)&&f.actorIds.includes(s.playerCharacterId)&&known(s,id,f.id)&&known(s,s.playerCharacterId,f.id))}
 export function dialogueMatches(s:State,id:string,c:DialogueCondition):boolean{
  const p=s.npcs[id];if(!p)return false;
- switch(c.op){
+ switch(c.op){case 'cast_available':{const t=allEncounters().find(t=>t.id===c.id);return !!t&&!!bindRoles(s,t.roles,0);}
   case 'scene_known':return s.eventSystem.encounters.episodes.some(i=>i.template===c.id&&(!c.role||i.bindings[c.role]===id)&&personal(s).claims.some(f=>f.factId===i.sign)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===i.sign));
   case 'episode':return [...s.eventSystem.encounters.instances,...s.eventSystem.encounters.episodes].some(i=>i.template===c.id&&(!c.statuses||c.statuses.includes(i.status))&&!!i.result&&personal(s).claims.some(f=>f.factId===i.result)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===i.result));
   case 'affiliation':return p.affiliation.includes(c.includes);
@@ -50,7 +52,7 @@ function render(s:State,id:string,text:string){const p=s.npcs[id];return text.re
 function speech(s:State,id:string,t:DialogueTopic,node:string){
  const n=t.nodes.find(n=>n.id===node)!,line=render(s,id,n.variants.find(v=>v.when.every(c=>dialogueMatches(s,id,c)))?.text??n.text);
  const memory=shared(s,id).filter(f=>['gift','aid','hostile','threaten','deceive','learn','spar'].includes(f.kind)).at(-1);
- return line+(memory?'\n둘이 기억하는 일 · '+memory.text:'');
+ const hint=memory?({learn:'함께 나눈 배움',spar:'지난 겨룸',gift:'직접 건넨 약초',aid:'주고받은 도움',hostile:'지난 무력 충돌',threaten:'남아 있는 위협',deceive:'드러난 기만'} as Record<string,string>)[memory.kind]:null;return line+(memory?'\n둘이 기억하는 일 · '+hint:'');
 }
 function receipt(s:State,id:string,topic:string,choice:string,actor=s.playerCharacterId){return s.dialogue.receipts.find(r=>r.actor===actor&&r.speaker===id&&r.topic===topic&&r.choice===choice)}
 function remember(s:State,speaker:string,topic:string,choice:string,text:string,outcome?:State['facts'][number]['outcome']){
@@ -66,6 +68,7 @@ export function openDialogue(s:State,actorId:string,speaker:string){
    p.hp<70?'“몸이 따라 주질 않네요. 오늘은 긴 이야기는 어렵겠어요.”':
    s.autonomy?.schedules[speaker]?.task?'“하던 일이 있어요. 잠깐이면 괜찮습니다.”':
    last===undefined?'“어떤 일로 말을 거셨나요?”':s.now-last>=1440?'“다시 만났군요. 그동안 어떻게 지냈나요?”':'“조금 전 이야기 말고, 더 묻고 싶은 게 있나요?”';
+ if(last===undefined&&getTrust(s,speaker,actorId)>=25&&p.hp>=70&&!s.autonomy?.schedules[speaker]?.task){const voice:Record<string,string>={tang_soyeon:'“약을 구하러 오셨나요, 아니면 제 이야기를 들으러 오셨나요?”',qing_mu:'“무엇을 배우려 산문에 왔느냐. 먼저 네 말부터 들어 보자.”',jin_mugyeol:'“사문의 이름보다 제 검을 보러 오셨다면, 이야기부터 나누지요.”',seo_yeon:'“급한 짐인가요? 아니면 잠깐 내려놓고 할 이야기인가요?”',han_seok:'“잠은 좀 잤나? 약 이름보다 그 말부터 듣고 싶군.”'};text=voice[speaker]??text;}
  if(actorId===s.playerCharacterId&&dialogueMatches(s,speaker,{op:'helped'}))text='“그때 도운 일은 기억하고 있어요. 오늘은 무슨 이야기인가요?”';
  // First contact grants a single point; repeat greetings never farm trust, even after waiting.
  if(last===undefined)changeTrust(s,speaker,1,actorId);
@@ -85,6 +88,7 @@ function choiceReason(s:State,id:string,t:DialogueTopic,node:string,cid:string){
  const c=contextChoice(s,t,node,cid);if(!c)return '선택할 수 없는 응답입니다.';
  if(receipt(s,id,t.id,node+'_'+cid)&&!c.effects.some(e=>e.op==='share'&&shareCandidate(s,id,e.kind)))return '이미 나눈 응답입니다.';
  for(const e of c.effects){
+  if(e.op==='scene'){const q=encounterOffer(s,'discover:'+e.id);if(q.reason)return q.reason;}
   if(e.op==='story'){
    const st=stories.find(t=>t.id===e.id);if(!st)return '지금은 이어갈 사연이 없습니다.';
    if(s.eventSystem.runs.some(r=>r.story===st.id&&(!st.autonomous||r.bindings.author===id)))return '이미 시작한 사연입니다.';
@@ -121,7 +125,7 @@ export function performDialogue(s:State,cmd:Command):string{
   const t=dialogueTopics.find(t=>t.id===cmd.target!.slice(6))!;
   d.topic=t.id;d.node=t.nodes[0].choices.find(c=>c.next&&receipt(s,id,t.id,t.nodes[0].id+'_'+c.id))?.next??t.nodes[0].id;d.speech=speech(s,id,t,d.node);d.result='';
   const f=receipt(s,id,t.id,'read');
-  if(!f)remember(s,id,t.id,'read',s.npcs[id].name+' · '+t.label+'\n'+d.speech);else personal(s).lastResult=s.npcs[id].name+'\n'+d.speech;
+  if(!f){const read=remember(s,id,t.id,'read',s.npcs[id].name+' · '+t.label+'\n'+d.speech);for(const effect of t.onOpen){const target='discover:'+effect.id;if(!encounterOffer(s,target).reason){performEncounter(s,{...cmd,action:'encounter',target});const i=s.eventSystem.encounters.episodes.find(i=>i.template===effect.id)!;i.source=read.id;const sign=s.facts.find(f=>f.id===i.sign)!;sign.causeIds=[...new Set([...(sign.causeIds??[]),read.id])];}}}else personal(s).lastResult=s.npcs[id].name+'\n'+d.speech;
   return '';
  }
  const t=dialogueTopics.find(t=>t.id===d.topic)!,node=d.node!,c=contextChoice(s,t,node,cmd.target!)!;
@@ -150,6 +154,7 @@ export function performDialogue(s:State,cmd:Command):string{
    if(beginStory(s,e.id,{...(st.autonomous?{initiator:id,context:'dialogue' as const}:{}),causes:[f.id]}))result+='\n'+personal(s).lastResult;
    else result+='\n사정이 달라져 전달을 시작하지 못했다.';
   }
+  if(e.op==='scene'){const error=performEncounter(s,{...cmd,action:'encounter',target:'discover:'+e.id});if(error)return error;result+='\n현재의 사정과 남은 기한을 확인했다. 맡지 않거나 다른 일을 먼저 해도 된다.';}
   if(e.op==='opportunity'){
    const offer=quote(s,s.playerCharacterId,e.action,e.target??id);result+='\n'+(offer.reason||offer.label+' · 조건을 확인했다. 실제 실행에는 별도의 시간과 비용이 든다.');
   }

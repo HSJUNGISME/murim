@@ -1,0 +1,692 @@
+[
+  {
+    "id": "g1_blank_prescription",
+    "title": "처방전의 빈칸",
+    "category": "character",
+    "discovery": "처방전의 빈칸 · 당사자와 사정을 나눈다",
+    "type": "challenge",
+    "location": "chengdu",
+    "triggers": [],
+    "roles": [
+      {
+        "name": "principal",
+        "person": "han_seok",
+        "location": "chengdu",
+        "idle": true
+      },
+      {
+        "name": "helper",
+        "person": "tang_soyeon",
+        "location": "chengdu",
+        "idle": true
+      }
+    ],
+    "conditions": [
+      {
+        "op": "alive",
+        "who": "role"
+      },
+      {
+        "op": "dialogue_topic",
+        "id": "g1_han_blank"
+      }
+    ],
+    "weight": 1,
+    "priority": 35,
+    "duration": 8640,
+    "repeat": "once_world",
+    "goal": 2,
+    "onStart": [],
+    "sign": "한석은 약초를 세다가 손을 멈췄다. 당소연은 약값을 먼저 적을지, 돌볼 시간을 먼저 적을지 물었다. 둘 다 필요한데 한 장에는 한 쪽만 남아 있었다.",
+    "brief": "약초를 내는 것과 내일도 돌볼 여유를 남기는 것은 다른 일이다. 두 사람의 말을 듣고 내가 보탤 몫을 정하거나 맡지 않을 수 있다.",
+    "conclusion": "오늘의 약초와 내일의 몫을 나눠 적었다. 누가 누구의 앞날까지 정한 것은 아니다.",
+    "failure": "이번 일은 뜻대로 마치지 못했다. 남은 사람들은 자기 몫을 정하며 살아간다.",
+    "cancelled": "함께하던 인물의 생존이나 거처가 달라졌다. 그 구성을 억지로 되살리지 않는다.",
+    "intents": [
+      {
+        "id": "understand",
+        "label": "의술과 생활을 함께 확인한다"
+      },
+      {
+        "id": "support",
+        "label": "내가 감당할 몫을 보탠다"
+      }
+    ],
+    "steps": [
+      {
+        "id": "listen",
+        "label": "두 사람의 말을 먼저 듣는다",
+        "intent": "any",
+        "kind": "inspect",
+        "approach": "경청과 질문",
+        "minutes": 30,
+        "clue": "cause",
+        "risk": "말을 듣는 것으로 도움을 약속하지는 않는다.",
+        "effect": "현재 사정의 근거를 확인한다.",
+        "result": {
+          "text": "약초를 내는 것과 내일도 돌볼 여유를 남기는 것은 다른 일이다. 두 사람의 말을 듣고 내가 보탤 몫을 정하거나 맡지 않을 수 있다.",
+          "progress": 0,
+          "effects": []
+        }
+      },
+      {
+        "id": "try",
+        "label": "처방의 근거와 돌봄을 함께 살핀다",
+        "intent": "understand",
+        "approach": "직접 확인",
+        "kind": "check",
+        "minutes": 120,
+        "requires": [
+          "cause"
+        ],
+        "check": {
+          "attribute": "insight",
+          "skill": "medicine",
+          "dc": 16
+        },
+        "risk": "실패하면 시간이 들고 이번 기회를 놓칠 수도 있다.",
+        "effect": "실제 판정과 기여에 따라 상대의 기억과 다음 가능성이 달라진다.",
+        "outcomes": {
+          "critical_success": {
+            "text": "원인을 짚고 상대가 낼 수 있는 몫까지 확인했다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              },
+              {
+                "op": "asset",
+                "from": "principal",
+                "to": "helper",
+                "resource": "herbs",
+                "amount": 1
+              }
+            ],
+            "terminal": false
+          },
+          "success": {
+            "text": "실제 상황을 살펴 약속한 일을 마쳤다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              },
+              {
+                "op": "asset",
+                "from": "principal",
+                "to": "helper",
+                "resource": "herbs",
+                "amount": 1
+              }
+            ],
+            "terminal": false
+          },
+          "partial": {
+            "text": "당장 할 일은 줄였지만 남은 부담은 다른 방법으로 나눠야 한다.",
+            "progress": 1,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "failure": {
+            "text": "말과 손이 어긋났다. 같은 준비를 되풀이하기보다 다른 몫을 보탤 수 있다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "critical_failure": {
+            "text": "무리한 판단으로 이번 일은 끝났다. 다른 이야기까지 끝난 것은 아니다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": true
+          }
+        }
+      },
+      {
+        "id": "support",
+        "label": "약초 한 묶음으로 실제 몫을 보탠다",
+        "intent": "support",
+        "kind": "support",
+        "approach": "자원과 일손",
+        "minutes": 180,
+        "requires": [
+          "cause"
+        ],
+        "herbs": 1,
+        "fee": 0,
+        "risk": "내 시간과 실제 자원이 든다. 상대의 진로와 결정을 사지는 않는다.",
+        "effect": "확실한 기여로 이번 부담을 덜고 다음 길을 연다.",
+        "result": {
+          "text": "낼 수 있는 몫을 먼저 확인하고 약속한 기여를 마쳤다. 오늘의 약초와 내일의 몫을 나눠 적었다. 누가 누구의 앞날까지 정한 것은 아니다.",
+          "progress": 2,
+          "effects": [
+            {
+              "op": "relation",
+              "who": "principal",
+              "toward": "player",
+              "amount": 2
+            }
+          ]
+        },
+        "paymentRole": "helper"
+      }
+    ],
+    "independent": {
+      "role": "principal",
+      "conditions": [
+        {
+          "op": "alive",
+          "who": "role"
+        },
+        {
+          "op": "resource_at_least",
+          "resource": "money",
+          "minimum": 100
+        }
+      ],
+      "effects": [
+        {
+          "op": "asset",
+          "from": "principal",
+          "to": "sink",
+          "resource": "money",
+          "amount": 100
+        },
+        {
+          "op": "purpose",
+          "who": "principal",
+          "goal": "다음 약속에서는 자신이 낼 몫을 먼저 확인한다",
+          "motive": "aid"
+        }
+      ],
+      "text": "플레이어의 기여 없이 당사자는 자기 은량 한 냥과 시간을 써 이번 일을 정리했다. 기억과 다음 약속은 각자의 몫으로 남았다.",
+      "otherwise": "당사자의 자원과 사정으로 이 일은 기회를 놓친 채 끝났다."
+    },
+    "next": {
+      "action": "talk",
+      "role": "principal",
+      "label": "그 뒤의 생각을 직접 묻는다"
+    },
+    "autoContinue": true
+  },
+  {
+    "id": "g1_one_step",
+    "title": "버티는 한 걸음",
+    "category": "character",
+    "discovery": "버티는 한 걸음 · 당사자와 사정을 나눈다",
+    "type": "challenge",
+    "location": "qingcheng",
+    "triggers": [],
+    "roles": [
+      {
+        "name": "principal",
+        "person": "qing_mu",
+        "location": "qingcheng",
+        "idle": true
+      },
+      {
+        "name": "helper",
+        "affiliation": "청성파",
+        "excludePlayer": true,
+        "location": "qingcheng",
+        "idle": true
+      }
+    ],
+    "conditions": [
+      {
+        "op": "alive",
+        "who": "role"
+      },
+      {
+        "op": "dialogue_topic",
+        "id": "g1_qing_why"
+      }
+    ],
+    "weight": 1,
+    "priority": 35,
+    "duration": 8640,
+    "repeat": "once_world",
+    "goal": 2,
+    "onStart": [],
+    "sign": "청무는 제자가 같은 계단을 세 번 오르는 동안 발끝이 아니라 숨이 바뀌는 것을 보고 있었다. 답을 대신 적어 달라는 부탁에 그는 빈 자리를 남겨 두었다.",
+    "brief": "같은 동작을 오래 반복하는 것과 몸에 맞게 이해하는 것은 다를 수 있다. 배운 보법으로 비교하거나, 무학 없이도 계단 곁의 일을 도울 수 있다.",
+    "conclusion": "청무는 정답을 주는 대신 다음에 비교할 길을 가리켰다. 산문 곁 죽림 정자로 이어지는 길이었다.",
+    "failure": "이번 일은 뜻대로 마치지 못했다. 남은 사람들은 자기 몫을 정하며 살아간다.",
+    "cancelled": "함께하던 인물의 생존이나 거처가 달라졌다. 그 구성을 억지로 되살리지 않는다.",
+    "intents": [
+      {
+        "id": "understand",
+        "label": "배움의 차이를 이해한다"
+      },
+      {
+        "id": "support",
+        "label": "내가 감당할 몫을 보탠다"
+      }
+    ],
+    "steps": [
+      {
+        "id": "listen",
+        "label": "두 사람의 말을 먼저 듣는다",
+        "intent": "any",
+        "kind": "inspect",
+        "approach": "경청과 질문",
+        "minutes": 30,
+        "clue": "cause",
+        "risk": "말을 듣는 것으로 도움을 약속하지는 않는다.",
+        "effect": "현재 사정의 근거를 확인한다.",
+        "result": {
+          "text": "같은 동작을 오래 반복하는 것과 몸에 맞게 이해하는 것은 다를 수 있다. 배운 보법으로 비교하거나, 무학 없이도 계단 곁의 일을 도울 수 있다.",
+          "progress": 0,
+          "effects": []
+        }
+      },
+      {
+        "id": "try",
+        "label": "배운 보법으로 두 동작을 비교한다",
+        "intent": "understand",
+        "approach": "직접 확인",
+        "kind": "check",
+        "minutes": 120,
+        "requires": [
+          "cause"
+        ],
+        "check": {
+          "attribute": "agility",
+          "skill": "none",
+          "dc": 16
+        },
+        "risk": "실패하면 시간이 들고 이번 기회를 놓칠 수도 있다.",
+        "effect": "실제 판정과 기여에 따라 상대의 기억과 다음 가능성이 달라진다.",
+        "outcomes": {
+          "critical_success": {
+            "text": "원인을 짚고 상대가 낼 수 있는 몫까지 확인했다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              },
+              {
+                "op": "practice",
+                "who": "player",
+                "art": "steps",
+                "days": 1
+              }
+            ],
+            "terminal": false
+          },
+          "success": {
+            "text": "실제 상황을 살펴 약속한 일을 마쳤다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              },
+              {
+                "op": "practice",
+                "who": "player",
+                "art": "steps",
+                "days": 1
+              }
+            ],
+            "terminal": false
+          },
+          "partial": {
+            "text": "당장 할 일은 줄였지만 남은 부담은 다른 방법으로 나눠야 한다.",
+            "progress": 1,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "failure": {
+            "text": "말과 손이 어긋났다. 같은 준비를 되풀이하기보다 다른 몫을 보탤 수 있다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "critical_failure": {
+            "text": "무리한 판단으로 이번 일은 끝났다. 다른 이야기까지 끝난 것은 아니다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": true
+          }
+        },
+        "art": "steps"
+      },
+      {
+        "id": "support",
+        "label": "수련터의 일손을 맡는다",
+        "intent": "support",
+        "kind": "support",
+        "approach": "자원과 일손",
+        "minutes": 180,
+        "requires": [
+          "cause"
+        ],
+        "herbs": 0,
+        "fee": 30,
+        "risk": "내 시간과 실제 자원이 든다. 상대의 진로와 결정을 사지는 않는다.",
+        "effect": "확실한 기여로 이번 부담을 덜고 다음 길을 연다.",
+        "result": {
+          "text": "낼 수 있는 몫을 먼저 확인하고 약속한 기여를 마쳤다. 청무는 정답을 주는 대신 다음에 비교할 길을 가리켰다. 산문 곁 죽림 정자로 이어지는 길이었다.",
+          "progress": 2,
+          "effects": [
+            {
+              "op": "fatigue",
+              "who": "helper",
+              "amount": -15
+            },
+            {
+              "op": "relation",
+              "who": "principal",
+              "toward": "player",
+              "amount": 2
+            }
+          ]
+        },
+        "paymentRole": "principal"
+      }
+    ],
+    "independent": {
+      "role": "principal",
+      "conditions": [
+        {
+          "op": "alive",
+          "who": "role"
+        },
+        {
+          "op": "resource_at_least",
+          "resource": "money",
+          "minimum": 100
+        }
+      ],
+      "effects": [
+        {
+          "op": "asset",
+          "from": "principal",
+          "to": "sink",
+          "resource": "money",
+          "amount": 100
+        },
+        {
+          "op": "purpose",
+          "who": "principal",
+          "goal": "다음 약속에서는 자신이 낼 몫을 먼저 확인한다",
+          "motive": "study"
+        }
+      ],
+      "text": "플레이어의 기여 없이 당사자는 자기 은량 한 냥과 시간을 써 이번 일을 정리했다. 기억과 다음 약속은 각자의 몫으로 남았다.",
+      "otherwise": "당사자의 자원과 사정으로 이 일은 기회를 놓친 채 끝났다."
+    },
+    "next": {
+      "action": "talk",
+      "role": "principal",
+      "label": "그 뒤의 생각을 직접 묻는다"
+    },
+    "autoContinue": true
+  },
+  {
+    "id": "g1_divided_load",
+    "title": "짐을 내려놓은 까닭",
+    "category": "character",
+    "discovery": "짐을 내려놓은 까닭 · 당사자와 사정을 나눈다",
+    "type": "challenge",
+    "location": "chengdu",
+    "triggers": [],
+    "roles": [
+      {
+        "name": "principal",
+        "person": "seo_yeon",
+        "location": "chengdu",
+        "idle": true
+      },
+      {
+        "name": "helper",
+        "person": "jin_mugyeol",
+        "location": "chengdu",
+        "idle": true
+      }
+    ],
+    "conditions": [
+      {
+        "op": "alive",
+        "who": "role"
+      },
+      {
+        "op": "dialogue_topic",
+        "id": "g1_seo_route"
+      }
+    ],
+    "weight": 1,
+    "priority": 35,
+    "duration": 8640,
+    "repeat": "once_world",
+    "goal": 2,
+    "onStart": [],
+    "sign": "서연은 짐을 내려놓았고 진무결은 자신이 대신 들겠다고 했다. 그러나 무거운 것은 힘이 부족해서만 멈추는 게 아니었다.",
+    "brief": "짐을 들면 품삯은 끝나지만, 길이 막힌 까닭은 남는다. 날짜와 물길을 확인하거나 서로 낼 몫을 나눌 수 있다.",
+    "conclusion": "둘은 힘겨루기 대신 운반할 길을 다시 보았다. 버드나무 나루는 아직 확인해 볼 수 있었다.",
+    "failure": "이번 일은 뜻대로 마치지 못했다. 남은 사람들은 자기 몫을 정하며 살아간다.",
+    "cancelled": "함께하던 인물의 생존이나 거처가 달라졌다. 그 구성을 억지로 되살리지 않는다.",
+    "intents": [
+      {
+        "id": "understand",
+        "label": "길과 사람의 부담을 살핀다"
+      },
+      {
+        "id": "support",
+        "label": "내가 감당할 몫을 보탠다"
+      }
+    ],
+    "steps": [
+      {
+        "id": "listen",
+        "label": "두 사람의 말을 먼저 듣는다",
+        "intent": "any",
+        "kind": "inspect",
+        "approach": "경청과 질문",
+        "minutes": 30,
+        "clue": "cause",
+        "risk": "말을 듣는 것으로 도움을 약속하지는 않는다.",
+        "effect": "현재 사정의 근거를 확인한다.",
+        "result": {
+          "text": "짐을 들면 품삯은 끝나지만, 길이 막힌 까닭은 남는다. 날짜와 물길을 확인하거나 서로 낼 몫을 나눌 수 있다.",
+          "progress": 0,
+          "effects": []
+        }
+      },
+      {
+        "id": "try",
+        "label": "물길과 약속한 날짜를 조사한다",
+        "intent": "understand",
+        "approach": "직접 확인",
+        "kind": "check",
+        "minutes": 120,
+        "requires": [
+          "cause"
+        ],
+        "check": {
+          "attribute": "insight",
+          "skill": "none",
+          "dc": 16
+        },
+        "risk": "실패하면 시간이 들고 이번 기회를 놓칠 수도 있다.",
+        "effect": "실제 판정과 기여에 따라 상대의 기억과 다음 가능성이 달라진다.",
+        "outcomes": {
+          "critical_success": {
+            "text": "원인을 짚고 상대가 낼 수 있는 몫까지 확인했다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              }
+            ],
+            "terminal": false
+          },
+          "success": {
+            "text": "실제 상황을 살펴 약속한 일을 마쳤다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 2
+              }
+            ],
+            "terminal": false
+          },
+          "partial": {
+            "text": "당장 할 일은 줄였지만 남은 부담은 다른 방법으로 나눠야 한다.",
+            "progress": 1,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "failure": {
+            "text": "말과 손이 어긋났다. 같은 준비를 되풀이하기보다 다른 몫을 보탤 수 있다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": false
+          },
+          "critical_failure": {
+            "text": "무리한 판단으로 이번 일은 끝났다. 다른 이야기까지 끝난 것은 아니다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 3
+              }
+            ],
+            "terminal": true
+          }
+        }
+      },
+      {
+        "id": "support",
+        "label": "나룻삯 오십 전을 분담한다",
+        "intent": "support",
+        "kind": "support",
+        "approach": "자원과 일손",
+        "minutes": 180,
+        "requires": [
+          "cause"
+        ],
+        "herbs": 0,
+        "fee": 50,
+        "risk": "내 시간과 실제 자원이 든다. 상대의 진로와 결정을 사지는 않는다.",
+        "effect": "확실한 기여로 이번 부담을 덜고 다음 길을 연다.",
+        "result": {
+          "text": "낼 수 있는 몫을 먼저 확인하고 약속한 기여를 마쳤다. 둘은 힘겨루기 대신 운반할 길을 다시 보았다. 버드나무 나루는 아직 확인해 볼 수 있었다.",
+          "progress": 2,
+          "effects": [
+            {
+              "op": "relation",
+              "who": "principal",
+              "toward": "player",
+              "amount": 2
+            }
+          ]
+        },
+        "paymentRole": "principal"
+      }
+    ],
+    "independent": {
+      "role": "principal",
+      "conditions": [
+        {
+          "op": "alive",
+          "who": "role"
+        },
+        {
+          "op": "resource_at_least",
+          "resource": "money",
+          "minimum": 100
+        }
+      ],
+      "effects": [
+        {
+          "op": "asset",
+          "from": "principal",
+          "to": "sink",
+          "resource": "money",
+          "amount": 100
+        },
+        {
+          "op": "purpose",
+          "who": "principal",
+          "goal": "다음 약속에서는 자신이 낼 몫을 먼저 확인한다",
+          "motive": "wealth"
+        }
+      ],
+      "text": "플레이어의 기여 없이 당사자는 자기 은량 한 냥과 시간을 써 이번 일을 정리했다. 기억과 다음 약속은 각자의 몫으로 남았다.",
+      "otherwise": "당사자의 자원과 사정으로 이 일은 기회를 놓친 채 끝났다."
+    },
+    "next": {
+      "action": "talk",
+      "role": "principal",
+      "label": "그 뒤의 생각을 직접 묻는다"
+    },
+    "autoContinue": true
+  }
+]

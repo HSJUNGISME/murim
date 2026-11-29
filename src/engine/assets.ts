@@ -1,3 +1,4 @@
+import {excursionDefinitions,excursionKind} from './excursions';
 import {characterById} from './people';
 import {controlled,personal} from './control';
 import {z} from 'zod';
@@ -11,7 +12,7 @@ import {personIds} from './characters';
 import {travelling} from './people';
 import type {State} from './game';
 const key=z.string().min(1),path=z.string().regex(/^\/art\/[a-zA-Z0-9_/-]+\.(webp|avif|png|jpg)$/);
-const eventIds=new Set([...eventData.map(t=>t.id),...correspondence.map(t=>t.id),...allEncounters().map(t=>t.id),campaignContent.id]);
+const eventIds=new Set([...excursionDefinitions.map(d=>excursionKind(d.id)),...eventData.map(t=>t.id),...correspondence.map(t=>t.id),...allEncounters().map(t=>t.id),campaignContent.id]);
 export const assetManifestSchema=z.array(z.object({id:key,characterId:key.optional(),locationId:key.optional(),eventId:key.optional(),campaignId:key.optional(),campaignNode:key.optional(),sceneId:z.enum(['active','ended']).optional(),martialArtId:key.optional(),techniqueId:key.optional(),
  type:z.enum(['portrait','character','scene','key_visual','martial_card','location']),path,alt:key,version:key,status:z.enum(['DRAFT','REVIEW','CANON','DEPRECATED']),usage:z.enum(['enabled','candidate']).optional(),source:key,creator:key,license:key,rightsRecord:key,
  conditions:z.object({alive:z.boolean().default(true),present:z.boolean().default(true),affiliation:key.optional(),profession:key.optional(),hours:z.tuple([z.number().int().min(0).max(23),z.number().int().min(0).max(23)]).refine(([start,end])=>start!==end).optional()}).default({alive:true,present:true})

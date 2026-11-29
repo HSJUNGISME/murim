@@ -131,14 +131,15 @@
     "name": "융통성",
     "type": "temperament",
     "innate": false,
-    "description": "대안을 찾는 문답을 선호한다.",
+    "description": "대안을 찾는 문답을 선호하며 실제 설득 판정에 +1을 받는다. 상대의 의사를 대신하지 않는다.",
     "action": "persuade",
     "effect": "utility",
     "amount": 10,
     "rarity": "C",
     "acquisition": "initial",
     "revealAfter": 3,
-    "incompatible": []
+    "incompatible": [],
+    "checkBonus": 1
   },
   {
     "id": "mar_counter",

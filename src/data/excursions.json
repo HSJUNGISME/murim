@@ -1,0 +1,5 @@
+[
+ {"id":"riverside","name":"버드나무 나루","hub":"chengdu","topic":"g1_seo_route","choice":"follow","minutes":120,"fee":20,"requiresArt":null,"predecessor":null,"text":"성도 나루에 다녀왔다. 수레바퀴가 끊긴 곳에서 짐을 배로 나눠 싣는 모습을 직접 확인했다. 서연이 말한 우회는 먼 고장이 아니라 같은 성도 안의 운송 방식이었다.","artwork":"m001","benefit":"trade"},
+ {"id":"bamboo","name":"청성 죽림 정자","hub":"qingcheng","topic":"g1_qing_why","choice":"follow","minutes":180,"fee":0,"requiresArt":"steps","predecessor":null,"text":"산문 곁 죽림 정자를 왕복했다. 돌계단과 흙길에서 같은 보폭이 통하지 않는 것을 직접 익혔다. 산문보의 발을 옮기되, 사람을 밀어내지 않는 길도 있었다.","artwork":"m012","benefit":"practice"},
+ {"id":"pool_cave","name":"성도 산길의 물웅덩이 동굴","hub":"chengdu","topic":"g1_jin_loss","choice":"follow","minutes":240,"fee":50,"requiresArt":"breathing","predecessor":"riverside","text":"나루에서 확인한 물길과 진무결의 말을 비교해 산길의 얕은 동굴에 다녀왔다. 비급은 없었다. 물웅덩이의 울림에 자신의 호흡이 흔들리는 지점을 발견했고, 이미 배운 토납을 다시 이해했다.","artwork":"m004","benefit":"understanding"}
+]

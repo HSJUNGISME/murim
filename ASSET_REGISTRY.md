@@ -1,5 +1,11 @@
 # MURIM — ASSET REGISTRY
 
+## G1 선택 적용 · 2026-11-29
+
+173원본/기존 ID·권리·검수 이력·90193768바이트와 WebP 해상도/비율을 보존했다. 기존15이미지22바인딩에 m001_0(버드나무 나루), m012_0(청성 죽림 정자), m004_0(성도 물웅덩이 동굴)의 실제 visit Fact 조건3개를 추가해 **18이미지/25바인딩**이다. 각각 실제 확인한 배경 이미지에 맞는 거점 내 낮 왕복 장면으로 연결하며 고유 캐릭터 디자인을 정의하지 않는다. 신규 이미지 제작/재압축/외부 취득0이다.
+
+입력은 artwork/mappings.json이며 assets:sync가 src/data/assets.json 및 docs/artwork 보고서를 생성한다. 개별 경로/해시/메타데이터 정본은 기존 Registry/rights를 사용하고 이 문서에서 복제 관리하지 않는다. 동굴을 비급 보상/새 지역으로 만들지 않는다. 실제 검수 결과는 IMPLEMENTATION_STATUS/G1-G01과 정상 브라우저 경로로 구분한다.
+
 외부 시각·음향 에셋의 선정 기준과 실제 사용 목록의 정본이다. 기준일 2026-11-28. 최신 이미지 도입 결과는 아래 Artwork v1.1을 따른다. 운영 결정은 [ART-01 / ASSET-01~02](docs/DECISION_LOG.md), 화면 기준은 [UI_DESIGN_SYSTEM](docs/UI_DESIGN_SYSTEM.md)을 따른다. 개발 라이브러리는 package.json/lockfile에서 관리하며 이 목록의 게임 에셋 수량과 구분한다.
 
 ## 디자인 기준과 권한

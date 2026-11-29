@@ -1582,11 +1582,23 @@
       "assetId": "m001",
       "usage": "CANDIDATE",
       "anchor": "chengdu / 나루 환경",
-      "plan": "성도 내 실제 나루 방문·수로 이동 장면을 먼저 정의. 새 이동 거점 생성 아님.",
+      "plan": "성도 내 실제 나루 방문·수로 이동 장면을 먼저 정의. 새 이동 거점 생성 아님. G1: 실제 단서를 얻어 왕복한 방문 사실에만 낮의 환경을 회상 화면으로 연결한다. 인물/비급/무공을 그림에서 생성하지 않는다.",
       "requires": [
         "해당 하위 공간의 실제 방문/장면 조건 구현"
       ],
-      "bindings": []
+      "bindings": [
+        {
+          "type": "scene",
+          "eventId": "visit_riverside",
+          "locationId": "chengdu",
+          "conditions": {
+            "hours": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
     },
     {
       "assetId": "m002",
@@ -1612,11 +1624,23 @@
       "assetId": "m004",
       "usage": "CANDIDATE",
       "anchor": "qingcheng / 동굴 후보",
-      "plan": "동굴 탐색·진입 상태와 발견 경로 필요. 청성 일반 배경으로 출력하지 않음",
+      "plan": "동굴 탐색·진입 상태와 발견 경로 필요. 청성 일반 배경으로 출력하지 않음 G1: 실제 단서를 얻어 왕복한 방문 사실에만 낮의 환경을 회상 화면으로 연결한다. 인물/비급/무공을 그림에서 생성하지 않는다.",
       "requires": [
         "해당 하위 공간의 실제 방문/장면 조건 구현"
       ],
-      "bindings": []
+      "bindings": [
+        {
+          "type": "scene",
+          "eventId": "visit_pool_cave",
+          "locationId": "chengdu",
+          "conditions": {
+            "hours": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
     },
     {
       "assetId": "m005",
@@ -1728,11 +1752,23 @@
       "assetId": "m012",
       "usage": "CANDIDATE",
       "anchor": "qingcheng / 죽림 정자",
-      "plan": "죽림/정자 실제 방문·수련 장면 조건 필요",
+      "plan": "죽림/정자 실제 방문·수련 장면 조건 필요 G1: 실제 단서를 얻어 왕복한 방문 사실에만 낮의 환경을 회상 화면으로 연결한다. 인물/비급/무공을 그림에서 생성하지 않는다.",
       "requires": [
         "해당 하위 공간의 실제 방문/장면 조건 구현"
       ],
-      "bindings": []
+      "bindings": [
+        {
+          "type": "scene",
+          "eventId": "visit_bamboo",
+          "locationId": "qingcheng",
+          "conditions": {
+            "hours": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
     },
     {
       "assetId": "m013",

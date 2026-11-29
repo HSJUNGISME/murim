@@ -1,5 +1,47 @@
 [
   {
+    "id": "m001_0",
+    "type": "scene",
+    "eventId": "visit_riverside",
+    "locationId": "chengdu",
+    "conditions": {
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/locations/m001/9f15db41db751c29797a64d944cb2c7205f9a9d9e2f939a7f1c75dd2bf16502b.webp",
+    "alt": "버드나무 아래 나루와 배",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m004_0",
+    "type": "scene",
+    "eventId": "visit_pool_cave",
+    "locationId": "chengdu",
+    "conditions": {
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/locations/m004/2359a60c7904bdff0b169dfccf04805bafd30cef54c5a0774290359714e773b3.webp",
+    "alt": "동굴의 물웅덩이와 빛이 들어오는 단상",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
     "id": "m005_0",
     "type": "location",
     "locationId": "tang",
@@ -101,6 +143,27 @@
     "sceneId": "active",
     "path": "/art/locations/m011/821b4100bf9f54b608b291cc56a787226d0ba46acb7598427b82510646cbb4a9.webp",
     "alt": "무기 거치대와 연무장 건물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "m012_0",
+    "type": "scene",
+    "eventId": "visit_bamboo",
+    "locationId": "qingcheng",
+    "conditions": {
+      "hours": [
+        6,
+        18
+      ]
+    },
+    "path": "/art/locations/m012/aa296996481936bed18041c52165832344dfc443adaa9a85457d7c48c1654b9b.webp",
+    "alt": "죽림 산책로와 작은 정자",
     "version": "1.1",
     "status": "REVIEW",
     "usage": "enabled",

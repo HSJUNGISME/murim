@@ -37,7 +37,7 @@ function ready(id:string):State{
 describe('P1.4D content',()=>{
  it('C15-01 14독립 원고/4캠페인5인물5무협, 대화14/28/56·12무공 참조',()=>{
   expect(expansionEncounters).toHaveLength(14);for(const [c,n] of [['campaign',4],['character',5],['wuxia',5]]as const)expect(expansionEncounters.filter(t=>t.category===c)).toHaveLength(n);
-  expect(new Set(allEncounters().map(t=>t.id)).size).toBe(17);expect(expansionTopics).toHaveLength(14);expect(allDialogueTopics).toHaveLength(42);expect(expansionTopics.flatMap(t=>t.nodes)).toHaveLength(28);expect(expansionTopics.flatMap(t=>t.nodes.flatMap(n=>n.choices))).toHaveLength(56);
+  expect(new Set(allEncounters().map(t=>t.id)).size).toBe(20);expect(expansionTopics).toHaveLength(14);expect(allDialogueTopics).toHaveLength(47);expect(expansionTopics.flatMap(t=>t.nodes)).toHaveLength(28);expect(expansionTopics.flatMap(t=>t.nodes.flatMap(n=>n.choices))).toHaveLength(56);
   expect(content.martial).toHaveLength(12);expect(martialCatalogue).toHaveLength(12);expect(content.martial.filter(m=>m.playable)).toHaveLength(6);
  });
  it.each(expansionEncounters.map(t=>t.id))('C15-02 %s 실제 준비/다른 목적/기여/자산/기억/미래',id=>{

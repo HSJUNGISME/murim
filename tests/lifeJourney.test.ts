@@ -31,5 +31,5 @@ if(s.player.location!=='chengdu')act('travel','chengdu');
 // The death boundary uses explicit combat fixture stats; birth, kinship and growth above are not fixtures.
 s.npcs[heir].location=s.player.location;s.player.hp=1;s.player.insight=1;const enemy=s.npcs.resident_01;enemy.location=s.player.location;enemy.realm=2;enemy.insight=10;
 act('hostile',enemy.id);expect(s.player.alive).toBe(false);const world=s.worldId,now=s.now,rng=s.rng;
-act('succeed',heir);expect(s.playerCharacterId).toBe(heir);expect(s.worldId).toBe(world);expect(s.now).toBe(now);expect(s.rng).toBe(rng);act('social','inherit:estate_player');expect(migrateState(JSON.parse(JSON.stringify(s)))).toEqual(s);
+expect(dispatch(s,{id:'g1-no-heir',expectedRevision:s.revision,action:'succeed',target:heir}).ok).toBe(false);expect(s.playerCharacterId).toBe('player');expect(s.worldId).toBe(world);expect(s.now).toBe(now);expect(s.rng).toBe(rng);const allocation=dispatch(s,{id:'g1-npc-inherit',expectedRevision:s.revision,actorId:heir,action:'social',target:'inherit:estate_player'});expect(allocation.ok).toBe(true);if(!allocation.ok)throw Error(allocation.error);s=allocation.state;expect(s.playerCharacterId).toBe('player');expect(migrateState(JSON.parse(JSON.stringify(s)))).toEqual(s);
 },60000);
