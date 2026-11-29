@@ -1,5 +1,16 @@
 # DATA SCHEMA v1.1
 
+## P2.3 저장 계약 · additive v2 (2026-11-29)
+
+schemaVersion2/contentVersion2와 기존 envelope/JSON/gzip을 유지한다. Character에 optional `potential`(내부 version1), State에 default `characterRules`를 추가한다. 규칙은 generation/fate/difficulty/saveMode/contextual이다. 원래 player/npcs·조작자/세계/RNG·life/family/social·wuxue/실제 숙련/부상·dialogue·일정을 계속 단일 원본으로 쓴다.
+
+potential: provenance(generated/legacy_neutral), origin/upbringing, experiences(text/at/source/optional factId), preferences, aptitudes11분야, traits(id/active/acquiredAt/source), discoveries(id/factId/at), evidence, progress, changes(factId/at/text), identity(욕망/두려움/필요/모순의 typed 키), fate/special/specialKnown, previous(제한된 저작 기억/몸 적응), resolved 영수증이다. traits/effect 정의는 character_traits.json의 enum/정수 데이터다. 임의 실행식은 없다. Definition.initial.potential은 생성 당시 스냅샷이며 실행 상태를 덮지 않는다.
+
+누락 필드는 기존 생애를 보존하는 중립 적성3/범인/일반·보통/기존 판정 계약으로 이관한다. RNG·과거 보상·능력·특성·관계·자산·무공·일정 재추첨/재지급0이다. 구형 인물은 legacy_neutral로 보존하며 새 경험 기반 자질 생성은 새 세계/새 자녀에 적용한다. v1도 기존 사건 이관 뒤 같은 규칙을 쓴다. 발견은 실제 소유/특성 및 character_discovery Fact/시각/인물, 변화는 character_evolution Fact를 검사한다. 소수 수련은0~99, 생활 학습은0~699 정수로 이어지며 미습득 무공을 수련 진척으로 생성하지 않는다.
+
+철인은 자동 저장/이어하기·파일 백업을 지원한다. UI와 저장 경계에서 수동 저장·진행 중 임의 가져오기/수동 불러오기, 같은 세계의 낮은 revision/모드 변경을 제한한다. 정상 진행 중 과거 백업 복원은 거절한다. 실제 현재 저장이 검증 불가능하거나 앱에서 저장 실패를 확인한 경우에만 명시적 장애 복구를 허용하며 좋은 백업을 손상된 현재 기록으로 덮지 않는다. 이는 로컬 조작/외부 치팅 방지가 아닌 자율 제한이다. 정상 모드의 원래 저장 계약은 유지한다.
+
+
 ## P2.2 무학 계약 — schema/content2 하위 호환 추가
 
 `wuxue`/martialSchema.ts를 추가하며 누락 시 빈 기본값으로 이관한다. 기존 v1/v2/P2.1의 worldId/분/RNG·인물ID/제어·무학일수/내공·가족/기억/예약은 재생성하지 않는다. Character.martial 외 별도의 신체/무공 소유 원본은 없다.

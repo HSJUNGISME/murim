@@ -1,5 +1,10 @@
 # ACTION SYSTEM v1.1
 
+## P2.3 공통 자질 활동
+
+`character`의 body/memory/compare/opportunity는 현재 보유 자질·발견·실제 배움/기억·연령·기간 영수증을 검사하는 공통 행동이다. 1시간 또는1일, 상성 비교는 연구비1량이며 실제 비용/기대 효과를 Offer에서 제공한다. 동일 performAction을 플레이어/NPC 모두 사용하고 NPC는 기존21종 후보·일정에 포함한다. 예약 시 선지급 비용을 완료 시 중복 차감하지 않는다. 판정 없는 자기 관찰/학습에 주사위를 강제하지 않는다. 상세 자질 효과/정보 경계는 CHARACTER_SYSTEM, 저장/예약 검증은 DATA_SCHEMA를 따른다.
+
+
 플레이어와 NPC의 공통 행동 계약을 정의한다. 실제 [actions.ts](../src/engine/actions.ts)의 definitions/quote/performAction과 [game.ts](../src/engine/game.ts)의 dispatch를 기준으로 한다. 공통 처리와 제한된 자율 실행은 IMPLEMENTED, 전체 범용 도메인·자유 입력 확장은 PARTIAL이다.
 
 ## 명령 경로
