@@ -131,7 +131,7 @@ export function performDialogue(s:State,cmd:Command):string{
   const error=performAction(s,{...cmd,action,target:id},{scheduled:true});if(error)return error;
   const f=s.facts.at(-1)!;outcome=f.outcome;
   const label=outcome?({critical_success:'대성공',success:'성공',partial:'부분 성공',failure:'실패',critical_failure:'대실패'}[outcome]):'거절';
-  const check=f.check?`D20 ${f.check.die} + 나의 오성 ${controlled(s).insight} · ${label} · 상대 판단은 비공개\n`:label+'\n';
+  const check=f.check?`D20 ${f.check.die} + 내 공개 보정 ${f.check.modifier} · ${label} · 상대 판단은 비공개\n`:label+'\n';
   result=check+f.text+'\n'+(outcome==='partial'?'말의 일부만 받아들였다. 당장 부탁에 동의한 것은 아니다.':outcome==='success'||outcome==='critical_success'?'관점은 전해졌다. 상대의 선택은 여전히 상대의 몫이다.':'말은 받아들여지지 않았다. 다른 화제로 돌아가거나 대화를 마칠 수 있다.');
  }
  const newsEffect=c.effects.find(e=>e.op==='share');

@@ -1,3 +1,4 @@
+import {checkAttribute,practice,potentialAfterAction,potentialOffer,performPotential} from './characterPotential';
 import {lifeMartialOffer,performLifeMartial} from './martialLife';
 import {activeCombat,performMartial,martialOffer,teaching,healInjuries,injuryPenalty} from './martial';
 import {beginCombat,boutOffer,resolveExchange,combatOffer} from './combat';
@@ -38,7 +39,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
+export const definitions:Record<string,Definition>={character:{label:'자신의 경험을 살핀다',target:'event',minutes:60},encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -81,6 +82,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
+  else if(action==='character')return potentialOffer(s,actorId,target);
   else if(action==='wuxia')return lifeMartialOffer(s,actorId,target,options.prepaid??0);
   else if(action==='bout')return boutOffer(s,actorId,target);
   else if(action==='exchange')return combatOffer(s,actorId,target);
@@ -137,6 +139,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
   }else if(target!==undefined&&target!==p.location)q.reason='현재 위치에서만 가능합니다.';
   else if(action==='explore'&&p.location!=='chengdu')q.reason='성도에서 산길로 향할 수 있습니다.';
   else if(action==='breakthrough'&&!breakthroughCondition(p).ready)q.reason=breakthroughCondition(p).detail;
+  if(action==='rest'&&s.characterRules.difficulty!=='normal')q.fee=s.characterRules.difficulty==='easy'?80:120;
   if(!q.reason&&p&&p.money+(options.prepaid??0)<q.fee)q.reason='은량이 부족합니다.';
   return q;
 }
@@ -171,7 +174,7 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest){
   const physical=id==='spar'||id==='hostile';
   const willingness=Math.max(-4,Math.min(4,Math.floor((trust-30)/10)+(n.affiliation===p.affiliation?1:0)
     +(id==='aid'&&n.goal.includes('환자')?2:0)));
-  const check={die:roll(s),modifier:p.insight+(physical?4*(p.realm-n.realm):willingness),dc:11+n.insight};
+  const check={die:roll(s),modifier:checkAttribute(s,p,physical?'strength':id==='deceive'?'strategy':id==='threaten'?'will':'speech')+(physical?4*(p.realm-n.realm):willingness),dc:11+checkAttribute(s,n,physical?'agility':'will')};
   const margin=check.die+check.modifier-check.dc;
   const result=classify(margin);
   applyContest(s,p,n,id,result,check);
@@ -192,7 +195,8 @@ function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typ
 function narrate(key:keyof typeof prose,values:Record<string,string>={}){
   return prose[key].replace(/\{(actor|target|art|place|fare)\}/g,(_,field:string)=>values[field]??'');
 }
-export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{
+export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{const start=s.facts.length,now=s.now;const error=executeAction(s,cmd,options);if(!error&&(options.scheduled||s.now>now))potentialAfterAction(s,cmd,start);return error;}
+function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:number}={}):string{
   const actorId=cmd.actorId??s.playerCharacterId;
   const target=cmd.target??(cmd.action==='buy'?'han_seok':cmd.action==='spar'?'jin_mugyeol':undefined);
   const q=quote(s,actorId,cmd.action,target,cmd.amount,{completing:options.scheduled,prepaid:options.prepaid});
@@ -207,6 +211,7 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='character'){const error=performPotential(s,actorId,target!);if(!error)finish(q.minutes);return error}
   if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive){p.money+=q.fee;return ''}return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='encounter_bout')return openEncounterCombat(s,cmd);
   if(q.action==='bout')return beginCombat(s,cmd);
@@ -238,17 +243,16 @@ export function performAction(s:State,cmd:Command,options:{scheduled?:boolean;pr
     case 'decline_aid':text=p.name+' · '+n!.name+'\n지금은 약초를 건넬 수 없다고 전했다.';break;
     case 'gift':transferAsset(s,p.id,n!.id,'herbs',1);changeTrust(s,n!.id,4,p.id);text=narrate('gift',{actor:p.name,target:n!.name});break;
     case 'buy':n!.money+=q.fee;n!.herbs--;p.herbs++;text=narrate('buy',{target:n!.name});break;
-    case 'work':p.money+=100;text=narrate('work');break;
+    case 'work':p.money+=s.characterRules.difficulty==='easy'?120:s.characterRules.difficulty==='hard'?80:100;text=narrate('work');break;
     case 'rest':healInjuries(s,p.id);if(p.profile)p.profile.fatigue=Math.max(0,p.profile.fatigue-30);p.hp=Math.min(100,p.hp+15);p.qi=p.maxQi;text=narrate('rest');break;
     case 'explore':p.herbs++;text=narrate('explore');break;
     case 'learn':p.martial[art!.id]=0;record(s,p,s.npcs[art!.teacher],'learn',narrate('learn',{target:s.npcs[art!.teacher].name,art:art!.name}));teaching(s,art!.teacher,p.id,art!.id,s.facts.at(-1)!.id);break;
     case 'train':
       record(s,p,undefined,'train',narrate('train',{art:art!.name}));
       if(options.scheduled){
-        p.martial[art!.id]+=cmd.amount??1;
-        if(art!.id==='breathing'){p.maxQi+=Math.floor(p.martial[art!.id]/7)-Math.floor((p.martial[art!.id]-(cmd.amount??1))/7);p.qi=p.maxQi}
+        practice(s,p,art!.id,cmd.amount??1);
       }else advance(s,q.minutes,art!.id,undefined,p);
-      if(p.alive&&!personal(s).activity&&p===controlled(s))personal(s).lastResult='수련을 마쳤다. 흐른 시간만큼 무공 숙련이 쌓였다.';
+      if(p.alive&&!personal(s).activity&&p===controlled(s))personal(s).lastResult='수련을 마쳤다. 직접 익힌 무공의 숙련을 확인한다.';
       return '';
     case 'visit':{const location=personal(s).seen[target!]!.location!;advance(s,q.minutes,undefined,location,p);record(s,p,undefined,'visit',content.hubs.find(h=>h.id===location)!.name+'의 마지막으로 알려진 거처를 찾았다. 지금 만날 수 있는 인물을 살핀다.');return '';}
     case 'travel':{

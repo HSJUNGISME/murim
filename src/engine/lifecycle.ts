@@ -1,3 +1,5 @@
+import {potentialSchema} from './characterPotentialSchema';
+import {initializePotentials} from './characterPotential';
 import {controlled,personal} from './control';
 import {z} from 'zod';
 import selected from '../data/character_definitions.json';
@@ -16,7 +18,7 @@ export const definitionSchema=z.object({
  id:z.string(),name:z.string(),kind:z.enum(['player','fixed','generated']),
  birth:z.object({minute:integer,provenance:z.enum(['estimated_creation','estimated_migration','canon_confirmed','observed_birth'])}),
  initial:z.object({at:integer.nonnegative(),age:integer.nonnegative(),origin:z.string(),affiliation:z.string(),profession:z.string(),goal:z.string(),
-  personality:personality.optional(),values:z.array(values),traits:z.array(z.string()),aptitudes:z.array(z.string())}),
+  potential:potentialSchema.optional(),personality:personality.optional(),values:z.array(values),traits:z.array(z.string()),aptitudes:z.array(z.string())}),
  narrative:narrativeSchema.optional()
 }).strict();
 export const lifeSchema=z.object({death:z.object({at:integer.nonnegative(),provenance:z.enum(['observed','estimated_migration'])}).optional()}).strict();
@@ -46,6 +48,7 @@ export function nextBirthday(s:State){
 }
 /** Called by the existing world scheduler and after explicit commands. Does not advance time or draw RNG. */
 export function processLifecycle(s:State){
+ if(s.characterRules.contextual)initializePotentials(s,false);
  for(const p of allCharacters(s)){
   const d=s.characterDefinitions[p.id];if(!d)continue;
   p.life??={};

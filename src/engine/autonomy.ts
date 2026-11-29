@@ -1,3 +1,4 @@
+import {potentialUtility} from './characterPotential';
 import {creationChoices} from './martialCreation';
 import {canTransmit} from './martialLife';
 import {activeCombat} from './martial';
@@ -106,7 +107,7 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   const aptitude=(profile.attributes.strategy+(c.motive==='social'?profile.attributes.speech:c.motive==='travel'?profile.attributes.agility:profile.attributes.will))/8;
   const loyalty=c.target===profile.contact?profile.personality.loyalty/9:0;
   const opportunity=loyalty+aptitude+seedWord(s.seed+id+c.action+(c.target??'')+(schedule?.serial??0))%9;
-  return [{...offer,amount:c.amount,motive:c.motive,score:c.base+respect+need+value+personality+trait+opportunity-repeated-tired-cost}];
+  return [{...offer,amount:c.amount,motive:c.motive,score:potentialUtility(p,c.action,c.target)+c.base+respect+need+value+personality+trait+opportunity-repeated-tired-cost}];
  }).sort((a,b)=>b.score-a.score||((a.action+(a.target??''))<(b.action+(b.target??''))?-1:1));
 }
 function reviseGoal(s:State,id:string){

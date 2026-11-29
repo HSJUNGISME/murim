@@ -1,3 +1,4 @@
+import {checkAttribute,hasTrait} from './characterPotential';
 import type {State,Command} from './game';
 import type {Offer} from './actions';
 import type {Combat,Technique} from './martialSchema';
@@ -38,7 +39,7 @@ export function chooseIntent(s:State,c:Combat,id:string){const p=characterById(s
  if(t.intent==='leave'){const dependents=s.family.links.some(l=>l.kind==='guardian'&&l.from===id&&l.knownBy.includes(id)&&!s.facts.some(f=>f.deaths?.includes(l.to)&&s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)));score=p.hp<(dependents?50:30)||post.observed.includes('attack')&&p.realm-n.realm<=-3?80:0;}
  if(t.intent==='negotiate')score=e.fear>=20||p.hp<45?45:0;
  if(t.intent==='attack'||t.intent==='argue')score=28+(personality?.courage??50)/10+(e.resentment/10)+(t.power??0);
- if(t.intent==='counter')score=35+(personality?.patience??50)/10;
+ if(t.intent==='counter')score=(hasTrait(p,'mar_counter')?47:35)+(personality?.patience??50)/10;
  if(t.intent==='guard'||t.intent==='protect')score=18+(100-p.hp)/3+(personality?.loyalty??50)/15;
  if(t.intent==='advance')score=25;if(t.intent==='retreat')score=p.hp<60?35:10;
  if(t.intent==='recover')score=10+(p.maxQi-p.qi)*8;if(t.intent==='observe')score=post.observed.length?5:25;
@@ -75,7 +76,9 @@ export function resolveExchange(s:State,cmd:Command){const actor=cmd.actorId??s.
   const checked=['attack','counter','argue','negotiate','leave'].includes(t.intent)&&!(t.intent==='leave'&&c.distance===2);
   const die=checked?roll(s):undefined;if(die)dice[id]=die;
   const realm=c.mode==='debate'||['leave','negotiate'].includes(t.intent)?0:4*(p.realm-n.realm);
-  const outcome=checked?classify(die!+p.insight+mod+realm-(11+n.insight+(['attack','counter','argue'].includes(t.intent)?defense.guard:0))):'success';outcomes[id]=outcome;
+  const attribute=t.intent==='leave'?'agility':t.intent==='negotiate'?'speech':t.intent==='argue'?'strategy':t.intent==='counter'?'agility':'strength';
+  const own=checkAttribute(s,p,attribute);if(s.characterRules.contextual)mods[id]=mod+own+realm;
+  const outcome=checked?classify(die!+own+mod+realm-(11+checkAttribute(s,n,t.intent==='argue'?'will':'agility')+(['attack','counter','argue'].includes(t.intent)?defense.guard:0))):'success';outcomes[id]=outcome;
   const success=['critical_success','success'].includes(outcome),partial=outcome==='partial';
   if(['attack','counter','argue'].includes(t.intent)){
    const force=t.intent==='counter'&&!['attack','counter'].includes(defense.intent)?0:success?t.power+(outcome==='critical_success'?2:0):partial?Math.max(1,Math.floor(t.power/2)):0;
