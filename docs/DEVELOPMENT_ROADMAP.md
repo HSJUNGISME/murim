@@ -1,5 +1,11 @@
 # DEVELOPMENT ROADMAP v1.1
 
+## G1 통합 게임성 개편 · 최신 우선순위
+
+P2.3 다음의 이번 작업은 G1A 정본 정렬 → B 배경/단일 생애 → C~E 실제 장면·인물/성장/발견 → F 전술/장기 활동 → G 사천3방향 → H 회귀/저장/브라우저다. 아래 P2.1의 플레이어 계승과 P2.3 전용 회빙환 기억/몸 적응은 G1-01~04로 SUPERSEDED이며 향후 구현 대상으로 다시 승격하지 않는다. NPC 가족·전수/상속·열전·조건부 역사는 보존한다.
+
+최소 연결 범위 구현 이후 다음 핵심 개발은 P2.4 World Dynamics다. 사람30/120분 사천 검수, 전체 장기 활동의 공통 중단/복구, 인물별 장편 깊이·다양한 후속 탐험, 공방 밸런스는 잔여 목표다. 기존 Alpha 특성40·P1 콘텐츠/품질 검수·Q03/Q05·실기기/종합 접근성 목표를 삭제하거나 이번 단계의 완료 조건으로 과장하지 않는다.
+
 ## P2.3 통합 순서 (2026-11-29)
 
 V3 완료 기준 f6f2266 위에서 A 조건부 인물 생성 → B 능력/적성 → C 특성/발견 → D 성격/경험 변화 → E 천명/희귀 시작 → F 난이도/저장 모드를 최소 플레이 범위로 연결한다. 실제 수량/검증과 미완료 범위는 IMPLEMENTATION_STATUS를 따른다. 다음 핵심 개발은 **P2.4 World Dynamics**다.
@@ -20,7 +26,7 @@ V3 완료 기준 f6f2266 위에서 A 조건부 인물 생성 → B 능력/적성
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
 | P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | IMPLEMENTED(기본 안정화·5유형 표시 환경, 후속 Artwork v1.1의173후보/15실제 이미지) / P15 기본·관련 브라우저 PASS, 종합 검수 NOT RUN |
-| P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | IMPLEMENTED(최소 통합 생애), 세부 정책 DRAFT·장편/종합 검수 잔여 |
+| P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·제한 상속·구형 저장 보존. 새 조작 계승 폐기 | IMPLEMENTED(최소 통합 생애), 세부 정책 DRAFT·장편/종합 검수 잔여 |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | IMPLEMENTED(제한1대1·6무공/12초식/창안) / 자동 검수, 종합 품질 잔여 |
 | UI/UX V3 | Play Experience Redesign | P2.2·Artwork v1.1 | 7탐색/화면별 작업 공간·인물/무학/세계 연계·세션/공방·비공개·기존 검수 보존 | IMPLEMENTED(현재 시스템 UI), 검수는 IMPLEMENTATION_STATUS UV3 |
 | P2.3 | Character & Fate | UI/UX V3·P2.1 인물/이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | PLANNED / NOT RUN |
@@ -69,7 +75,7 @@ P2.2를 A Card Combat Prototype → B Martial Arts Collection → C Deck & Syner
 
 ## P2.1 후속 순서 (2026-11-28)
 
-사용자 최신 요청에 따라 P2.1을 다음 단위로 진행한다. 기존 출생/가족 독립 행동/열전/적격 계승·제한 상속 목표는 모두 보존한다.
+사용자 최신 요청에 따라 P2.1을 다음 단위로 진행한다. 출생/가족 독립 행동/열전·제한 상속은 보존한다. 플레이어 계승은 G1-03으로 대체되었다.
 
 | 단계 | 범위·선행 의존성 | 상태 |
 |---|---|---|
@@ -77,7 +83,7 @@ P2.2를 A Card Combat Prototype → B Martial Arts Collection → C Deck & Syner
 | P2.1B Relationship Foundation | A의 실제 인물/시간/기억 기반 방향성6축·관계 유형·은원/동의 기초. 기존 신뢰/배송 인과 보존 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
 | P2.1C Romance & Social Bonds | B 선행. 성인 간 상호 의사·여러 사회적 유대. 단일 호감/고정 공략 순서 배제 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
 | P2.1D Marriage & Family | B/C·생애 선행. 혼인·부모/자녀·가족 독립 행동·나이/혈연 무결성. 출생 시작 확장 검토 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
-| P2.1E Death & Succession | 가족/관계·실제 생존 후계자·소유/지식 경계·열전/제한 상속·같은세계 계승. Q03 미확정 결정 검토 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
+| P2.1E Death & Legacy (G1 변경) | 가족/관계·실제 생존 후계자·소유/지식 경계·열전/제한 상속·구형 계승 저장 보존, 새 조작 전환 폐기. Q03 미확정 결정 검토 | IMPLEMENTED(최소 범위) / 자동 검수 결과는 IMPLEMENTATION_STATUS |
 
 DATA_SCHEMA의 종전 관계6축 P2.3 배치는 **SUPERSEDED → P2.1B**다. P2.3 특성/운명 개발 목표를 삭제하지 않는다. W&L 관계 후보304/181쌍·연애20는 B~D의 저작 참고이며 이미 성립한 관계로 등록하지 않는다. 나머지95고정인물/200특성/88무학/552서사의 일괄 적용·지역/CCG/AI/배포는 이번 범위가 아니다. P1.5 종합 검수의 NOT RUN을 A~E 전체의 선행 관문으로 바꾸지 않는다.
 

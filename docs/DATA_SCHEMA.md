@@ -1,10 +1,20 @@
 # DATA SCHEMA v1.1
 
+## G1 additive v2 계약
+
+schemaVersion/contentVersion2 유지. `potential.background`(ordinary/regressor/possessed/reincarnated), `backgroundApplied`를 추가한다. 새 생성에서만 공통 특성 지급·발견 Fact를 기록한다. 누락 필드는 old previous.kind/special을 배경으로 결정론적으로 대응하고 applied=true로 이관한다. 새 RNG 소비/특성 지급/기억 재생성 없음. `previous`, old special, resolved와 원래 Fact는 역사로 보존하나 실행하지 않는다. 구형 NPC character:memory 예약만 실제 선지급 fee를 돌려주고 취소한다.
+
+`mortality.successions`, lives, playerCharacterId의 기존 검증/참조는 보존한다. 새 succeed 명령은 무효과 거절, 실제 현재 인물 사망/사망 저장 이관은 ended=true다. 이전 계승 인물의 자질/재산/기억·현재 시간/RNG/대화/공방/일정을 초기화하지 않는다. 최소 현금/약초 상속은 별도다. 아래 새 조작 대상 전환 설명은 DEPRECATED다.
+
+기존 `activity {remaining,martial}`를 보존하고 optional action=work/rest를 추가한다. 이때 martial은 빈 문자열, remaining은 양의 온전한 일수다. 하루 단위 공통 행동을 마친 뒤 중요한 새 인지가 있으면 다음 날들을 저장한다. resume/cancel/중복 명령 검사와 기존 IDB 백업/JSON/gzip/철인 경계를 그대로 쓴다.
+
+새 사연은 기존 episodes에, 화제/응답은 dialogue.receipts에, 장소 확인은 `visit_<id>` Fact/causeIds/해당 인물의 지식에 저장한다. Story Thread와 GM/이미지는 이 자료의 순수 projection이며 별도 세계/여정 원장은 없다. 새 practice 효과와 optional fatigueRelief는 typed 정수이며 JSON 실행식은 금지한다.
+
 ## P2.3 저장 계약 · additive v2 (2026-11-29)
 
 schemaVersion2/contentVersion2와 기존 envelope/JSON/gzip을 유지한다. Character에 optional `potential`(내부 version1), State에 default `characterRules`를 추가한다. 규칙은 generation/fate/difficulty/saveMode/contextual이다. 원래 player/npcs·조작자/세계/RNG·life/family/social·wuxue/실제 숙련/부상·dialogue·일정을 계속 단일 원본으로 쓴다.
 
-potential: provenance(generated/legacy_neutral), origin/upbringing, experiences(text/at/source/optional factId), preferences, aptitudes11분야, traits(id/active/acquiredAt/source), discoveries(id/factId/at), evidence, progress, changes(factId/at/text), identity(욕망/두려움/필요/모순의 typed 키), fate/special/specialKnown, previous(제한된 저작 기억/몸 적응), resolved 영수증이다. traits/effect 정의는 character_traits.json의 enum/정수 데이터다. 임의 실행식은 없다. Definition.initial.potential은 생성 당시 스냅샷이며 실행 상태를 덮지 않는다.
+potential: provenance(generated/legacy_neutral), origin/upbringing, experiences(text/at/source/optional factId), preferences, aptitudes11분야, traits(id/active/acquiredAt/source), discoveries(id/factId/at), evidence, progress, changes(factId/at/text), identity(욕망/두려움/필요/모순의 typed 키), fate/special/specialKnown, previous(G1 이후 읽기 전용인 구형 기억/몸 적응 기록), resolved 영수증이다. traits/effect 정의는 character_traits.json의 enum/정수 데이터다. 임의 실행식은 없다. Definition.initial.potential은 생성 당시 스냅샷이며 실행 상태를 덮지 않는다.
 
 누락 필드는 기존 생애를 보존하는 중립 적성3/범인/일반·보통/기존 판정 계약으로 이관한다. RNG·과거 보상·능력·특성·관계·자산·무공·일정 재추첨/재지급0이다. 구형 인물은 legacy_neutral로 보존하며 새 경험 기반 자질 생성은 새 세계/새 자녀에 적용한다. v1도 기존 사건 이관 뒤 같은 규칙을 쓴다. 발견은 실제 소유/특성 및 character_discovery Fact/시각/인물, 변화는 character_evolution Fact를 검사한다. 소수 수련은0~99, 생활 학습은0~699 정수로 이어지며 미습득 무공을 수련 진척으로 생성하지 않는다.
 
@@ -43,7 +53,7 @@ potential: provenance(generated/legacy_neutral), origin/upbringing, experiences(
 | Run.controllerId / Encounter.owner | 생성/참여 당시 조작 인물. 기존 누락은 player로 해석. 과거 예약 수신자·참여자를 현재 조작 인물로 치환하지 않음 |
 | Character / Fact / seen | sex/education, deathCause 추가. seen.location은 직접 관찰/서신 발송지의 마지막 정보이며 현재 위치의 자동 추적이 아님 |
 
-부모 최소18세·출생일/시간·혈연 순환·중복 혼인·실제 부모2인·가족/원장/열전/계승의 ID/Fact를 검사한다. 계승 기록은 첫 player부터 단일 chain이며 반복/순환/미적격 참조를 거부한다. 후계자의 원래 eventSystem 지식과 자기 기억에서 공개 문맥을 구성하고 root의 사적 claims를 복사하지 않는다. 새 제어 대상의 일정을 정산/중단하며 과거 서신은 원래 수신자 사망 규칙을 따른다.
+부모 최소18세·출생일/시간·혈연 순환·중복 혼인·실제 부모2인·가족/원장/열전/계승의 ID/Fact를 검사한다. 계승 기록은 첫 player부터 단일 chain이며 반복/순환/미적격 참조를 거부한다. 후계자의 원래 eventSystem 지식과 자기 기억에서 공개 문맥을 구성하고 root의 사적 claims를 복사하지 않는다. 새 제어 대상 전환은 G1에서 폐기했다. 구형 과거 서신은 원래 수신자 사망 규칙을 따른다.
 
 IndexedDB 트랜잭션/백업/충돌 계약은 유지한다. 파일 내보내기는 compact JSON,1MB 초과는 지원 브라우저에서 gzip(.json.gz)이다. 가져오기는 기존 파일10MB 제한을 유지하고 gzip은 streaming 복원64MB 상한 후 동일 envelope/StateSchema로 검증한다. 손상/초과/참조 오류는 기존 저장을 변경하지 않는다. 이 상한 이상 세대 장기 저장/과도한 journal 성장은 후속 마일스톤 검수 대상이다.
 

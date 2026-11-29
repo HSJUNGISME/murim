@@ -2,7 +2,7 @@
 
 ## 목표와 작업 범위
 
-- 한국어 텍스트 기반 싱글 플레이 ABSOLUTE SANDBOX TRPG다. PROJECT_SPEC과 DECISION_LOG의 최신 명시적 사용자 결정을 따른다.
+- 한국어 텍스트 기반 Character-driven Wuxia Sandbox RPG다. 단일 생애·서사 중심 자유 행동, TRPG 판정과 ABSOLUTE SANDBOX 원칙을 따른다. PROJECT_SPEC과 DECISION_LOG의 최신 명시적 사용자 결정을 따른다.
 - 시작 전 README, PROJECT_SPEC, DECISION_LOG, DEVELOPMENT_ROADMAP, ACCEPTANCE_TESTS, IMPLEMENTATION_STATUS를 읽고 필요한 분야 문서를 추가로 확인한다.
 - 현재 요청의 단계와 산출물 범위를 지킨다. 최초 P0+P1 요청과 프롬프트는 개발 이력이며 후속 요청의 범위를 대체하지 않는다. 문서 감사에서는 문서와 검증 결과를 완성하며 게임·데이터·기존 테스트를 수정하지 않는다.
 - 기존 파일·사용자 변경·Git 이력을 보존한다. 구현이 문서의 예시 구조와 다르다는 이유만으로 코드를 바꾸지 않는다.

@@ -1,5 +1,11 @@
 # EVENT DESIGN v1.1
 
+## G1 사연·발견 연결
+
+`g1_encounters.json`의 처방전의 빈칸/버티는 한 걸음/짐을 내려놓은 까닭3편을 기존 typed episodes 실행기에 추가한다. 실제 화제 read 영수증·유효 복수 배역이 있어야 시작하고6일 기한/once_world/실제 자원·지식/선택 재검사를 쓴다. 조사 D20와 직접 자원/일손 접근, 거절·이탈·실패·독립 해결/만료를 지원한다. independent 효과는 당사자가100전을 실제 부담할 수 있는지 검사한다. 일반27특성·관계6축을 우회하지 않는다.
+
+공통 sceneEffect practice는 실제 배운 무공에만1~3일 학습 진척을 적용한다. player 대상 효과는 instance.owner를 써 구형 계승 저장의 현재 참여자를 대상으로 한다. 신규 사연의 autoContinue는 정산 후 불필요한 finish 버튼을 생략하고 실제 다음 행동을 제공한다. 기존 사연의 확인/반복 정책은 바꾸지 않는다. 단서 기반 왕복3곳은 각 인물의 visit Fact로 재방문 보상/추첨을 막는다.
+
 사건 조건·배역·수명주기·전달·후속 처리의 기준이다. 원고 제작은 [CONTENT_GUIDELINES](CONTENT_GUIDELINES.md), 인물 정책은 [NPC_AUTONOMY](NPC_AUTONOMY.md), 구조는 [DATA_SCHEMA](DATA_SCHEMA.md)를 참조한다. 범용 구성요소는 구현했으나 통합 저작 모델 전체는 **PARTIAL**이다.
 
 ## 현재 두 처리 경로
