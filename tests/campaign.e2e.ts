@@ -71,7 +71,7 @@ test('C14-B03 모바일 키보드 장면·조회 불변·기한/단서·overflow
  await page.getByRole('button',{name:'☰　메뉴',exact:true}).click();
  await page.getByRole('dialog',{name:'주요 메뉴',exact:true}).getByRole('button',{name:'기록',exact:true}).click();
  await page.getByRole('button',{name:'☰　메뉴',exact:true}).click();
- await page.getByRole('dialog',{name:'주요 메뉴',exact:true}).getByRole('button',{name:'현재',exact:true}).click();
+ await page.getByRole('dialog',{name:'주요 메뉴',exact:true}).getByRole('button',{name:'강호',exact:true}).click();
  expect(await world(page)).toEqual(before);
  const discover=page.getByRole('button',{name:/^수레와 장부를 살핀다/});await discover.focus();await page.keyboard.press('Enter');
  await expect.poll(async()=>(await world(page)).revision).toBe(before.revision+1);
@@ -86,7 +86,7 @@ test('C14-B03 모바일 키보드 장면·조회 불변·기한/단서·overflow
 test('C14-B04 대화 중 핵심 NPC 사망 상태를 복원해도 배역을 되살리지 않는다',async({page})=>{
  await start(page);await choose(page,'수레와 장부를 살핀다');await choose(page,'한석에게 인수증을 묻는다');
  const fixture=await world(page);fixture.npcs.han_seok.alive=false;fixture.npcs.han_seok.hp=0;
- await page.getByRole('button',{name:'저장',exact:true}).click();page.once('dialog',d=>d.accept());
+ await page.getByRole('button',{name:'시스템',exact:true}).click();page.once('dialog',d=>d.accept());
  await page.locator('input[type=file]').setInputFiles({name:'dead-speaker.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schemaVersion:2,contentVersion:'2',worldId:fixture.worldId,savedAtISO:'2026-11-27',slotId:'export',state:fixture}))});
  await expect(page.getByRole('status')).toContainText('가져왔습니다');
  await expect(page.getByRole('region',{name:'현재 상황'}).getByRole('button',{name:/^비어 있는 수결 칸을 묻는다/})).toHaveCount(0);

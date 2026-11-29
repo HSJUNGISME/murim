@@ -17,7 +17,7 @@ test('D14-B02 진무결 문답→청무 답신→이동→청성보법 전수',a
  await click(page,'대화 종료');for(let i=0;i<3;i++)await life(page);
  expect((await world(page)).eventSystem.runs.find((r:any)=>r.story==='dialogue_lesson').status).toBe('resolved');
  await page.getByRole('button',{name:'천하',exact:true}).click();await click(page,'청성으로 이동',false);
- await page.getByRole('button',{name:'현재',exact:true}).click();await meet(page,'청무');await click(page,'가르치는 사람의 빚');await click(page,'질문을 받는 스승');await click(page,'청성보법을 배울');
+ await page.getByRole('button',{name:'강호',exact:true}).click();await meet(page,'청무');await click(page,'가르치는 사람의 빚');await click(page,'질문을 받는 스승');await click(page,'청성보법을 배울');
  await page.screenshot({path:'docs/screenshots/p1.4b/lesson.png',fullPage:true});
  await click(page,'전수받기');expect((await world(page)).player.martial.steps).toBe(0);
 });
@@ -35,7 +35,7 @@ test('D14-B03 모바일 키보드·다른 의견·재독·종료·저장복원·
 });
 test('D14-B04 대화 중 상대 사망 저장을 가져와 현재 대사를 닫는다',async({page})=>{
  await start(page);await meet(page,'한석');await click(page,'약방 문');const s=await world(page);s.npcs.han_seok.alive=false;
- await page.getByRole('button',{name:'저장',exact:true}).click();page.once('dialog',d=>d.accept());
+ await page.getByRole('button',{name:'시스템',exact:true}).click();page.once('dialog',d=>d.accept());
  await page.locator('input[type=file]').setInputFiles({name:'dead.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schemaVersion:2,contentVersion:'2',worldId:s.worldId,slotId:'auto',savedAtISO:'2026-11-27',state:s}))});
  await expect(page.getByRole('region',{name:'현재 대화'})).toContainText('더는 대화할 수');
  expect(await page.getByRole('region',{name:'현재 대화'}).getByRole('button').count()).toBe(1);

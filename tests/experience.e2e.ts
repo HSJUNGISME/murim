@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 async function world(page:Page):Promise<any>{return page.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('murim-save-v1',1);req.onsuccess=()=>{const db=req.result,r=db.transaction('saves').objectStore('saves').get('auto');r.onsuccess=()=>{resolve(r.result.state);db.close()};r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}))}
 async function start(page:Page,seed='길4',scenario='commoner'){
- await page.goto('/');await page.getByRole('button',{name:/직접 만들기/}).click();await page.getByLabel('출발지').selectOption(scenario);
+ await page.goto('/');await page.getByRole('button',{name:/직접 만들기/}).click();if(scenario==='birth')await page.getByLabel('시작 시점').selectOption('birth');await page.getByLabel('출발지').selectOption(scenario);
  await page.getByText('고급 설정',{exact:true}).click();await page.getByLabel('세계 시드').fill(seed);await page.getByRole('button',{name:/이야기 시작하기/}).click();await expect(page.getByRole('status')).toHaveText('자동 저장됨');
 }
 async function command(page:Page,label:string,region?:string){const revision=(await world(page)).revision;const root=region?page.getByRole('region',{name:region,exact:true}):page.getByRole('main');await root.getByRole('button',{name:new RegExp('^'+label)}).click();await expect.poll(async()=>(await world(page)).revision).toBe(revision+1)}
@@ -19,10 +19,10 @@ test('X14-B01 정상 생업의 삶 · 수선 분담→새로고침→생업 목�
  expect(await page.getByRole('heading',{name:'약방 문짝의 값'}).count()).toBe(0);
 });
 test('X14-B02 정상 배움과 의술의 삶 · 조우 치료→수련→중단/재개→일곱 날 목표',async({page})=>{
- await start(page,'길7','aspirant');await goal(page,'의술로 한 사람');await page.getByRole('button',{name:'무공',exact:true}).click();await page.getByRole('button',{name:/산문보.*경공/}).click();await command(page,'산문보 배우기');await page.getByRole('button',{name:'현재',exact:true}).click();
+ await start(page,'길7','aspirant');await goal(page,'의술로 한 사람');await page.getByRole('button',{name:'무학',exact:true}).click();await page.getByRole('button',{name:/산문보.*경공/}).click();await command(page,'산문보 배우기');await page.getByRole('button',{name:'강호',exact:true}).click();
  await expect(page.getByRole('heading',{name:'흔들린 발끝'})).toBeVisible();await scene(page,'부상과 충돌을 줄인다');await scene(page,'발 디딤과 호흡');const s=await world(page),id=s.eventSystem.encounters.instances[0].bindings.helper,hp=s.npcs[id].hp;
  await scene(page,'의술로 다리');const healed=await world(page);expect(healed.npcs[id].hp).toBeGreaterThan(hp);expect(healed.goals.records.at(-1).id).toBe('medicine');
- await page.screenshot({path:'docs/screenshots/p1.4c/study.png',fullPage:true});await goal(page,'한 무공을 일곱');await page.getByRole('button',{name:'무공',exact:true}).click();await page.getByRole('button',{name:/산문보.*경공/}).click();await command(page,'수련 시작');await page.getByRole('button',{name:'현재',exact:true}).click();
+ await page.screenshot({path:'docs/screenshots/p1.4c/study.png',fullPage:true});await goal(page,'한 무공을 일곱');await page.getByRole('button',{name:'무학',exact:true}).click();await page.getByRole('button',{name:/산문보.*경공/}).click();await command(page,'수련 시작');await page.getByRole('button',{name:'강호',exact:true}).click();
  for(let n=0;n<10&&(await world(page)).activity;n++)await command(page,'수련 이어가기');
  const end=await world(page);expect(end.player.martial.steps).toBe(7);expect(end.goals.records.at(-1).id).toBe('practice');expect(end.goals.records.at(-1).status).toBe('completed');
 });
@@ -35,7 +35,7 @@ test('X14-B03 정상 강호행과 인연의 삶 · 협상→세 사람 기억→
 });
 test('X14-B04 변조 fixture 별도 · 강한 상대 공격 불가/비전투 접근·이탈',async({page})=>{
  await start(page,'길7');await life(page,'산길을 살피다');await scene(page,'함께 문제를 해결한다');await scene(page,'두 사람이 낼');const s=await world(page);s.npcs.jin_mugyeol.realm=3;
- await page.getByRole('button',{name:'저장',exact:true}).click();page.once('dialog',d=>d.accept());await page.locator('input[type=file]').setInputFiles({name:'strong-fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schemaVersion:2,contentVersion:'2',worldId:s.worldId,slotId:'auto',savedAtISO:'2026-11-27',state:s}))});
+ await page.getByRole('button',{name:'시스템',exact:true}).click();page.once('dialog',d=>d.accept());await page.locator('input[type=file]').setInputFiles({name:'strong-fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schemaVersion:2,contentVersion:'2',worldId:s.worldId,slotId:'auto',savedAtISO:'2026-11-27',state:s}))});
  await expect(page.getByRole('region',{name:'현재 상황'}).getByRole('button',{name:/^진무결에게 무력/})).toBeDisabled();
  expect(await page.getByRole('region',{name:'현재 상황'}).getByRole('button',{name:/^서로 감당할/}).isEnabled()).toBe(true);
  await scene(page,'자리를 떠나');expect((await world(page)).player.alive).toBe(true);

@@ -250,3 +250,15 @@ P14A-04의 캠페인 세부 DRAFT·ART-01의 개별 디자인 우선·ASSET-01~0
 상태 CANON(운영 결정) / 구현·검증은 IMPLEMENTATION_STATUS의 Artwork v1.1을 참조한다. 사용자 Artwork Asset Integration v1.1 지시에 따라173개 전체를 활용 후보로 보존한다. HOLD 폴더를 재생성하지 않으며 검수 등급만으로 제외하지 않는다. 원본 WebP/해상도·비율·Asset ID/검수 이력은 유지하고 바이트 복사만 수행한다. 기존 확정 인물/세계 설정은 이미지를 이유로 변경하지 않는다. source event_scene_key·문서NPC 후보를 runtime ID로 일괄 삽입하지 않는다. 현재 매핑과 후속 콘텐츠 제안은 구분하며 REVIEW를 CANON으로 임의 승격하지 않는다.
 
 권리 확인 질문은 해당173개 이미지의 MURIM 웹게임 사용과 Public GitHub 원본 파일 재배포 허용 여부였으며 사용자가 “응”으로 답했다. 이를 사용자 제공 자료의 권리 근거로 기록하고 제작자/생성 도구/추가 가공 권한은 미제공·미확인으로 남긴다. 후속 이미지에 이 확인을 자동 확장하지 않는다. 정본 역할은 기존 ASSET_REGISTRY의 Artwork v1.1에 통합하며 기존 ASSET-01~02·ART-01 정책을 대체/삭제하지 않는다.
+
+
+## UI/UX V3 (2026-11-29)
+
+| ID | 상태 | 사용자 결정·영향 |
+|---|---|---|
+| UV3-01 | CONFIRMED | UI/UX V3→P2.3 Character & Fate→P2.4 World Dynamics 순서. 7상위 탐색과 LIFE/무학/WORLD를 연결하는 작업 공간·공통 shell. 기존 고정3열/현재·무공·저장 명칭 배치는 SUPERSEDED → UI_DESIGN_SYSTEM V3 |
+| UV3-02 | CONFIRMED | 기존 projection/Offer/command·세계 시간/RNG·실제 인물ID/조작 대상·세션/공방/저장·비공개 경계 유지. 초식 선택은 UI 문맥이며 명시 펼치기에서 실제 검증/확정 |
+| UV3-03 | CONFIRMED | 실제173이미지/15표시·22바인딩과 원본 비율/바이트·기존 권리 기록 유지. 화면 목적에 맞게 크기/역할만 재구성. P2.3/P2.4 미구현 기능 선행 활성화/가짜 수치·배포 제외 |
+| UV3-04 | DRAFT | 녹먹/비취/금회·밝은 테마 CSS 값, 화면별 폭/모바일 독립 행 하단 탐색·초식 가로 보기. 실제 구현/기본 자동 검수와 최종 팔레트·종합 사용자 검수를 구분 |
+
+구체 구조는 UI_DESIGN_SYSTEM, 실제 결과는 IMPLEMENTATION_STATUS UV3다. 기존306단위/50브라우저의 검수 의미·게임 결과를 보존하며 메뉴/하위 화면의 탐색 경로만 필요한 범위에서 수정한다. DEV-01~04·ART-01·ASSET-03·Q03/Q05와 기존 미완료 목표는 유지한다.

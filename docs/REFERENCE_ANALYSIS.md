@@ -53,3 +53,12 @@ Utility 가중치·6일 일정·자동 원고 간격·콘텐츠 제작 비율은
 [Fate의 공식 Challenges/Contests/Conflicts](https://fate-srd.com/fate-core/challenges-contests-conflicts)는 복잡한 과제·경쟁·직접 위해를 구분해 장면의 해상도를 달리하는 기준으로 확인했다. MURIM은 복수 증언의 인수 과제와 기존 간략 충돌을 구분하며 전체 Contest/고급전투를 완성한 것으로 표시하지 않는다.
 
 모든 적용은 개념 수준이다. 외부 작품의 고유 세계관·원고·사건·코드·아트를 복사하지 않았고 프로젝트 라이선스를 새로 부여하지 않는다. 현 캠페인의 이름·갈등 원인·기간·가격·진척은 P14A-04의 DRAFT다.
+
+
+## UI/UX V3 필요한 화면 구조 확인 (2026-11-29)
+
+[Card Hunter 공식 가이드](https://www.cardhunter.com/how-to-play-card-hunter/)와 공개 [화면 안내](https://d2t0lbtko8zaws.cloudfront.net/wp-content/uploads/2015/08/screen-layout2.jpg)를 직접 확인했다. 상태/상대·중앙 상황·자기 선택/기본 이동·별도 기록의 위계를 볼 수 있다. MURIM은 공방에서 현재 상태·유효 초식/기본행동·직전 실제 결과·접은 이전 합을 구분하는 자체 구조에 적용한다. 원작의 보드/목재·장식·카드 원고/이미지/규칙을 복사하지 않는다.
+
+[CK3 공식 상점 소개/갤러리](https://store.steampowered.com/app/1158310/Crusader_Kings_III/)와 인물 홍보 이미지는 확인했지만 이번 추가 브라우저 갤러리에서 UI 스크린샷 요소를 찾지 못했다. 실제 캐릭터/가족 UI 전수 확인은 NOT RUN이다. 인물 중심 생애·혈연이라는 기존 설계 방향/사용자 요청을 현재 실제 ID 기반 인물/가족 링크로 자체 구현하며 원작 내부 동작을 검증했다고 주장하지 않는다. [Disco Elysium 공식 상점](https://store.steampowered.com/app/632470/Disco_Elysium__The_Final_Cut/) 소개는 읽었으나 실제 대화 UI 조작은 이번 범위에서 미검증이다. 큰 초상·현재 발언/응답/기억의 분리는 MURIM의 자체 UI 제안/구현이다.
+
+나머지 지정 레퍼런스는 위 최초/추가 설계 참고 이력과 기존 확인 범위를 재사용했다. 모든 작품을 구매/플레이하거나 최신 화면 전체를 비교했다고 집계하지 않는다. 이번에 읽은 원작 자료는 저장소 에셋으로 추가하지 않았다. V2의 긴 단일 본문·작은 초상·접힌 편성을 V3의 작업 공간/큰 대화 초상·독립 편성·조회/확정 분리로 개선했고, 구체 UI는 UI_DESIGN_SYSTEM이 정본이다.

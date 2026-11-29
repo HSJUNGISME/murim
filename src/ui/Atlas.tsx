@@ -40,7 +40,7 @@ function contourLines(){
 const lines=contourLines();
 const river='M206 -12 Q179 43 219 56 T249 109 Q237 145 285 148 T334 208 Q319 240 365 249 T397 320';
 const trails:Record<string,string>={qingcheng:'M321 179 Q295 158 267 163 T214 141 Q196 130 176 130 T120 95',tang:'M321 179 Q303 206 282 210 T247 240 L229 265'};
-export function Atlas({current,compact=false}:{current:Hub;compact?:boolean}){
+export function Atlas({current,compact=false,selected,select}:{current:Hub;compact?:boolean;selected?:Hub;select?:(id:Hub)=>void}){
  const titleId=useId();
  return <svg className={'atlas'+(compact?' compact':'')} viewBox="0 0 500 320" role="img" aria-labelledby={titleId}>
   <title id={titleId}>사천 거점도. 현재 {places[current].name}. 성도에서 청성, 당가로 이어지는 길.</title>
@@ -50,7 +50,7 @@ export function Atlas({current,compact=false}:{current:Hub;compact?:boolean}){
   <path className="riverbank" d={river}/><path className="river" d={river}/>
   <g className="trails">{routes.map(r=><path key={r.ends[1]} d={trails[r.ends[1]]}/>)}</g>
   <g className="carto-type"><text x="54" y="198" transform="rotate(-22 54 198)">산 지</text><text x="368" y="122">성도 분지</text></g>
-  {(Object.keys(places) as Hub[]).map(id=>{const p=places[id];return <g key={id} transform={`translate(${p.x} ${p.y})`} className={id===current?'site active':'site'}>
+  {(Object.keys(places) as Hub[]).map(id=>{const p=places[id];return <g key={id} transform={`translate(${p.x} ${p.y})`} className={'site'+(id===current?' active':'')+(id===selected?' selected':'')} role={select?'button':undefined} aria-label={select?p.name+' 거점 살펴보기':undefined} aria-pressed={select?selected===id:undefined} tabIndex={select?0:undefined} onClick={()=>select?.(id)} onKeyDown={e=>{if(select&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(id)}}}>
    {id===current&&<circle r="12" className="halo"/>}<circle r="5"/><text x="13" y="-9">{p.name}</text></g>})}
   <g className="compass" transform="translate(463 41)"><path d="M0 -12L4 5L0 2L-4 5Z"/><text y="-16" textAnchor="middle">북</text></g>
  </svg>;

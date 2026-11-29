@@ -194,3 +194,10 @@ assets.json/엔진 projection 계약은 ASSET_GUIDELINES, 출처/권리 정본�
 생성 시 seedWord(seed+'-birth-'+id)%360으로 직전 생일 이후의 일수를 정한다. 출생 분 = floor(now/DAY)*DAY - 저장 나이*360*DAY - 그 일수*DAY. RNG 상태를 소비하지 않는다. 구형 저장은 **로드 시각과 저장된 나이를 기준**으로 같은 계산을 하여 갑작스러운 나이 증가·가짜 과거 생일·자산/관계 재생성을 방지한다. 기존 정수 나이가 수년 동안 고정이었을 때 그 과거 전체를 소급 재계산하지 않는다. 새 정의를 처음 보충할 때만 수행하며 이후 로드에서는 저장된 출생/초기 정의를 우선한다.
 
 정의 목록과 인물 ID, 출생≤초기 시각·초기 나이 일치·현재 나이·사망≤현재 시각과 생존 모순을 검증한다. 부분 정의/불량 birth/age 불일치는 import 거부하며 유효한 기존 슬롯을 보존한다. Character의 age는 기존 참조 호환을 위한 검증된 캐시이며 별도 가변 인물 집합을 만들지 않는다. 공통 접근자는 player/npcs를 직접 참조한다. 향후 WorldState.characters/playerCharacterId 통합은 B~E에서 저장 이관과 함께 검토하며 이번에 ID/세계/대상을 바꾸지 않는다.
+
+
+## UI/UX V3 공개 projection (2026-11-29)
+
+저장 schema/contentVersion·인물/세계/일정·RNG 계약은 변경하지 않는다. selectPlayerView의 selfId는 실제 현재 playerCharacterId, dialoguePersonId는 공개 중인 세션의 화자다. 근거리 people.artwork는 기존 생존/위치/인지 조건의 대표 이미지, relationships의 태도는 현재 관측 값/미확인, 상태는 실제 인지한 사망/현장/미확인만 표시한다. chronicle.actors와 deaths는 현재 인물의 인지 claim에서 현재 만나거나 공유 기억/가족/직접 확인 이력이 있는 ID만 연결하며 원시 Fact의 비공개 actorIds를 그대로 내보내지 않는다.
+
+selectCombat은 자신의 실제 초식 명칭/원리/거리/자세/비용·유효 Offer와 상대의 알려진 ID, 실제 참여한 공방의 공개 기록을 제공한다. 각 기록에는 합 번호/자기 실제 주사위/공개 보정만 포함한다. 현재 NPC 확정 의도/정확 능력/상대 주사위와 내부 보정은 포함하지 않는다. UI의 아직 확정하지 않은 카드·선택한 인물/무공·목록/탐색 필터는 별도 지역 상태이고 저장/조회로 command를 만들지 않는다. command·판정·비용/효과 처리 코드는 그대로다.

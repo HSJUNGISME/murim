@@ -40,7 +40,7 @@ test('P1.3 경로1 · 30일 미개입 후 기록과 인연의 실제 변화를 �
 });
 test('P1.3 경로2 · 장기 수련과 NPC 일정의 저장·새로고침·이동을 잇는다',async({page})=>{
  await start(page,'산문과 약방');
- await page.getByRole('button',{name:'무공',exact:true}).click();
+ await page.getByRole('button',{name:'무학',exact:true}).click();
  await page.getByRole('button',{name:/기초토납.*심법/}).click();
  await page.getByRole('button',{name:/기초토납 배우기/}).click();await saved(page);
  await page.getByRole('button',{name:/중요 연락에서 수련 중단/}).click();await saved(page);
@@ -51,7 +51,7 @@ test('P1.3 경로2 · 장기 수련과 NPC 일정의 저장·새로고침·이�
  expect(before.autonomy.decisions).toBeGreaterThan(60);
  await page.reload();await page.getByRole('button',{name:'이어하기',exact:true}).click();
  expect(await world(page)).toEqual(before);
- await page.getByRole('button',{name:'현재',exact:true}).click();
+ await page.getByRole('button',{name:'강호',exact:true}).click();
  await expect(page.getByText('수련 중 직접 알게 된 소식')).toBeVisible();
  await page.screenshot({path:'docs/screenshots/p1.3/02-training-news.png'});
  await page.getByRole('button',{name:'천하',exact:true}).click();
@@ -63,7 +63,7 @@ test('P1.3 경로3 · 핵심 인물 사망 뒤 후속 서신과 생존자의 이
  // Build a reachable combat fixture through the supported import path.
  const fixture=await world(page);
  fixture.npcs.tang_soyeon.hp=1;fixture.player.realm=3;
- await page.getByRole('button',{name:'저장',exact:true}).click();
+ await page.getByRole('button',{name:'시스템',exact:true}).click();
  page.once('dialog',d=>d.accept());
  await page.locator('input[type=file]').setInputFiles({name:'combat-fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
   schemaVersion:2,contentVersion:'2',worldId:fixture.worldId,savedAtISO:'2026-11-27',slotId:'export',state:fixture

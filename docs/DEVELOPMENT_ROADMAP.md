@@ -12,10 +12,11 @@
 | P1.4B | Dynamic Dialogue | P1.4A 장면/지식 경계 | 인물별 맥락 화제·기억·거절·후속 기회·반복 억제 일반화 | IMPLEMENTED(이번 유한 화제 범위) / D14 자동 PASS·사용자30분 NOT RUN |
 | P1.4C | TRPG Experience | 캠페인·대화의 실제 경로 | 상황→목적→접근→판정→결과→새 상황의 연속성·실패/이탈·플레이 경험 | IMPLEMENTED(유한 GM/3조우/8목표) / X14 자동 PASS·사용자30분 NOT RUN |
 | P1.4D | Content & Campaign Expansion | P1.4A~C와 편성 결정 | 고정 인물별 깊이·캠페인/Personal Hooks·원래30개 목표·반복/막다른 길 보완 | IMPLEMENTED(14편·12설정/6전수) / C15 자동 검수·사용자30분 NOT RUN |
-| P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | IMPLEMENTED(기본 안정화·5유형 표시 환경, 실제 이미지0) / P15 기본·관련 브라우저 PASS, 종합 검수 NOT RUN |
+| P1.5 | Basic Stability & Image Integration | P1.4D 실제 경로·확정 디자인/권리 정책 | 기본 실행·저장·진행 안정화, 적격 이미지 적용/텍스트 fallback. 미검수는 아래 계획에 보존 | IMPLEMENTED(기본 안정화·5유형 표시 환경, 후속 Artwork v1.1의173후보/15실제 이미지) / P15 기본·관련 브라우저 PASS, 종합 검수 NOT RUN |
 | P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·적격 계승 1회, 제한 상속 | IMPLEMENTED(최소 통합 생애), 세부 정책 DRAFT·장편/종합 검수 잔여 |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | IMPLEMENTED(제한1대1·6무공/12초식/창안) / 자동 검수, 종합 품질 잔여 |
-| P2.3 | Character & Fate | P2.1 인물·이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | DEFERRED / NOT RUN |
+| UI/UX V3 | Play Experience Redesign | P2.2·Artwork v1.1 | 7탐색/화면별 작업 공간·인물/무학/세계 연계·세션/공방·비공개·기존 검수 보존 | IMPLEMENTED(현재 시스템 UI), 검수는 IMPLEMENTATION_STATUS UV3 |
+| P2.3 | Character & Fate | UI/UX V3·P2.1 인물/이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | PLANNED / NOT RUN |
 | P2.4 | World Dynamics | 생애·관계·조직 모델 | 경제·조직 권한·갈등·승계/멸망·위임, 30년 자동 정합성 | DEFERRED / NOT RUN |
 | Alpha | World Expansion & Quality | P2 시스템·관련 핵심 경계 검수 | 추가 상세 지역·원거리/근거리 차등·다세대·100년 검증·기존 기록/상태 보존, 고급 최적화·전체 접근성·브라우저 호환성·종합 품질 집중 검수 착수 | DEFERRED / NOT RUN |
 | Beta | Public Release & Quality | Alpha 안정성·플레이 검수 | 공개 준비·모바일/복구·저장 호환·크레딧/운영과 종합 품질 집중 검수, 별도 배포 승인 | DEFERRED / NOT RUN |
@@ -80,3 +81,8 @@ B→C→D→E의 최소 플레이 연결을 구현했다. 다음 핵심 개발�
 ## P2.2A~F 최소 통합 결과
 
 A 공통 카드 공방 → B 습득/해금/도감 → C 편성/연계 → D 독립 의도/해결 → E 실제 부상/기존 생애 → F 제한 창안/전승을 연결했다. 범위와 수치는 담당 정본/IMPLEMENTATION_STATUS를 따른다. 다음 핵심 개발은 **P2.3 Character & Fate**다. Alpha40무공과 기존 콘텐츠/품질 목표, 미개방6/전체88·176·다인/전체장비·조직/상세수명·종합 밸런스·사용자30분/실기기/종합 세대 검수는 보존한다.
+
+
+## UI/UX V3 우선순위 (2026-11-29)
+
+최신 사용자 요청에 따라 **UI/UX V3 → P2.3 Integrated Character & Fate → P2.4 World Dynamics** 순서다. V3는 기존 기능의 실제 가치를 연결하는 UI 개발이며 천명·희귀 시작·확장특성/난이도/철인·조직/경제의 선행 구현이 아니다. 이후 단계의 선행 구조는 화면/공개 projection 계약에 확보하며 현재 없는 데이터/활성 메뉴는 만들지 않는다. 기존 P1 미완료 목표·Alpha~Beta 종합 검수·별도 배포 승인은 유지한다.
