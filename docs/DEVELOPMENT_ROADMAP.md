@@ -1,5 +1,12 @@
 # DEVELOPMENT ROADMAP v1.1
 
+## G2 Story-driven Reformation · 현재 우선순위
+
+G1 다음 작업은 G2A Story Architecture → B Director → C 기간 육성 → D Narrative V4 → E 사천 제1장 → F 실제 회귀/저장·브라우저 검수다. 세부 구조는 STORY_ARCHITECTURE, 실제 완료 범위/잔여는 IMPLEMENTATION_STATUS를 따른다. G2 이후 P2.4는 한 인물의 이야기에 필요한 세계 동역학으로 재검토하며 이번에 대규모 경제/조직을 선행 구현하지 않는다.
+
+플레이어 계승/다세대 제품 목표와 회빙환 전용 진행은 G1으로 폐기했다. 이전 Alpha의 다세대 문구는 SUPERSEDED 이력이며30/100년 시뮬레이션은 기술 안정성 필요에 따라 재평가한다. P2.3은 이미 최소 구현·G1 간소화된 기반이고 PLANNED 단계가 아니다. 전체 장편/제2장·다중 최종 엔딩, 인물별 장편 깊이와 사람5/30/120분 재미 검수는 후속 목표다. 기존 콘텐츠/품질 검수를 삭제하거나 완화하지 않는다.
+
+
 ## G1 통합 게임성 개편 · 최신 우선순위
 
 P2.3 다음의 이번 작업은 G1A 정본 정렬 → B 배경/단일 생애 → C~E 실제 장면·인물/성장/발견 → F 전술/장기 활동 → G 사천3방향 → H 회귀/저장/브라우저다. 아래 P2.1의 플레이어 계승과 P2.3 전용 회빙환 기억/몸 적응은 G1-01~04로 SUPERSEDED이며 향후 구현 대상으로 다시 승격하지 않는다. NPC 가족·전수/상속·열전·조건부 역사는 보존한다.
@@ -29,9 +36,9 @@ V3 완료 기준 f6f2266 위에서 A 조건부 인물 생성 → B 능력/적성
 | P2.1 | Life & Family | 치명 오류 없음·현재 저장 호환 기준. P1.5 종합 검수 완료를 필수 관문으로 두지 않음 | 출생·나이·가족 독립 생애·사망·열전·제한 상속·구형 저장 보존. 새 조작 계승 폐기 | IMPLEMENTED(최소 통합 생애), 세부 정책 DRAFT·장편/종합 검수 잔여 |
 | P2.2 | Martial Arts | 공통 행동·생애와 성장 자료 | 상세 교환·부상·유동적 한계·독자 무학·전승·실전, 판정·계보 정합성 | IMPLEMENTED(제한1대1·6무공/12초식/창안) / 자동 검수, 종합 품질 잔여 |
 | UI/UX V3 | Play Experience Redesign | P2.2·Artwork v1.1 | 7탐색/화면별 작업 공간·인물/무학/세계 연계·세션/공방·비공개·기존 검수 보존 | IMPLEMENTED(현재 시스템 UI), 검수는 IMPLEMENTATION_STATUS UV3 |
-| P2.3 | Character & Fate | UI/UX V3·P2.1 인물/이관 | 적성·발견 특성·난이도/운명 분리, 희귀 회빙환·철인 자율 제한 | PLANNED / NOT RUN |
+| P2.3 | Character & Fate (G1 간소화 반영) | V3·생애/이관 | 능력/적성·특성·배경/천명/체질·난이도/철인 | IMPLEMENTED(최소 범위) / G1 검수 이력 유지 |
 | P2.4 | World Dynamics | 생애·관계·조직 모델 | 경제·조직 권한·갈등·승계/멸망·위임, 30년 자동 정합성 | DEFERRED / NOT RUN |
-| Alpha | World Expansion & Quality | P2 시스템·관련 핵심 경계 검수 | 추가 상세 지역·원거리/근거리 차등·다세대·100년 검증·기존 기록/상태 보존, 고급 최적화·전체 접근성·브라우저 호환성·종합 품질 집중 검수 착수 | DEFERRED / NOT RUN |
+| Alpha | World Expansion & Quality | P2 시스템·관련 핵심 경계 검수 | 추가 상세 지역·원거리/근거리 차등·기존 기록/상태 보존. 다세대 제품 목표 폐기·100년 기술 검수 필요 재평가, 고급 최적화·전체 접근성·브라우저 호환성·종합 품질 집중 검수 착수 | DEFERRED / NOT RUN |
 | Beta | Public Release & Quality | Alpha 안정성·플레이 검수 | 공개 준비·모바일/복구·저장 호환·크레딧/운영과 종합 품질 집중 검수, 별도 배포 승인 | DEFERRED / NOT RUN |
 | P3 | Advanced AI Game Master | 검증된 규칙 엔진과 권한·정보 경계 | 자유 입력 해석·제한된 명령·서술 fallback, 사실 결정 권한 제한·비용·실패 검수 | DEFERRED / NOT RUN |
 

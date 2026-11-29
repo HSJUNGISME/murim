@@ -1,5 +1,12 @@
 # CAMPAIGN SYSTEM · P1.4A
 
+## G2 장 편성과 캠페인 원본
+
+Main Story의 장 진행은 STORY_ARCHITECTURE/Story Director, 운송의 실제 원인은 기존 campaign이 정본이다. 3일/10일 징후·14일 독립 정산과16/24/32/40일 후속 에피소드의 계약을 유지하고 같은 시각의 원래 만료/배송/NPC 처리를 먼저 한다. 장의 커서는 이미 생긴 결과 Fact를 참조하며 자산/메시지/관계 효과를 재적용하지 않는다.
+
+청성/출생·캠페인이 없는 저장에 과거 운송을 소급 넣지 않는다. 현시점에서 개인적인 판단 기간을 열고 현재 유효한 사건만 연결한다. 새 장 안에서 운송을 거절한 뒤 다른 화제로 이야기한 것을 운송 재참여로 간주하지 않는다. 기존 캠페인의 명시 대화를 선택할 때만 재참여하며, 미진입 구형 흐름의 대화 재진입은 호환한다.
+
+
 캠페인은 세계의 갈등과 인물·플레이어의 선택을 묶는 선택적 서사다. **Situation → Intent → Approach → Resolution → Consequence → New Situation**을 핵심 루프로 삼는다. 시뮬레이션은 상황의 원인·제약·독립 진행을 제공한다. 필수 메인 퀘스트, 작가가 보장한 결말, 핵심 NPC 생존 특권은 없다. 규칙은 [PROJECT_SPEC](PROJECT_SPEC.md)·[NARRATIVE_POLICY](NARRATIVE_POLICY.md)를 유지한다.
 
 ## 계층과 현재 범위

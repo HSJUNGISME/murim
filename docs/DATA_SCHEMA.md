@@ -1,5 +1,14 @@
 # DATA SCHEMA v1.1
 
+## G2 Story Director · additive v2
+
+State.story=null 기본값으로 이전 G1/v1/v2를 읽는다. 기존 세계/RNG/인물ID·현재 조작자·배경·가족/무학·기억·예약·진행 대화/공방/활동/캠페인을 초기화하지 않는다. 조회는 기존 상태에 장을 소급 생성하지 않는다. 새 UI 생성의 명시 초기화 또는 director:enter에서만 진입 Fact와 커서를 만든다.
+
+저장 계약은 storySchema.ts: version1/chapter=sichuan_01/owner, enteredAt/anchor, phase(prologue/story/development/conclusion/aftermath), window0~6, entry Fact, choices(beat/choice/factId), optional conclusion Fact다. Combat/생애 종료는 기존 공방/생존 상태에서 투영한다. 현재 사건 결과·참가자 상태·관계·기한을 복제하지 않는다. 선택·결과 Fact의 실제 ID/소유/인지/시간과 커서/기간을 검사한다. 종료된 장의 재완료/재보상이나 지원되지 않는 다음 장을 생성하지 않는다.
+
+수련 경계는 기존 activity.remaining/martial에 처리하지 않은 분을 보존한다. Story 판단 동안 재개는 거절하되 director 명령으로 판단을 마치고 다음 기간에 재개할 수 있다. 기존 일 단위 생업/휴식 activity와 철인/JSON/gzip/백업/충돌 계약은 유지한다. 상세 상태 전이는 STORY_ARCHITECTURE를 따른다.
+
+
 ## G1 additive v2 계약
 
 schemaVersion/contentVersion2 유지. `potential.background`(ordinary/regressor/possessed/reincarnated), `backgroundApplied`를 추가한다. 새 생성에서만 공통 특성 지급·발견 Fact를 기록한다. 누락 필드는 old previous.kind/special을 배경으로 결정론적으로 대응하고 applied=true로 이관한다. 새 RNG 소비/특성 지급/기억 재생성 없음. `previous`, old special, resolved와 원래 Fact는 역사로 보존하나 실행하지 않는다. 구형 NPC character:memory 예약만 실제 선지급 fee를 돌려주고 취소한다.
