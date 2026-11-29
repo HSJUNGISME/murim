@@ -120,8 +120,8 @@ export const StateSchema = LegacyStateSchema.safeExtend({schemaVersion:z.literal
   for(const schedule of Object.values(s.autonomy.schedules)){
    const task=schedule.task;if(!task)continue;
    const edge=routes.find(r=>r.ends.includes(task.origin)&&r.ends.some(h=>h===task.target)&&task.origin!==task.target);
-   const minutes=task.action==='wuxia'?martialActivityMinutes(task.target):task.action==='bout'?15:task.action==='travel'?(edge?.days??0)*DAY:task.action==='train'?DAY:definitions[task.action]?.minutes;
-   const fee=task.action==='wuxia'?martialActivityFee(task.target):task.action==='social'?socialFee(task.target):task.action==='travel'?edge?.fare:task.action==='buy'?50:task.action==='rest'?(s.characterRules.difficulty==='easy'?80:s.characterRules.difficulty==='hard'?120:100):definitions[task.action]?.fee??0;
+   const minutes=task.action==='character'?(['compare','opportunity'].includes(task.target??'')?1440:60):task.action==='wuxia'?martialActivityMinutes(task.target):task.action==='bout'?15:task.action==='travel'?(edge?.days??0)*DAY:task.action==='train'?DAY:definitions[task.action]?.minutes;
+   const fee=task.action==='character'?(task.target==='compare'?100:0):task.action==='wuxia'?martialActivityFee(task.target):task.action==='social'?socialFee(task.target):task.action==='travel'?edge?.fare:task.action==='buy'?50:task.action==='rest'?(s.characterRules.difficulty==='easy'?80:s.characterRules.difficulty==='hard'?120:100):definitions[task.action]?.fee??0;
    if(task.at!==task.started+minutes||task.fee!==fee||schedule.serial===0||schedule.cycles>=schedule.serial)error();
   }
   if(Object.keys(s.npcs).some(id=>!s.autonomy!.schedules[id])||Object.values(s.npcs).some(p=>!p.profile||!people.has(p.profile.contact))||Object.values(s.autonomy.schedules).some(a=>a.next<s.now||

@@ -82,7 +82,7 @@ export function quote(s:State,actorId:string,action:string,target?:string,amount
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
-  else if(action==='character')return potentialOffer(s,actorId,target);
+  else if(action==='character')return potentialOffer(s,actorId,target,options.prepaid??0);
   else if(action==='wuxia')return lifeMartialOffer(s,actorId,target,options.prepaid??0);
   else if(action==='bout')return boutOffer(s,actorId,target);
   else if(action==='exchange')return combatOffer(s,actorId,target);
@@ -212,7 +212,7 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
     finish(Math.min(q.minutes,60));
     return '';
   }
-  if(q.action==='character'){const error=performPotential(s,actorId,target!);if(!error)finish(q.minutes);return error}
+  if(q.action==='character'){const error=performPotential(s,actorId,target!,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive){p.money+=q.fee;return ''}return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='encounter_bout')return openEncounterCombat(s,cmd);
   if(q.action==='bout')return beginCombat(s,cmd);

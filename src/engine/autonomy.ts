@@ -1,4 +1,4 @@
-import {potentialUtility} from './characterPotential';
+import {potentialUtility,potentialOffer} from './characterPotential';
 import {creationChoices} from './martialCreation';
 import {canTransmit} from './martialLife';
 import {activeCombat} from './martial';
@@ -40,6 +40,7 @@ export function candidates(s:State,id:string,away?:string):Choice[]{
   {action:'work',motive:'wealth',base:Math.max(0,(600-p.money)/14)},
   {action:'rest',motive:'survival',base:(100-p.hp)+profile.fatigue/2-15}
  ];
+ for(const target of ['memory','body','compare','opportunity'])if(!potentialOffer(s,id,target).reason)possible.push({action:'character',target,motive:target==='memory'?'social':'study',base:target==='memory'?50:target==='compare'?35:20});
  for(const m of content.martial){
   if(p.martial[m.id]!==undefined)possible.push({action:'train',target:m.id,amount:1,motive:'study',base:22-(p.martial[m.id]%7)});
   else if(s.npcs[m.teacher].location===p.location)possible.push({action:'learn',target:m.id,motive:'study',base:18});
