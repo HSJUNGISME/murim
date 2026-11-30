@@ -21,7 +21,7 @@ export function storyActionReason(s:State,actor:string,action:string,minutes:num
  const d=s.story;if(!d||actor!==s.playerCharacterId||d.phase==='prologue'||d.phase==='aftermath'||!minutes||action==='exchange')return '';
  const until=storyUntil(s);
  if(until!==null){if(action==='train')return '';return s.now+minutes>until?'남은 육성 기간을 넘는 활동입니다. 더 짧은 활동을 고르거나 이야기의 다음 시각을 맞이하세요.':''}
- return ['train','work','rest','grow','travel','visit','explore','wait','learn','breakthrough','character','wuxia','trial'].includes(action)?'현재 이야기의 판단을 마친 뒤 육성 기간에서 진행할 수 있습니다.':'';
+ return ['folio','train','work','rest','grow','travel','visit','explore','wait','learn','breakthrough','character','wuxia','trial'].includes(action)?'현재 이야기의 판단을 마친 뒤 육성 기간에서 진행할 수 있습니다.':'';
 }
 function emit(s:State,kind:string,text:string,causes:string[]=[]){const f=recordWorldFact(s,{kind,text,actorIds:[s.playerCharacterId],causeIds:[...new Set(causes)]});learnFact(s,s.playerCharacterId,f.id,text);informPlayer(s,f.id,text);return f.id}
 export function initializeDirector(s:State){

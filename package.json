@@ -13,7 +13,8 @@
     "assets:verify": "node scripts/artwork.mjs verify",
     "assets:sync": "node scripts/artwork.mjs sync",
     "assets:import": "node scripts/artwork.mjs import",
-    "assets:discover": "node scripts/artwork.mjs discover"
+    "assets:discover": "node scripts/artwork.mjs discover",
+    "assets:risu:import": "python3 scripts/import-risu-images.py"
   },
   "dependencies": {
     "react": "^19.2.0",

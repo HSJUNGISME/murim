@@ -195,6 +195,21 @@
       "assetIds": [
         "m015"
       ]
+    },
+    {
+      "id": "risu-folio-20261130",
+      "confirmedOn": "2026-11-30",
+      "basis": "사용자가 두 첨부 자료의 직접 사용·공개 재배포권 확보 및 전체 이미지 활용/필요 콘텐츠 추가를 확인",
+      "source": "사용자 제공 무림 속으로 DLC 통팩 및 여인무림 카드",
+      "creator": "DLC 개별 제작자 미기재 / 카드 제작자 메타데이터 toxinmayo",
+      "license": "사용자 확인: MURIM 사용·Public GitHub 파일 재배포 허용. 별도 프로젝트 전체 라이선스 아님",
+      "packageDigests": [
+        "3f43495016152f39eba1aa85376938e2a2277176b7048aa7df09c68ff0ca9c58",
+        "15991736ec7bb9958cbc25767ab51b2f69d5ec17763b983073fb33ce12a2bc66"
+      ],
+      "modification": "바이트 치환/ZIP 해제 뒤 네이티브 이미지 무변환 복사. 재압축/크롭 없음",
+      "rightsRecord": "ASSET_REGISTRY.md#risu-folio",
+      "assetIds": []
     }
   ]
 }

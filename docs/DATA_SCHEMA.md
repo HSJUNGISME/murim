@@ -231,3 +231,9 @@ assets.json/엔진 projection 계약은 ASSET_GUIDELINES, 출처/권리 정본�
 저장 schema/contentVersion·인물/세계/일정·RNG 계약은 변경하지 않는다. selectPlayerView의 selfId는 실제 현재 playerCharacterId, dialoguePersonId는 공개 중인 세션의 화자다. 근거리 people.artwork는 기존 생존/위치/인지 조건의 대표 이미지, relationships의 태도는 현재 관측 값/미확인, 상태는 실제 인지한 사망/현장/미확인만 표시한다. chronicle.actors와 deaths는 현재 인물의 인지 claim에서 현재 만나거나 공유 기억/가족/직접 확인 이력이 있는 ID만 연결하며 원시 Fact의 비공개 actorIds를 그대로 내보내지 않는다.
 
 selectCombat은 자신의 실제 초식 명칭/원리/거리/자세/비용·유효 Offer와 상대의 알려진 ID, 실제 참여한 공방의 공개 기록을 제공한다. 각 기록에는 합 번호/자기 실제 주사위/공개 보정만 포함한다. 현재 NPC 확정 의도/정확 능력/상대 주사위와 내부 보정은 포함하지 않는다. UI의 아직 확정하지 않은 카드·선택한 인물/무공·목록/탐색 필터는 별도 지역 상태이고 저장/조회로 command를 만들지 않는다. command·판정·비용/효과 처리 코드는 그대로다.
+
+## 견문첩 저장 계약 (2026-11-30)
+
+v2 additive `folios: Record<실제 인물ID, Folio>`이며 구형 v1/v2 누락은 빈 객체로 이관한다. 기존 세계/시간/RNG/인물/대화·공방·일정 상태는 재생성하지 않는다. Folio는 version1, 구매 Fact ID, notes(page/subject/fact/at/approach/outcome), reports(category/fact), discussions(category/npc/fact)를 저장한다. 실제 보유자 원본은 기존 인물 상태이며 이 필드는 도판 활동 기록만 담는다. 계승·조작 대상 변경 시 타인의 견문을 자동 복사하지 않는다.
+
+공개 도판 ID는 출처별 순번으로 고정하고 subject로 변형 중복을 묶는다. 모든 Fact/인물/도판/중복·미래 시각 참조를 import에서 검사한다. 배포 해제된102개 ID는 folio_retired의 최소 참조로 과거 독해/성장/과제 근거를 보존하되 현재 선택 이미지로 노출하지 않는다. 현재 페이지 목록·전체 원본 인벤토리와 저장은 독립하며 목록 변경을 이유로 보상/생애를 다시 적용하지 않는다. 세부 행동은 ACTION_SYSTEM, 원본/생성물은 ASSET_REGISTRY가 정본이다.

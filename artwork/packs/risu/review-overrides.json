@@ -1,0 +1,3613 @@
+{
+  "reviewDate": "2026-11-30",
+  "visuallyReviewed": 217,
+  "method": "Contact sheets; source card age metadata. Original archives unchanged. Full-resolution review is separate.",
+  "decisions": {
+    "dlc_00062": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00078": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00145": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00161": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00228": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00244": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00311": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00327": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00394": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00410": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00477": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00493": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00560": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00576": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00643": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00659": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00726": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00742": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00809": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00825": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_00900": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_00967": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01035": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01061": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01062": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01063": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01064": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01065": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01066": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01067": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01068": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01069": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01070": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01071": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01072": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01073": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01074": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01075": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01076": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01077": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01078": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01079": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01080": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01081": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01082": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01083": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01084": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01085": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01086": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01087": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01088": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01089": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01090": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01091": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01092": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01093": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01094": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01095": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01096": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01097": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01098": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01099": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01100": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01101": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01102": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01103": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01104": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01105": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01106": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01107": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01108": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01109": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01110": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01111": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01112": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01113": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01114": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01115": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01116": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01117": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01118": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01119": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01120": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01121": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01122": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01123": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01124": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01125": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01126": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01127": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01128": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01129": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01130": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01131": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01132": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01133": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01134": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01135": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01136": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01137": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01138": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01139": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01140": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01141": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01142": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01184": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01250": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01316": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01382": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01407": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01408": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01409": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01410": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01411": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01412": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01413": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01414": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01415": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01416": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01417": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01418": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01419": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01420": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01421": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01422": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01423": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01424": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01425": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01426": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01427": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01428": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01429": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01430": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01431": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01432": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01433": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01434": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01435": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01436": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01437": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01438": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01439": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01440": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01441": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01442": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01443": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01444": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01445": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01446": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01447": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01448": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01449": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01450": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01451": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01452": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01453": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01454": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01455": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01456": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01457": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01458": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01459": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01460": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01461": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01462": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01463": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01464": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01465": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01466": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01467": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01468": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01469": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01470": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01471": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01472": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01473": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01474": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01475": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01476": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01477": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01478": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01479": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01480": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01481": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01482": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01483": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01484": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01485": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01486": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01487": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01488": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01530": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01555": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01556": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01557": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01558": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01559": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01560": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01561": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01562": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01563": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01564": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01565": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01566": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01567": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01568": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01569": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01570": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01571": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01572": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01573": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01574": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01575": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01576": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01577": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01578": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01579": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01580": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01581": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01582": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01583": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01584": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01585": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01586": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01587": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01588": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01589": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01590": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01591": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01592": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01593": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01594": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01595": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01596": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01597": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01598": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01599": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01600": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01601": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01602": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01603": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01604": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01605": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01606": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01607": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01608": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01609": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01610": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01611": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01612": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01613": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01614": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01615": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01616": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01617": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01618": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01619": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01620": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01621": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01622": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01623": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01624": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01625": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01626": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01627": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01628": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01629": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01630": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01631": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01632": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01633": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01634": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01635": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01636": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_01678": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_01694": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01760": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_01776": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_01850": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01916": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_01982": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02048": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02116": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02183": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02246": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_02262": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02331": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02398": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02465": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02532": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02560": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02561": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02562": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02563": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02564": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02565": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02566": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02567": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02568": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02569": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02570": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02571": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02572": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02573": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02574": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02575": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02576": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02577": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02578": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02579": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02580": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02581": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02582": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02583": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02584": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02585": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02586": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02587": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02588": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02589": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02590": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02591": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02592": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02593": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02594": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02595": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02596": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02597": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02598": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02599": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02600": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02601": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02602": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02603": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02604": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02605": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02606": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02607": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02608": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02609": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02610": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02611": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02612": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02613": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02614": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02615": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02616": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02617": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02618": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02619": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02620": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02621": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02622": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02623": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02624": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02625": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_02669": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02736": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02803": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02878": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_02894": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_02963": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03029": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03097": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03165": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03231": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03296": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_03312": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03382": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03452": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03520": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03586": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03652": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03719": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03787": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03857": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_03920": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_03936": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04005": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04076": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04142": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04210": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04278": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_04294": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04369": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04436": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04504": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04567": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_04583": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04652": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04720": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04790": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04858": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04926": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_04996": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05068": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05132": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_05148": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05217": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05285": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05351": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05424": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05489": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05555": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05621": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05687": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05751": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_05767": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05795": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05796": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05797": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05798": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05799": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05800": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05801": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05802": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05803": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05804": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05805": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05806": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05807": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05808": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05809": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05810": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05811": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05812": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05813": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05814": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05815": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05816": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05817": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05818": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05819": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05820": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05821": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05822": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05823": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05824": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05825": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05826": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05827": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05828": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05829": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05830": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05831": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05832": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05833": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05834": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05835": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05836": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05837": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05838": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05839": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05840": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05841": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05842": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05843": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05844": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05845": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05846": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05847": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05848": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05849": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05850": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05851": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05852": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05853": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05854": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05855": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05856": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05857": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05858": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05859": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05860": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_05902": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_05970": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06037": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06100": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_06116": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06185": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06253": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06319": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06386": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06457": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06522": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_06538": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06607": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06673": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06741": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06808": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06874": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_06940": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_07006": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_07072": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_07135": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_07151": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_07220": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_07255": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07260": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07262": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07293": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07427": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07784": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07785": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07786": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07787": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07788": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07789": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07790": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07791": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07792": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07793": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07794": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07795": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07796": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07797": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_07798": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08020": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08021": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08022": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08023": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08024": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08025": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08026": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08027": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08028": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08029": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08062": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08063": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08064": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08065": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08066": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08067": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08068": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08069": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08070": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08071": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08072": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08073": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08105": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08106": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08107": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08108": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08109": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08110": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08111": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08112": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08113": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08114": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08115": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08116": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08117": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_08118": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10287": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10288": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10289": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10290": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10291": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10292": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10295": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10296": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10297": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10298": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10299": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10300": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10319": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10443": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10444": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10445": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10446": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10447": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10448": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10449": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10450": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10451": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10452": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10453": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10454": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10455": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10456": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10457": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10458": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10564": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10569": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10574": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10611": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_10792": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNRESOLVED",
+      "basis": "Visual review: youthful appearance in an NSFW source; not used for sexualized depiction"
+    },
+    "dlc_12825": {
+      "allow": true,
+      "category": "place",
+      "variant": "室內",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_12826": {
+      "allow": true,
+      "category": "place",
+      "variant": "室內",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_12827": {
+      "allow": true,
+      "category": "place",
+      "variant": "野營",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "dlc_12828": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "dlc_12829": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00015": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00018": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00021": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00024": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00027": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00034": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00037": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00043": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00046": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00049": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00052": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00057": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00061": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00066": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00069": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00072": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00075": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00078": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00081": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00084": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00087": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00140": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00196": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00199": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00202": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00205": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00259": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00262": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00265": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00269": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00272": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00275": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00278": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00281": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00284": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00287": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00290": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00293": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00296": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00297": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00298": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00299": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00303": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00304": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00305": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00306": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00307": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00308": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00309": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00312": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00313": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00314": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00315": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00316": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00317": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00318": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00321": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00324": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00327": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00330": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00382": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00383": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00384": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00388": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00391": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00394": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00397": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00401": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00404": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00407": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00414": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00417": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00420": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00423": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00426": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00429": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00432": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00435": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00438": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00441": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00444": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00445": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00446": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00447": {
+      "allow": false,
+      "reason": "AGE_CONTEXT_UNSUITABLE",
+      "basis": "Source card ages/appearance context; no sexualized minor depictions in game"
+    },
+    "card_00450": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00453": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00456": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    },
+    "card_00459": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00462": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00465": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00468": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00471": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00474": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00477": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00480": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00483": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00486": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00489": {
+      "allow": true,
+      "category": "person",
+      "variant": "孕期肖像",
+      "basis": "2026-11-30 visual review: empty environment or clothed nonsexual maternity illustration; no current-world pregnancy is asserted"
+    },
+    "card_00492": {
+      "allow": false,
+      "reason": "SEXUALIZED_OR_UNRESOLVED_CONTEXT",
+      "basis": "2026-11-30 contact-sheet review; not appropriate for this nonexplicit folio context"
+    }
+  }
+}

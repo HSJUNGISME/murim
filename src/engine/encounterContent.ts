@@ -3,6 +3,7 @@ import {Condition} from './eventConditions';
 import {roleRule} from './castingSchema';
 import raw from '../data/encounters.json';
 import g1 from '../data/g1_encounters.json';
+import folio from '../data/folio_encounters.json';
 import expansion from '../data/expansion.json';
 const key=z.string().regex(/^[a-z][a-z0-9_]*$/),minute=z.number().int().nonnegative();
 export const sceneEffect=z.discriminatedUnion('op',[
@@ -17,7 +18,7 @@ const resolution=z.object({text:z.string(),progress:minute,effects:z.array(scene
 const outcome=z.enum(['critical_success','success','partial','failure','critical_failure']);
 const step=z.object({id:key,label:z.string(),intent:key,approach:z.string(),kind:z.enum(['inspect','support','check','social','attack','spar','protect','delegate','evidence']),
  minutes:minute.positive(),paymentRole:key.default('sink'),fee:minute.default(0),herbs:minute.default(0),role:key.default('principal'),requires:z.array(key).default([]),clue:key.optional(),
- evidence:z.object({topic:key,choice:key}).optional(),art:key.optional(),shareSource:z.boolean().default(false),
+ evidence:z.union([z.object({topic:key,choice:key}),z.object({factKind:key})]).optional(),art:key.optional(),shareSource:z.boolean().default(false),
  check:z.object({attribute:z.enum(['insight','agility']),skill:z.enum(['medicine','none']),dc:z.number().int().min(10).max(30)}).optional(),
  risk:z.string(),effect:z.string(),result:resolution.optional(),outcomes:z.record(outcome,resolution).optional()
 }).strict();
@@ -51,7 +52,8 @@ export const encounters=encounterTemplatesSchema.parse(raw);
 // Preserve the original content pack as a catalogue; both packs use the same executor.
 export const expansionEncounters=encounterTemplatesSchema.parse(expansion);
 export const g1Encounters=encounterTemplatesSchema.parse(g1);
-export const playableEpisodes=[...expansionEncounters,...g1Encounters];
+export const folioEncounters=encounterTemplatesSchema.parse(folio);
+export const playableEpisodes=[...expansionEncounters,...g1Encounters,...folioEncounters];
 encounterTemplatesSchema.parse([...encounters,...playableEpisodes]);
 export function allEncounters(){return [...encounters,...playableEpisodes]}
 export type EncounterTemplate=typeof encounters[number];

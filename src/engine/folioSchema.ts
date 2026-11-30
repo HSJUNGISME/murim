@@ -1,0 +1,2 @@
+import {z} from 'zod';
+export const foliosSchema=z.record(z.string(),z.object({version:z.literal(1),purchase:z.string(),notes:z.array(z.object({page:z.string(),subject:z.string(),fact:z.string(),at:z.number().int().nonnegative(),approach:z.enum(['observe','compare']),outcome:z.enum(['critical_success','success','partial','failure','critical_failure']).optional()})),reports:z.array(z.object({category:z.enum(['place','person','item','technique']),fact:z.string()})),discussions:z.array(z.object({category:z.string(),npc:z.string(),fact:z.string()}))}).strict());

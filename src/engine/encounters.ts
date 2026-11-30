@@ -84,7 +84,8 @@ function startEpisode(s:State,t:EncounterTemplate,bindings:Record<string,string>
  const i:Instance={id:'scene-'+s.nextId++,template:t.id,bindings,location:t.followPrincipal?byId(s,bindings.principal).location:t.location,started:s.now,deadline:s.now+t.duration,sign:'',status:'active',progress:0,clues:{},done:[],attempts:[],intent:null,snoozedUntil:0,hidden:!visible,participation:'offered'};
  if(!available(s,i)||!affordable(s,i,t.onStart))return null;
  const predecessor=t.conditions.filter(c=>c.op==='episode').map(c=>instances(s).find(j=>j.template===c.id)?.result).find(Boolean)??(t.category==='campaign'?s.campaign?.resultFact:undefined);
- if(predecessor)i.source=predecessor;
+ const prerequisite=t.conditions.find(c=>c.op==='knows_fact'&&c.who==='player');
+ if(predecessor)i.source=predecessor;else if(prerequisite?.op==='knows_fact')i.source=s.facts.find(f=>f.kind===prerequisite.kind&&known(s,f.id))?.id;
  apply(s,i,t.onStart);const prior=personal(s).lastResult;i.sign=emit(s,i,'encounter_sign',t.sign,visible,i.source?[i.source]:[],undefined,false).id;personal(s).lastResult=prior;
  s.eventSystem.encounters.episodes.push(i);return i;
 }
@@ -115,7 +116,8 @@ export function processEncounters(s:State,away?:string){
 }
 function evidence(s:State,step:Step){
  if(!step.evidence)return undefined;
- return s.dialogue.receipts.find(r=>r.actor===s.playerCharacterId&&r.topic===step.evidence!.topic&&r.choice===step.evidence!.choice&&known(s,r.factId))?.factId;
+ const requirement=step.evidence;if('factKind' in requirement)return s.facts.find(f=>f.kind===requirement.factKind&&f.actorIds?.includes(s.playerCharacterId)&&known(s,f.id))?.id;
+ return s.dialogue.receipts.find(r=>r.actor===s.playerCharacterId&&r.topic===requirement.topic&&r.choice===requirement.choice&&known(s,r.factId))?.factId;
 }
 function costs(st:Step):SceneEffect[]{return [
  ...(st.fee?[{op:'asset' as const,from:'player',to:st.paymentRole,resource:'money' as const,amount:st.fee}]:[]),
@@ -218,6 +220,7 @@ export function performEncounter(s:State,cmd:Command):string{
  i.attempts.push(preparation(s,i,st));
  apply(s,i,resolved.effects);
  if(st.shareSource&&i.source&&known(s,i.source)){const f=s.facts.find(f=>f.id===i.source)!;for(const owner of Object.values(i.bindings))if(!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===f.id))learnFact(s,owner,f.id,f.text,'received')}
+ if(ev&&st.shareSource){const f=s.facts.find(f=>f.id===ev)!;for(const owner of Object.values(i.bindings))if(!s.eventSystem.knowledge.some(k=>k.owner===owner&&k.factId===ev))learnFact(s,owner,ev,f.text,'received')}
  const result=emit(s,i,st.check?.skill==='medicine'?'scene_medicine':'encounter_step',resolved.text,true,causes,outcome);
  if(check)result.check=check;
  i.outcome=outcome;i.progress=Math.min(t.goal,i.progress+resolved.progress);

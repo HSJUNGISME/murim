@@ -1,3 +1,4 @@
+import {folioOffer,performFolio} from './folio';
 import {storyActionReason} from './storyDirector';
 import {excursionOffer,excursionClue,completeExcursion} from './excursions';
 import {checkAttribute,practice,potentialAfterAction,potentialOffer,performPotential,traitAmount,traitCheckBonus} from './characterPotential';
@@ -41,7 +42,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={excursion:{label:'단서를 따라 다녀온다',target:'event',minutes:0},character:{label:'자신의 경험을 살핀다',target:'event',minutes:60},encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
+export const definitions:Record<string,Definition>={folio:{label:'견문첩',target:'event',minutes:0},excursion:{label:'단서를 따라 다녀온다',target:'event',minutes:0},character:{label:'자신의 경험을 살핀다',target:'event',minutes:60},encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -88,6 +89,7 @@ function rawQuote(s:State,actorId:string,action:string,target?:string,amount?:nu
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
+  else if(action==='folio'){if(actorId!==s.playerCharacterId)q.reason='현재 인물의 견문첩입니다.';else return folioOffer(s,target);}
   else if(action==='excursion')return excursionOffer(s,actorId,target);
   else if(action==='character')return potentialOffer(s,actorId,target,options.prepaid??0);
   else if(action==='wuxia')return lifeMartialOffer(s,actorId,target,options.prepaid??0);
@@ -220,6 +222,7 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='folio'){const error=performFolio(s,cmd);if(!error)finish(q.minutes);return error}
   if(q.action==='excursion'){const source=excursionClue(s,actorId,target!);if(!source)return '길의 단서를 확인해야 합니다.';p.money-=q.fee;advance(s,q.minutes,undefined,p.location,p);completeExcursion(s,cmd,source);return ''}
   if(q.action==='character'){const error=performPotential(s,actorId,target!,options.prepaid??0);if(!error)finish(q.minutes);return error}
   if(q.action==='wuxia'){if(cmd.target?.startsWith('create:')){p.money-=q.fee-(options.prepaid??0);finish(q.minutes);if(!p.alive){p.money+=q.fee;return ''}return performLifeMartial(s,cmd,q.fee)}const error=performLifeMartial(s,cmd,options.prepaid??0);if(!error)finish(q.minutes);return error}

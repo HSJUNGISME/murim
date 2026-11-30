@@ -1,3 +1,4 @@
+import {verifyFolioAssets} from './folio-assets.mjs';
 /** Byte-preserving artwork import. Registry metadata and runtime bindings have separate owners. */
 import {readFileSync,writeFileSync,existsSync,readdirSync,mkdirSync,copyFileSync,lstatSync,realpathSync} from 'node:fs';
 import {resolve,relative,dirname,basename,extname} from 'node:path';
@@ -90,6 +91,6 @@ function main(){const mode=process.argv[2]??'verify',root=resolve('asset-inbox')
  const escape=s=>String(s??'').replaceAll('|','／').replaceAll('\n',' ');
  const lines=['# Artwork v1.1 개별 활용 매핑','', '자동 생성: artwork/Asset_Registry.json(원본 메타데이터) + artwork/mappings.json(연결/제안). 수정은 원천 파일에서 수행한다. 전체등록 이미지는 활용 후보이며 표시 바인딩과 세계 설정의 확정은 별개다. 원본 WebP는 변경하지 않았다.','', '| ID / 원본 분류 | 경로 / 설명 | 실제 연결 또는 후속 후보 | 필요한 조건 / 남은 작업 |','|---|---|---|---|'];
  for(const m of mappings.assets){const a=current.assets.find(a=>a.asset_id===m.assetId);lines.push(`| ${a.asset_id} / ${a.asset_type} | ${escape(a.inbox_relative_path)}<br>${escape(a.description_ko)} | ${m.bindings.length?'IMPLEMENTED · '+m.bindings.map(b=>escape([b.type,b.characterId,b.locationId,b.eventId,b.campaignNode].filter(Boolean).join(':'))).join('<br>'):'PLANNED'}<br>${escape(m.anchor)}<br>${escape(m.plan)} | ${m.requires.map(escape).join('<br>')||'현재 생존·인지·위치·사건 조건 재검사'} |`)}
- writeFileSync('docs/artwork/MAPPING_REPORT.md',lines.join('\n')+'\n');console.log(JSON.stringify({...report,rows:undefined}));
+ writeFileSync('docs/artwork/MAPPING_REPORT.md',lines.join('\n')+'\n');console.log(JSON.stringify({...report,rows:undefined,folio:verifyFolioAssets()}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))try{main()}catch(e){console.error(e.message);process.exitCode=1}

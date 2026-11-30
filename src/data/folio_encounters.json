@@ -1,0 +1,235 @@
+[
+  {
+    "id": "folio_missing_caption",
+    "title": "제목이 사라진 도판",
+    "category": "character",
+    "discovery": "서화방 도판의 빈 제목을 함께 살핀다",
+    "type": "challenge",
+    "location": "chengdu",
+    "triggers": [],
+    "roles": [
+      {
+        "name": "principal",
+        "person": "han_seok",
+        "location": "chengdu",
+        "idle": true
+      },
+      {
+        "name": "helper",
+        "person": "seo_yeon",
+        "location": "chengdu",
+        "idle": true
+      }
+    ],
+    "conditions": [
+      {
+        "op": "alive",
+        "who": "role"
+      },
+      {
+        "op": "knows_fact",
+        "who": "player",
+        "kind": "folio_acquire"
+      }
+    ],
+    "weight": 1,
+    "priority": 34,
+    "duration": 4320,
+    "repeat": "once_world",
+    "goal": 2,
+    "onStart": [],
+    "sign": "서화방에서 한석과 서연이 제목 없는 도판을 사이에 두고 있었다. 한석은 약재처럼 이름을 잘못 붙이는 일을 경계했고, 서연은 글이 빠진 채로 건네면 다음 사람이 값을 대신 치르게 된다고 말했다.",
+    "brief": "그림의 제목을 만들어 붙이는 일과 확인한 근거를 적는 일은 다르다. 직접 대조하거나, 정리할 품을 보태거나, 이미 읽은 견문 기록을 펼쳐 볼 수 있다.",
+    "conclusion": "확인한 것과 모르는 것을 나눠 적었다. 새 제목이 실제 강호의 사실을 대신하지는 않았다.",
+    "failure": "이번 도판의 표기는 마치지 못했다. 남은 사람들은 자기 시간과 자원으로 정리할 몫을 다시 고른다.",
+    "cancelled": "함께 확인하던 인물의 생존이나 거처가 달라졌다. 이전의 구성을 억지로 이어 가지 않는다.",
+    "intents": [
+      {
+        "id": "understand",
+        "label": "도판의 근거를 확인한다"
+      },
+      {
+        "id": "support",
+        "label": "정리할 품과 비용을 보탠다"
+      }
+    ],
+    "steps": [
+      {
+        "id": "inspect",
+        "label": "두 사람이 기억하는 쓰임을 듣는다",
+        "intent": "any",
+        "kind": "inspect",
+        "approach": "현장의 증언",
+        "minutes": 30,
+        "clue": "source",
+        "risk": "아직 제목을 확정하지 않는다.",
+        "effect": "실제 당사자가 아는 용도를 확인한다.",
+        "result": {
+          "text": "두 사람은 도판에 그려진 모양과 자신이 직접 아는 용도를 나눠 설명했다. 어느 이야기에도 없는 과거를 대신 적지는 않았다.",
+          "progress": 0,
+          "effects": []
+        }
+      },
+      {
+        "id": "compare",
+        "label": "남은 표기와 형태를 직접 대조한다",
+        "intent": "understand",
+        "kind": "check",
+        "approach": "관찰과 판별",
+        "minutes": 60,
+        "requires": [
+          "source"
+        ],
+        "check": {
+          "attribute": "insight",
+          "skill": "none",
+          "dc": 15
+        },
+        "risk": "오독하면 시간이 들며 같은 준비로 판정을 반복하지 않는다.",
+        "effect": "실제 D20 결과에 따라 남은 진척이 달라진다.",
+        "outcomes": {
+          "critical_success": {
+            "text": "남은 표기와 두 사람이 기억하는 용도를 함께 대조했다. 빈칸을 상상으로 메우지 않아도 찾을 수 있는 것이 있었다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 1
+              }
+            ]
+          },
+          "success": {
+            "text": "서화방이 다시 확인할 표기와 지금 그대로 둘 자리를 나눠 적었다.",
+            "progress": 2,
+            "effects": [
+              {
+                "op": "relation",
+                "who": "principal",
+                "toward": "player",
+                "amount": 1
+              }
+            ]
+          },
+          "partial": {
+            "text": "분류의 일부를 맞췄지만 남은 종이는 다시 살펴야 한다.",
+            "progress": 1,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 2
+              }
+            ]
+          },
+          "failure": {
+            "text": "서로 다른 흔적을 같은 것으로 읽었다. 다른 도움을 보태거나 검증한 견문 기록을 제시할 수 있다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 2
+              }
+            ]
+          },
+          "critical_failure": {
+            "text": "급히 붙인 제목을 거두었다. 잘못된 제목을 유통하지 않고 남은 방식을 고를 수 있다.",
+            "progress": 0,
+            "effects": [
+              {
+                "op": "fatigue",
+                "who": "player",
+                "amount": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "evidence",
+        "label": "정리했던 견문 기록을 함께 펼친다",
+        "intent": "understand",
+        "kind": "evidence",
+        "approach": "이미 검증한 기록",
+        "minutes": 30,
+        "requires": [
+          "source"
+        ],
+        "evidence": {
+          "factKind": "folio_report"
+        },
+        "shareSource": true,
+        "risk": "실제로 정리한 견문 기록이 필요하다.",
+        "effect": "기록을 보여 준 지금에만 두 인물에게 그 내용이 전달된다.",
+        "result": {
+          "text": "내가 도판을 읽고 남긴 기록을 실제로 펼쳐 보였다. 한석과 서연은 지금 확인한 내용만을 근거로 빈칸을 나눴다.",
+          "progress": 2,
+          "effects": [
+            {
+              "op": "relation",
+              "who": "principal",
+              "toward": "player",
+              "amount": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "support",
+        "label": "종이값과 정리할 품을 보탠다",
+        "intent": "support",
+        "kind": "support",
+        "approach": "실제 비용과 손품",
+        "minutes": 90,
+        "requires": [
+          "source"
+        ],
+        "fee": 50,
+        "paymentRole": "principal",
+        "risk": "은량0.5량과 실제 시간이 든다.",
+        "effect": "서화방의 정리 비용을 당사자에게 건네고 남은 표기를 나눈다.",
+        "result": {
+          "text": "종이값을 실제로 보태고 남은 표기를 나누었다. 대신 적은 칸은 확인하지 못한 사건의 진실이 아니었다.",
+          "progress": 2,
+          "effects": [
+            {
+              "op": "relation",
+              "who": "principal",
+              "toward": "player",
+              "amount": 1
+            }
+          ]
+        }
+      }
+    ],
+    "independent": {
+      "role": "principal",
+      "conditions": [
+        {
+          "op": "resource_at_least",
+          "resource": "money",
+          "minimum": 50
+        }
+      ],
+      "effects": [
+        {
+          "op": "asset",
+          "from": "principal",
+          "to": "helper",
+          "resource": "money",
+          "amount": 50
+        }
+      ],
+      "text": "한석은 자신의 돈으로 정리 비용을 내고 서연과 남은 도판을 나누어 확인했다. 플레이어가 맡은 일로 기록하지는 않았다.",
+      "otherwise": "비용과 품을 바로 마련하지 못해 정리를 미뤘다. 제목 없는 도판은 확인하지 못한 채로 남았다."
+    },
+    "next": {
+      "action": "talk",
+      "role": "principal",
+      "label": "한석과 남은 일을 이야기한다"
+    },
+    "autoContinue": true
+  }
+]

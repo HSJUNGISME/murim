@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "rest",
+    "hub": null,
+    "key": "PL_inn_room",
+    "label": "쉬어 간 객실"
+  },
+  {
+    "kind": "explore",
+    "hub": "qingcheng",
+    "key": "PL_forest_bamboo",
+    "label": "청성 산길의 대숲"
+  },
+  {
+    "kind": "train",
+    "hub": "qingcheng",
+    "key": "PL_sect_training_ground",
+    "label": "청성의 수련 마당"
+  },
+  {
+    "kind": "work",
+    "hub": "chengdu",
+    "profession": "약방",
+    "key": "PL_pharmacy",
+    "label": "약방에서 보낸 하루"
+  },
+  {
+    "kind": "encounter",
+    "eventId": "folio_missing_caption",
+    "hub": "chengdu",
+    "key": "PL_bookstore",
+    "label": "서화방에서 살피는 도판"
+  }
+]
