@@ -1,3 +1,4 @@
+import {availableHerbs} from './effects';
 import {allCharacters,characterById} from './people';
 import {controlled,personal} from './control';
 import {isDynamicId} from './identity';
@@ -63,7 +64,7 @@ export function bindRoles(s:State, roles:Story['roles'], offset=0,initiator?:str
   function bind(index:number, used:Bindings):Bindings|null {
     if (index === roles.length) return used;
     const r=roles[index];
-    const candidates=people.filter(p => (!forced[r.name]||p.id===forced[r.name]) && active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!==s.playerCharacterId) && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && p.herbs >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
+    const candidates=people.filter(p => (!forced[r.name]||p.id===forced[r.name]) && active(p) && (!r.sharedWith||s.facts.some(f=>f.actorIds?.includes(p.id)&&f.actorIds.includes(used[r.sharedWith!])&&(!r.receivedFrom||f.kind==='gift'&&f.actorIds[0]===used[r.receivedFrom]&&f.actorIds[1]===p.id)&&(!r.sharedKind||f.kind===r.sharedKind)&&[p.id,used[r.sharedWith!]].every(id=>id==='player'?s.claims.some(k=>k.factId===f.id):s.eventSystem.knowledge.some(k=>k.owner===id&&k.factId===f.id)))) && (!r.idle||!s.autonomy?.schedules[p.id]?.task) && !travelling(s,p.id) && (!initiator||index>0||p.id===initiator) && (!r.excludePlayer||p.id!==s.playerCharacterId) && (!r.hook||p.profile?.hook===r.hook) && p.hp >= r.minHP && availableHerbs(s,p.id) >= r.minHerbs && (r.maxHerbs===undefined||p.herbs<=r.maxHerbs) &&
       !Object.values(used).includes(p.id) && (!r.person || p.id===(r.person==='player'?s.playerCharacterId:r.person)) &&
       (!r.location || p.location===r.location) && (!r.atRole || p.location===person(s,used[r.atRole]).location) &&
       (!r.remembers || s.memories.some(m=>m.owner===p.id&&m.text===r.remembers)) &&
@@ -171,7 +172,7 @@ export function beginStory(s:State,id:string,options:{initiator?:string;observer
   const origin=bindings[t.steps[0].from];
   if(options.causes?.some(id=>!s.facts.some(f=>f.id===id&&f.at<=s.now)||(origin==='player'?!s.claims.some(c=>c.factId===id):!s.eventSystem.knowledge.some(k=>k.owner===origin&&k.factId===id))))return false;
   const first=t.steps[0];
-  if(first.kind==='item'&&person(s,bindings[first.from]).herbs<1)return false;
+  if(first.kind==='item'&&availableHerbs(s,bindings[first.from])<1)return false;
   s.rng=draw;
   const r:Run={controllerId:s.playerCharacterId,id:'event-'+s.nextId++,story:id,bindings,...(options.causes?{causes:options.causes}:{}),started:s.now,deadline:Math.min(s.now+t.duration,options.expiresBy??Infinity),...(options.expiresBy!==undefined?{expiresBy:options.expiresBy}:{}),clock:0,status:'active',messages:[]};
   s.eventSystem.runs.push(r);
@@ -229,7 +230,7 @@ export function deliverCorrespondence(s:State,traveller?:string){
     m.status='delivered';
     if(r.messages.length===t.steps.length){r.status='resolved';continue}
     const follow=t.steps[r.messages.length];
-    if(r.clock<follow.threshold||(follow.kind==='item'&&person(s,r.bindings[follow.from]).herbs<1)){r.status='cancelled';continue}
+    if(r.clock<follow.threshold||(follow.kind==='item'&&availableHerbs(s,r.bindings[follow.from])<1)){r.status='cancelled';continue}
     post(s,t,r);
   }
   return notified;

@@ -1,3 +1,4 @@
+import {g3Ids} from './g3Schema';
 import {z} from 'zod';
 import rawTraits from '../data/traits.json';
 import {seedWord} from './creation';
@@ -11,7 +12,7 @@ const attribute=z.enum(['strength','agility','perception','strategy','speech','w
 export const traits=z.array(z.object({id:z.string(),name:z.string(),attribute,delta:z.number().int(),motive,weight:z.number()})).parse(rawTraits);
 export const generatedIds=Array.from({length:15},(_,i)=>'resident_'+String(i+1).padStart(2,'0'));
 export const npcIds=[...catalog.npcs.map(n=>n.id),...generatedIds];
-export const personIds=new Set(['player',...npcIds]);
+export const personIds=new Set<string>(['player',...npcIds,...g3Ids]);
 export const personality=z.object({
  altruism:bounded,loyalty:bounded,courage:bounded,ambition:bounded,pride:bounded,patience:bounded,sociability:bounded,order:bounded,mercy:bounded
 });

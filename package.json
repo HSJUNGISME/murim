@@ -14,7 +14,8 @@
     "assets:sync": "node scripts/artwork.mjs sync",
     "assets:import": "node scripts/artwork.mjs import",
     "assets:discover": "node scripts/artwork.mjs discover",
-    "assets:risu:import": "python3 scripts/import-risu-images.py"
+    "assets:risu:import": "python3 scripts/import-risu-images.py",
+    "content:g3": "node scripts/g3-content.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

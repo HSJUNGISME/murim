@@ -1,4 +1,4 @@
-import {characterVoices,type GreetingSituation} from './characterVoices';
+import {allCharacterVoices as characterVoices,type GreetingSituation} from './characterVoices';
 import {allEncounters} from './encounterContent';
 import {encounterOffer,performEncounter} from './encounters';
 import {knows} from './bonds';

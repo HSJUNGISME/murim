@@ -1231,8 +1231,8 @@
     }
   ],
   "csvRows": 173,
-  "runtimeBindings": 26,
-  "runtimeImages": 19,
-  "plannedImages": 155,
+  "runtimeBindings": 32,
+  "runtimeImages": 22,
+  "plannedImages": 152,
   "sourcePngReverification": "NOT RUN: original PNGs not provided"
 }

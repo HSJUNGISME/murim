@@ -1,3 +1,4 @@
+import {g3Ids} from './g3Schema';
 import {isDynamicId} from './identity';
 import {z} from 'zod';
 import {motive,personIds,npcIds} from './characters';
@@ -17,6 +18,6 @@ export const autonomySchema=z.object({
  for(const [id,s] of Object.entries(a.schedules)){
   if(s.task?.action==='character'&&!['body','memory','compare','opportunity'].includes(s.task.target??''))ctx.addIssue({code:'custom',message:'자질 활동 일정 오류'});
   if(s.task&&s.task.action==='train'&&s.task.amount!==1)ctx.addIssue({code:'custom',message:'수련 일정 기간 오류'});
-  if((!personIds.has(id)&&!isDynamicId(id))||id==='player'||s.task&&(s.task.at<=s.task.started||s.task.at!==s.next))ctx.addIssue({code:'custom',message:'NPC 일정 참조 오류'});
+  if((!personIds.has(id)&&!g3Ids.includes(id as typeof g3Ids[number])&&!isDynamicId(id))||id==='player'||s.task&&(s.task.at<=s.task.started||s.task.at!==s.next))ctx.addIssue({code:'custom',message:'NPC 일정 참조 오류'});
  }
 });

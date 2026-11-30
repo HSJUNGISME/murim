@@ -253,6 +253,46 @@
     "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
   },
   {
+    "id": "p008_0",
+    "type": "portrait",
+    "characterId": "tang_munhyeok",
+    "locationId": "tang",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "의약 실무자"
+    },
+    "path": "/art/characters/p008/8c4807eb82f0edef75a886817d7523f5a4d1c9aa1be996739614022e9705dee5.webp",
+    "alt": "약장 앞에서 손을 뒤로 모은 중년 남성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p008_1",
+    "type": "character",
+    "characterId": "tang_munhyeok",
+    "locationId": "tang",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "의약 실무자"
+    },
+    "path": "/art/characters/p008/8c4807eb82f0edef75a886817d7523f5a4d1c9aa1be996739614022e9705dee5.webp",
+    "alt": "약장 앞에서 손을 뒤로 모은 중년 남성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
     "id": "p009_0",
     "type": "character",
     "characterId": "tang_soyeon",
@@ -316,6 +356,46 @@
     "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
   },
   {
+    "id": "p016_0",
+    "type": "portrait",
+    "characterId": "baek_seol",
+    "locationId": "chengdu",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "수리공"
+    },
+    "path": "/art/characters/p016/0254b41dbf708ebf13b755e65881e546014d5eb613932414581b304738f3855c.webp",
+    "alt": "작업대 앞에서 무기를 손질하는 여성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p016_1",
+    "type": "character",
+    "characterId": "baek_seol",
+    "locationId": "chengdu",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "수리공"
+    },
+    "path": "/art/characters/p016/0254b41dbf708ebf13b755e65881e546014d5eb613932414581b304738f3855c.webp",
+    "alt": "작업대 앞에서 무기를 손질하는 여성",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
     "id": "p017_0",
     "type": "portrait",
     "characterId": "seo_yeon",
@@ -351,6 +431,46 @@
     },
     "path": "/art/characters/p017/09cc7768a5729fab81f4eda493020d47d50b16acd7eba7cb227b5cd1fbda9d53.webp",
     "alt": "낮의 수레 주변에 앉은 표사형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p025_0",
+    "type": "portrait",
+    "characterId": "yu_jin",
+    "locationId": "chengdu",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "유랑 검객"
+    },
+    "path": "/art/characters/p025/f47e0a3424bbccb70eb4b5c37e3093d0e5305eff352399c321e90fa2d88279c3.webp",
+    "alt": "죽림에서 짐을 멘 유랑 검객형 인물",
+    "version": "1.1",
+    "status": "REVIEW",
+    "usage": "enabled",
+    "source": "사용자 제공 Artwork Management v1.1",
+    "creator": "미제공",
+    "license": "사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용",
+    "rightsRecord": "ASSET_REGISTRY.md#artwork-v11"
+  },
+  {
+    "id": "p025_1",
+    "type": "character",
+    "characterId": "yu_jin",
+    "locationId": "chengdu",
+    "conditions": {
+      "alive": true,
+      "present": true,
+      "profession": "유랑 검객"
+    },
+    "path": "/art/characters/p025/f47e0a3424bbccb70eb4b5c37e3093d0e5305eff352399c321e90fa2d88279c3.webp",
+    "alt": "죽림에서 짐을 멘 유랑 검객형 인물",
     "version": "1.1",
     "status": "REVIEW",
     "usage": "enabled",

@@ -12,7 +12,7 @@ import {weightedPick} from './events';
 import {nextRandomWord} from './random';
 import {roll,classify} from './checks';
 import {travelling} from './people';
-import {recordWorldFact,informPlayer,learnFact,transferAsset,changeTrust,getTrust} from './effects';
+import {recordWorldFact,informPlayer,learnFact,transferAsset,availableHerbs,changeTrust,getTrust} from './effects';
 type Instance=State['eventSystem']['encounters']['instances'][number];
 type Step=EncounterTemplate['steps'][number];
 const byId=(s:State,id:string)=>characterById(s,id)!;
@@ -31,7 +31,7 @@ function affordable(s:State,i:Instance,effects:SceneEffect[]){
  const balances=new Map<string,number>();
  for(const e of effects)if(e.op==='practice'){const id=e.who==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.who]??e.who);if(byId(s,id)?.martial[e.art]===undefined)return false;}else if(e.op==='asset'){
   const from=e.from==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.from]??e.from),to=e.to==='player'?(i.owner??s.playerCharacterId):(i.bindings[e.to]??e.to),p=byId(s,from);
-  if(!p)return false;const key=from+'>'+e.resource,balance=(balances.get(key)??p[e.resource])-e.amount;
+  if(!p)return false;const key=from+'>'+e.resource,balance=(balances.get(key)??(e.resource==='herbs'?availableHerbs(s,from):p[e.resource]))-e.amount;
   if(balance<0)return false;balances.set(key,balance);
   if(to!=='sink'){const q=byId(s,to);if(!q)return false;const key=to+'>'+e.resource;balances.set(key,(balances.get(key)??q[e.resource])+e.amount)}
  }

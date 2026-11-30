@@ -51,7 +51,7 @@ it('REF-06 증분 배경의 독립 권리·원본 보존/해시·낮의 실제 �
  const rows=catalog.assets.map(a=>({...a,inbox_relative_path:`art/${a.asset_type==='EVENT'?'scenes':a.asset_type==='MAP'?'locations':'characters'}/${a.asset_id}/${a.output_sha256}.webp`,new_filename:a.output_sha256+'.webp'}));
  const audit=validateRegistry({...catalog,assets:rows},'public');expect(audit.count).toBe(174);expect(audit.bytes).toBe(90419952);expect(audit.exactDuplicateGroups).toEqual([]);
  expect(assetRights(rights,'m015').id).toBe('risu-wuxia-20261130');expect(()=>assetRights(rights,'m016')).toThrow();expect(()=>assetRights({...rights,assetIds:[...rights.assetIds,'m015']},'m015')).toThrow(/ambiguous/);
- expect(assets).toHaveLength(26);expect(new Set(assets.map(a=>a.path)).size).toBe(19);
+ const original=assets.filter(a=>!['yu_jin','baek_seol','tang_munhyeok'].includes(a.characterId??''));expect(original).toHaveLength(26);expect(new Set(original.map(a=>a.path)).size).toBe(19);
  let s=fresh();s.now=8*60;expect(sceneArtwork(s,'g1_blank_prescription')).toBeNull();s=act(s,'talk','han_seok');s=act(s,'dialogue','topic:g1_han_blank');const i=s.eventSystem.encounters.episodes.at(-1)!;
  expect(sceneArtwork(s,i.id)?.id).toBe('m015_0');const before=structuredClone(s);sceneArtwork(s,i.id);expect(s).toEqual(before);
  s.now=20*60;expect(sceneArtwork(s,i.id)).toBeNull();s.now=9*60;s.npcs.tang_soyeon.location='tang';expect(sceneArtwork(s,i.id)).toBeNull();

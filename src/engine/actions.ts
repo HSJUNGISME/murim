@@ -1,3 +1,4 @@
+import {g3Offer,performG3} from './g3';
 import {folioOffer,performFolio} from './folio';
 import {storyActionReason} from './storyDirector';
 import {excursionOffer,excursionClue,completeExcursion} from './excursions';
@@ -14,7 +15,7 @@ import {encounterOffer,performEncounter,encounterCombatOffer,openEncounterCombat
 import {goalOffer,performGoal,processGoals} from './goals';
 import {dialogueOffer,performDialogue,openDialogue} from './dialogue';
 import {campaignOffer,performCampaign,observeCampaignDialogue,processCampaign} from './campaign';
-import {recordWorldFact,transferAsset} from './effects';
+import {recordWorldFact,transferAsset,availableHerbs} from './effects';
 import {travelling} from './people';
 import {z} from 'zod';
 import prose from '../data/action_text.json';
@@ -42,7 +43,7 @@ type Contest=keyof typeof social;
 const contest=(id:string):id is Contest=>Object.hasOwn(social,id);
 type Definition={label:string;target:'person'|'hub'|'art'|'here'|'event';minutes:number;fee?:number};
 const personAction=(label:string,minutes=60):Definition=>({label,target:'person',minutes});
-export const definitions:Record<string,Definition>={folio:{label:'견문첩',target:'event',minutes:0},excursion:{label:'단서를 따라 다녀온다',target:'event',minutes:0},character:{label:'자신의 경험을 살핀다',target:'event',minutes:60},encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
+export const definitions:Record<string,Definition>={g3:{label:'사천의 이야기',target:'event',minutes:0},folio:{label:'견문첩',target:'event',minutes:0},excursion:{label:'단서를 따라 다녀온다',target:'event',minutes:0},character:{label:'자신의 경험을 살핀다',target:'event',minutes:60},encounter_bout:{label:'사연의 공방',target:'event',minutes:0},wuxia:{label:'무학 활동',target:'event',minutes:0},bout:{label:'무학공방',target:'event',minutes:0},exchange:{label:'합을 잇는다',target:'event',minutes:1},martial:{label:'무학편성',target:'event',minutes:0},
   grow:{label:'성장의 시간을 보낸다',target:'here',minutes:360*1440},
  social:{label:'인연과 은원',target:'event',minutes:60},
   scene:{label:'상황 정리',target:'event',minutes:0},
@@ -89,6 +90,7 @@ function rawQuote(s:State,actorId:string,action:string,target?:string,amount?:nu
     if(!location||location===p.location)q.reason='알고 있는 다른 거처가 있어야 방문할 수 있습니다.';
     else {const leg=routes.find(r=>r.ends.includes(p.location)&&r.ends.includes(location));if(!leg)q.reason='먼저 연결된 거점으로 이동해야 합니다.';else {q.minutes=leg.days*1440;q.fee=leg.fare;q.detail='마지막으로 확인한 거처로 간다. 상대의 현재 행방과 만남은 보장되지 않는다.';}}
   }
+  else if(action==='g3'){if(actorId!==s.playerCharacterId)q.reason='현재 인물의 이야기입니다.';else return g3Offer(s,target);}
   else if(action==='folio'){if(actorId!==s.playerCharacterId)q.reason='현재 인물의 견문첩입니다.';else return folioOffer(s,target);}
   else if(action==='excursion')return excursionOffer(s,actorId,target);
   else if(action==='character')return potentialOffer(s,actorId,target,options.prepaid??0);
@@ -121,8 +123,8 @@ function rawQuote(s:State,actorId:string,action:string,target?:string,amount?:nu
     const other=personById(s,target??'');
     if(activeCombat(s,target??''))q.reason='상대는 실제 공방에 참여 중입니다.';
     else if(!other?.alive||other.hp<=0||other===p||other.location!==p.location||travelling(s,other.id))q.reason='이곳에서 만날 수 없는 상대입니다.';
-    else if(action==='gift'&&!p.herbs)q.reason='건넬 약초 한 묶음이 필요합니다.';
-    else if(action==='buy'){q.fee=50;if(other.herbs<1)q.reason='살 수 있는 약초가 없습니다.'}
+    else if(action==='gift'&&availableHerbs(s,p.id)<1)q.reason='건넬 약초 한 묶음이 필요합니다.';
+    else if(action==='buy'){q.fee=50;if(availableHerbs(s,other.id)<1)q.reason='살 수 있는 약초가 없습니다.'}
     else if(action==='spar'&&!Object.keys(p.martial).some(id=>content.martial.some(m=>m.id===id&&m.playable)))q.reason='먼저 무공을 배워야 합니다.';
     else if(['spar','hostile'].includes(action)&&p.realm-other.realm<=-3)q.reason='경지 차이로 정면 대항이 불가능합니다.';
     if(action==='gift')q.detail='약초 1묶음 · 직접 전달';
@@ -177,7 +179,7 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest,preserveCheck=false
     return;
   }
   const trust=getTrust(s,n.id,p.id);
-  if((id==='aid'&&n.herbs===0)||(id==='spar'&&(trust<15||n.hp<25))){
+  if((id==='aid'&&availableHerbs(s,n.id)===0)||(id==='spar'&&(trust<15||n.hp<25))){
     record(s,p,n,id,`${n.name} · ${id==='aid'?'지금은 내어 줄 약초가 없다며 사양했다.':'지금은 겨룰 뜻이 없다며 사양했다.'}`);return;
   }
   if(id==='spar'&&(s.playerCharacterId==='player'||p.id!==s.playerCharacterId)&&triggerEvent(s,'spar',n.id,{actorId:p.id}))return;
@@ -193,7 +195,7 @@ function resolveContest(s:State,p:Person,n:Person,id:Contest,preserveCheck=false
 function applyContest(s:State,p:Person,n:Person,id:Contest,result:ReturnType<typeof classify>,check:NonNullable<State['facts'][number]['check']>){
   const e=social[id].outcomes[result];
   const cash=Math.min(e.cash,n.money);
-  p.money+=cash;n.money-=cash;p.herbs+=e.herbs;n.herbs-=e.herbs;
+  p.money+=cash;n.money-=cash;const herbs=Math.min(e.herbs,availableHerbs(s,n.id));p.herbs+=herbs;n.herbs-=herbs;
   changeTrust(s,n.id,e.trust,p.id);
   const floor=id==='spar'?1:0;
   p.hp=Math.max(floor,p.hp-e.backlash);n.hp=Math.max(floor,n.hp-e.hurt);
@@ -222,6 +224,7 @@ function executeAction(s:State,cmd:Command,options:{scheduled?:boolean;prepaid?:
     finish(Math.min(q.minutes,60));
     return '';
   }
+  if(q.action==='g3')return performG3(s,cmd);
   if(q.action==='folio'){const error=performFolio(s,cmd);if(!error)finish(q.minutes);return error}
   if(q.action==='excursion'){const source=excursionClue(s,actorId,target!);if(!source)return '길의 단서를 확인해야 합니다.';p.money-=q.fee;advance(s,q.minutes,undefined,p.location,p);completeExcursion(s,cmd,source);return ''}
   if(q.action==='character'){const error=performPotential(s,actorId,target!,options.prepaid??0);if(!error)finish(q.minutes);return error}

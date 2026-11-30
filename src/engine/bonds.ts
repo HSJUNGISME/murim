@@ -34,6 +34,7 @@ export function sharedExperiences(s:State,a:string,b:string){
  return (cache.pairs.get([a,b].sort().join('>'))??[]).filter(f=>f.actorIds?.includes(a)&&f.actorIds.includes(b)&&knows(s,a,f.id)&&knows(s,b,f.id)&&!['gift','buy','promise','interest','reconcile','refused','proposal','answer'].includes(f.kind));
 }
 const pair=(a:string,b:string)=>[a,b].sort().join('>');
+export function exclusiveOther(s:State,a:string,b:string){return Object.entries(s.social.edges).some(([key,e])=>e.types.some(t=>t==='lover'||t==='spouse')&&((key.startsWith(a+'>')&&!key.endsWith('>'+b))||(key.endsWith('>'+a)&&!key.startsWith(b+'>'))))}
 export function willingness(s:State,recipient:string,actor:string,kind:string){
  const n=characterById(s,recipient)!,p=characterById(s,actor)!,e=relationship(s,recipient,actor),history=sharedExperiences(s,recipient,actor);
  if(['lover','spouse','family'].includes(kind)&&closeKin(s,recipient,actor))return {status:'refused' as const,reason:'지금은 그러한 관계를 맺을 수 없다고 한다.'};
@@ -48,7 +49,7 @@ export function willingness(s:State,recipient:string,actor:string,kind:string){
  if(types.size<2||getTrust(s,recipient,actor)<30)return {status:'conditional' as const,reason:'함께 겪은 일을 더 쌓으며 서로 알아가고 싶다고 한다.'};
  if(kind==='friend')return {status:'accepted' as const,reason:'각자의 일을 지키며 벗으로 지내기로 했다.'};
  if((currentAge(s,actor)??0)<18||(currentAge(s,recipient)??0)<18)return {status:'refused' as const,reason:'성인 간의 상호 의사가 필요한 관계다.'};
- const others=Object.entries(s.social.edges).some(([key,e])=>key.startsWith(recipient+'>')&&!key.endsWith('>'+actor)&&e.types.some(t=>t==='lover'||t==='spouse'));
+ const others=exclusiveOther(s,recipient,actor)||exclusiveOther(s,actor,recipient);
  if(others)return {status:'refused' as const,reason:'현재 맺고 있는 관계를 먼저 지키겠다고 한다.'};
  if(seedWord(s.seed+'-romance-choice-'+recipient+((currentAge(s,recipient)??0)>=30?'-'+Math.floor(currentAge(s,recipient)!/10):''))%5===0)return {status:'refused' as const,reason:'함께한 시간은 소중하지만 연애를 원하는 것은 아니라고 한다.'};
  const values=p.profile?.values??[],compatible=n.profile?.values.some(v=>values.includes(v))||history.some(f=>f.kind==='spar'||f.kind==='care');
@@ -62,6 +63,8 @@ export function bondOffer(s:State,actor:string,target:string):Offer{
  if(!p?.alive||!n?.alive||actor===other)q.reason='살아 있는 다른 당사자가 필요합니다.';
  else if(!['letter','invite'].includes(verb)&&(p.location!==n.location||s.autonomy?.schedules[n.id]?.task))q.reason='직접 만날 수 있는 시간을 먼저 마련하세요.';
  else if(['accept','decline'].includes(verb)&&(!proposal||proposal.to!==actor||proposal.status!=='pending'||proposal.expires<=s.now))q.reason='현재 응답할 수 있는 제안이 아닙니다.';
+ else if(['accept','lover'].includes(verb)&&(verb==='lover'||proposal?.kind==='lover')&&(exclusiveOther(s,actor,other)||exclusiveOther(s,other,actor)))q.reason='양측이 현재 맺고 있는 관계를 먼저 확인해야 합니다.';
+ else if(verb==='accept'&&proposal?.kind==='lover'&&(closeKin(s,actor,other)||[actor,other].some(id=>(currentAge(s,id)??0)<18||relationship(s,id,id===actor?other:actor).fear>=10||relationship(s,id,id===actor?other:actor).resentment>=20)))q.reason='제안 이후 달라진 성인·관계·압박 조건을 확인해야 합니다.';
  else if(verb==='mentor'&&!canMentor(s,other,actor))q.reason='실제 가르침과 전수 자격을 먼저 확인해야 합니다.';
  else if(verb==='lesson'&&!lessonArt(s,actor,other)&&!(p.medicine>=2&&(currentAge(s,other)??0)>=6&&n.medicine<p.medicine))q.reason='가르칠 수 있는 기초와 적격 학습자가 필요합니다.';
  else if(['lover','interest'].includes(verb)&&closeKin(s,actor,other))q.reason='관계와 가족 기록을 먼저 확인해야 합니다.';

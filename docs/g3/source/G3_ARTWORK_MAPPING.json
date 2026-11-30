@@ -1,0 +1,2092 @@
+{
+  "status": "REVIEW",
+  "runtimeCompatible": false,
+  "autoApply": false,
+  "baselineOriginals": 174,
+  "baselineActiveImages": 19,
+  "baselineBindings": 26,
+  "verification": "metadata-only; native image review not performed",
+  "mappings": [
+    {
+      "sceneId": "MS01",
+      "existingCandidates": [
+        {
+          "assetId": "m007",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS02",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e049",
+          "conditionNote": "일몰·정자·실제 대련"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS03",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS04",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS05",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS06",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-004",
+        "E-G3-006"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS07",
+      "existingCandidates": [
+        {
+          "assetId": "e062",
+          "conditionNote": "달밤 야영/지도·인원 확인"
+        },
+        {
+          "assetId": "e063",
+          "conditionNote": "실제 습격 및 쓰러진 인물/무장 인물 확인; 단순 통행 차질 금지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "MS08",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS04",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS06",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS09",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "E-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS11",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS01",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS05",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS09",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002",
+        "E-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS11",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM01",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m003",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM05",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM09",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "E-G3-003",
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM11",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "QM04",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JM05",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JM07",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e049",
+          "conditionNote": "일몰·정자·실제 대련"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "YS04",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY01",
+      "existingCandidates": [
+        {
+          "assetId": "m012",
+          "conditionNote": "죽림 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY02",
+      "existingCandidates": [
+        {
+          "assetId": "m004",
+          "conditionNote": "동굴 실제 방문·기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY03",
+      "existingCandidates": [
+        {
+          "assetId": "m001",
+          "conditionNote": "나루 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "YJ04",
+      "existingCandidates": [
+        {
+          "assetId": "e062",
+          "conditionNote": "달밤 야영/지도·인원 확인"
+        },
+        {
+          "assetId": "e083",
+          "conditionNote": "꽃나무 아래 실제 부상 치료"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "SY07",
+      "existingCandidates": [
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DM04",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-004"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JS03",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS05",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS08",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS03",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS06",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM03",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM06",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "CR05",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "CR06",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "CR07",
+      "existingCandidates": [],
+      "newProductionCandidates": [
+        "M-G3-005"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW01",
+      "existingCandidates": [
+        {
+          "assetId": "m008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW02",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW03",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e039",
+          "conditionNote": "실제 관중과 대회 비무"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-001",
+        "E-G3-004"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW04",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW05",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e039",
+          "conditionNote": "실제 관중과 대회 비무"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW06",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        },
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW07",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e039",
+          "conditionNote": "실제 관중과 대회 비무"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-001",
+        "E-G3-005"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW08",
+      "existingCandidates": [
+        {
+          "assetId": "m008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "QM03",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JM03",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e071",
+          "conditionNote": "실제 성인 식사·두 인물·시간 일치"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JM06",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "YS05",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ML01",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m012",
+          "conditionNote": "죽림 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ML02",
+      "existingCandidates": [
+        {
+          "assetId": "e009",
+          "conditionNote": "절벽 금빛 돌파 실제 성공 및 배역"
+        },
+        {
+          "assetId": "e010",
+          "conditionNote": "절벽 붉은 기운 실제 상황; 마공 추론 금지"
+        },
+        {
+          "assetId": "e099",
+          "conditionNote": "실제 고통/실패 및 절벽"
+        },
+        {
+          "assetId": "e111",
+          "conditionNote": "동굴 실제 명상"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-001",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-001B",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-008",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-008B",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-031",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "GW-ROM-031B",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER01",
+      "existingCandidates": [
+        {
+          "assetId": "e039",
+          "conditionNote": "실제 관중과 대회 비무"
+        },
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER02",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER03",
+      "existingCandidates": [
+        {
+          "assetId": "e056",
+          "conditionNote": "달밤 다리 실제 대치"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER04",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m006",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER05",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-004"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER06",
+      "existingCandidates": [
+        {
+          "assetId": "m008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "QM05",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p030",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "QM06",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p030",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "YS06",
+      "existingCandidates": [
+        {
+          "assetId": "m007",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DM03",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-004",
+        "E-G3-006"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DM06",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-004"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "FC01",
+      "existingCandidates": [
+        {
+          "assetId": "m007",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JS01",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JS02",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JS04",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER07",
+      "existingCandidates": [
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e058",
+          "conditionNote": "밤 나루 실제 문서 거래"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER08",
+      "existingCandidates": [
+        {
+          "assetId": "e056",
+          "conditionNote": "달밤 다리 실제 대치"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "ER09",
+      "existingCandidates": [
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "e058",
+          "conditionNote": "밤 나루 실제 문서 거래"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HS04",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        },
+        {
+          "assetId": "p031",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HS05",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        },
+        {
+          "assetId": "p031",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "YJ05",
+      "existingCandidates": [
+        {
+          "assetId": "e062",
+          "conditionNote": "달밤 야영/지도·인원 확인"
+        },
+        {
+          "assetId": "p025",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS04",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM07",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS07",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "TS12",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS07",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "BS08",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "HM08",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "CR08",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "CR09",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY04",
+      "existingCandidates": [
+        {
+          "assetId": "m001",
+          "conditionNote": "나루 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY05",
+      "existingCandidates": [
+        {
+          "assetId": "m012",
+          "conditionNote": "죽림 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY06",
+      "existingCandidates": [
+        {
+          "assetId": "m007",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY07",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY08",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "KY09",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD01",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD02",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD03",
+      "existingCandidates": [
+        {
+          "assetId": "m004",
+          "conditionNote": "동굴 실제 방문·기존 조건 유지"
+        },
+        {
+          "assetId": "e111",
+          "conditionNote": "동굴 실제 명상"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD04",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD05",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "WD06",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m012",
+          "conditionNote": "죽림 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH01",
+      "existingCandidates": [
+        {
+          "assetId": "m012",
+          "conditionNote": "죽림 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH02",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH03",
+      "existingCandidates": [
+        {
+          "assetId": "m001",
+          "conditionNote": "나루 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH04",
+      "existingCandidates": [
+        {
+          "assetId": "m001",
+          "conditionNote": "나루 낮 시간 기존 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH05",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "JH06",
+      "existingCandidates": [
+        {
+          "assetId": "m006",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL01",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL02",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        },
+        {
+          "assetId": "p010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL03",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL04",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL05",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "DL06",
+      "existingCandidates": [
+        {
+          "assetId": "e082",
+          "conditionNote": "실제 석양 독행; 동행 장면 금지"
+        }
+      ],
+      "newProductionCandidates": [
+        "M-G3-006"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-M01",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        },
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-M02",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-M03",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-M04",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-M05",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m015",
+          "conditionNote": "낮 약방; 기존 g1_blank_prescription 바인딩 보존"
+        },
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-TS01",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p009",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-TS02",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-TS03",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-BS01",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-BS02",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-BS03",
+      "existingCandidates": [
+        {
+          "assetId": "p016",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-HM01",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-HM02",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-HM03",
+      "existingCandidates": [
+        {
+          "assetId": "m002",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-001"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-QM",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p030",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-JM",
+      "existingCandidates": [
+        {
+          "assetId": "p028",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-SY",
+      "existingCandidates": [
+        {
+          "assetId": "m014",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-HS",
+      "existingCandidates": [
+        {
+          "assetId": "m010",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p031",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-YJ",
+      "existingCandidates": [
+        {
+          "assetId": "p025",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-YS",
+      "existingCandidates": [
+        {
+          "assetId": "m011",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "m013",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-002"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-DM",
+      "existingCandidates": [
+        {
+          "assetId": "m005",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        },
+        {
+          "assetId": "p008",
+          "conditionNote": "실제 장소/시각/배역/외형/상태/행동 일치 확인; 기존 바인딩 조건 유지"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-JS",
+      "existingCandidates": [
+        {
+          "assetId": "m009",
+          "conditionNote": "낮 시장"
+        }
+      ],
+      "newProductionCandidates": [
+        "P-G3-003"
+      ],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-F01",
+      "existingCandidates": [
+        {
+          "assetId": "e050",
+          "conditionNote": "실제 상실 및 인원·시신 조건"
+        },
+        {
+          "assetId": "e091",
+          "conditionNote": "실제 눈 내리는 장례"
+        },
+        {
+          "assetId": "e108",
+          "conditionNote": "실제 묘비·추모"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-F02",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-F03",
+      "existingCandidates": [
+        {
+          "assetId": "e082",
+          "conditionNote": "실제 석양 독행; 동행 장면 금지"
+        },
+        {
+          "assetId": "e123",
+          "conditionNote": "달빛 강변 홀로 있는 실제 여성"
+        }
+      ],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    },
+    {
+      "sceneId": "END-F04",
+      "existingCandidates": [],
+      "newProductionCandidates": [],
+      "fallback": "eligible location + eligible portrait, otherwise text",
+      "usage": "CANDIDATE"
+    }
+  ]
+}

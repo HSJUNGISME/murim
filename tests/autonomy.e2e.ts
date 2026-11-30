@@ -1,3 +1,4 @@
+import {g3Ids} from '../src/engine/g3Schema';
 import {test,expect,type Page} from '@playwright/test';
 
 async function start(page:Page,seed:string){
@@ -28,7 +29,7 @@ test('P1.3 경로1 · 30일 미개입 후 기록과 인연의 실제 변화를 �
  const first=await world(page);
  for(let i=0;i<30;i++)await wait(page);
  const after=await world(page);
- expect(Object.keys(after.npcs)).toHaveLength(20);
+ expect(Object.keys(after.npcs).filter(id=>!g3Ids.includes(id as typeof g3Ids[number]))).toHaveLength(20);
  expect(after.autonomy.decisions).toBeGreaterThan(60);
  expect(Object.values(after.npcs).some((p:any)=>p.money!==first.npcs[p.id].money)).toBe(true);
  expect(after.eventSystem.runs.some((r:any)=>r.story==='unfinished_lesson'&&r.status==='resolved')).toBe(true);

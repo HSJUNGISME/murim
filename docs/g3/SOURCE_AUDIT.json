@@ -1,0 +1,86 @@
+{
+  "archive": "MURIM_G3_REVIEW.zip",
+  "sha256": "d6fd031435b967321d04fb3baef557864a2cb93df78959198c5b3aa5b2039c79",
+  "sourceBaseline": "1d0d7cab43d1bfbe8a041df20a082fffa8eca99c",
+  "runtimeBaseline": "bdc6a79c3c84e3b0ab375afd612c200890be88a9",
+  "files": [
+    {
+      "file": "G3_ARTWORK_MAPPING.json",
+      "bytes": 65878,
+      "sha256": "cec7a4b8f54cb94f74f266c0a057e073716c2fa0ff806302b033e4531b85d756",
+      "match": true
+    },
+    {
+      "file": "G3_ARTWORK_PRODUCTION.md",
+      "bytes": 2923,
+      "sha256": "887ec8b1c952b0ea68d1fc67e9765ff8da7ab80bd3703de8fa4d1f81a2da9395",
+      "match": true
+    },
+    {
+      "file": "G3_CHARACTER_BIBLE.md",
+      "bytes": 5726,
+      "sha256": "094efbd13a02703e7230b3f318faaeefc16806f930d4acb1cbb80a07a38056b8",
+      "match": true
+    },
+    {
+      "file": "G3_CODEX_PROMPT.md",
+      "bytes": 3748,
+      "sha256": "27d66aa6da4bd14f8d9ce541d8728506f853fc440f06c2651cc861e6903cf438",
+      "match": true
+    },
+    {
+      "file": "G3_DECISION_REVIEW.md",
+      "bytes": 4547,
+      "sha256": "4a980128baaca2aed07598e4c1512b449a50d963b0b7cf8339503d0ad274793d",
+      "match": true
+    },
+    {
+      "file": "G3_IMPLEMENTATION_PLAN.md",
+      "bytes": 4154,
+      "sha256": "8882fd2b3387d0ac8c8df537b6a21624fc40a666ef2b6c17e3cf0870f2c06dbd",
+      "match": true
+    },
+    {
+      "file": "G3_MASTER_SPEC.md",
+      "bytes": 2750,
+      "sha256": "29cdfee9bc48a5d233d5f1bf1a01387d01ad5e88e3d0ba666c50eb86643381bf",
+      "match": true
+    },
+    {
+      "file": "G3_NARRATIVE_STYLE_GUIDE.md",
+      "bytes": 2060,
+      "sha256": "a50b51e2bccf1f37e48bbaa6670917516757de75850b82d731f686d00d920463",
+      "match": true
+    },
+    {
+      "file": "G3_ROMANCE_DESIGN.md",
+      "bytes": 3654,
+      "sha256": "bba7d0aea560e71b0823a215b379034ca64a13d00d53e6d42affdbd69f673a48",
+      "match": true
+    },
+    {
+      "file": "G3_SCENARIO_LIBRARY.md",
+      "bytes": 57629,
+      "sha256": "98662d2f84e17b5b1cf9bd5cd5d108d124d915e2f07e68bf893253a687da7843",
+      "match": true
+    },
+    {
+      "file": "G3_SCENE_REGISTRY.json",
+      "bytes": 157163,
+      "sha256": "82f0e49097aaeac6186536032dfaa88672fc41cc5947f400d7eef667f173b933",
+      "match": true
+    },
+    {
+      "file": "G3_STORY_ARCHITECTURE.md",
+      "bytes": 4509,
+      "sha256": "348101a4cce8c031ed967413e6c30578dd579dc660d3498eb81424960ddb0e3d",
+      "match": true
+    },
+    {
+      "file": "VALIDATION.md",
+      "bytes": 739,
+      "sha256": "0c4757fb88546c73fcdcbed070d9906957eba90a5ed678917afde00b08cbbd32",
+      "match": true
+    }
+  ]
+}

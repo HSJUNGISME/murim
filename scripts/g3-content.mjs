@@ -1,0 +1,24 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const source=read('docs/g3/source/G3_SCENE_REGISTRY.json'),scenes=read('src/data/g3_scenes.json'),adaptations=read('src/data/g3_adaptations.json');
+if(source.scenes.length!==140||new Set(source.scenes.map(s=>s.id)).size!==140||source.autoApply!==false||source.runtimeCompatible!==false)throw Error('G3 authoring registry mismatch');
+const ids=new Set(source.scenes.map(s=>s.id));
+if([...scenes.map(s=>s.source),...adaptations.map(s=>s.id)].some(id=>!ids.has(id))||new Set([...scenes.map(s=>s.source),...adaptations.map(s=>s.id)]).size!==scenes.length+adaptations.length)throw Error('Unknown/duplicate G3 binding');
+const reason=t=>{
+ if(t.id==='CR08')return '심상인·복수 관심 공개/복수 연애 정책 REVIEW. 현행 배타 관계·지식 경계 보존.';
+ if(/KY02|KY05|KY06|KY07|JH01|JH04|JH05|WD05/.test(t.id))return '고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.';
+ if(/MS07|BS03|BS06|BS09|END-BS01/.test(t.id))return '동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.';
+ if(/MS08|DM03|DM06|ER05|JS03|JS04|ER07|ER09/.test(t.id))return '다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.';
+ if(/TS05|TS07|SY07|ER04|ER06|JH03|JH06/.test(t.id))return '해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.';
+ if(/HM05|HM06|HM07|HM08|ER01|ER02|ER03|ER08|JM06|QM06/.test(t.id))return '구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.';
+ if(t.id.startsWith('END-'))return '고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.';
+ if(/GW-ROM|GW02|CR07|DL/.test(t.id))return '개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.';
+ return '현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.';
+};
+const rows=source.scenes.map(t=>{const scene=scenes.find(s=>s.source===t.id),old=adaptations.find(a=>a.id===t.id);return {id:t.id,title:t.title,status:scene?'ADAPTED_SCENE':old?(t.id.startsWith('KY')||t.id==='WD03'?'EXISTING_ADAPTER':'ADAPTED_DOMAIN'):'DEFERRED',binding:scene?'g3:open:'+scene.id:old?.binding??null,reason:scene?'실제 배역/장소/상태의 다인물 대화와 '+scene.choices.length+'선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.':old?.reason??reason(t),test:scene?'공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN':old?'G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN':'NOT RUN — 미활성',authoringStatus:t.status}});
+const counts=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
+const result={version:1,sourceDigest:createHash('sha256').update(readFileSync('docs/g3/source/G3_SCENE_REGISTRY.json')).digest('hex'),originalScenes:140,scenes:scenes.length,choices:scenes.reduce((n,s)=>n+s.choices.length,0),counts,rows};
+writeFileSync('docs/g3/RUNTIME_MAPPING.json',JSON.stringify(result,null,2)+'\n');
+writeFileSync('docs/g3/RUNTIME_MAPPING.md','# G3 원고별 실제 연결\n\n자동 생성: 원본140행 + src/data/g3_scenes.json + g3_adaptations.json. 원본 DRAFT/autoApply:false를 보존한다. 각색 장면/도메인 처리/기존 재사용/미활성을 구분하며,140편 신규 사건 완료로 집계하지 않는다. test 열은 자동 커버리지 보장이 아닌 검수 영역 참조이며 전 장면의 정상 자연 발생 검수는 NOT RUN이다.\n\n| ID | 제목 | 상태/연결 | 실제 범위/보류 사유 |\n|---|---|---|---|\n'+rows.map(r=>`| ${r.id} | ${r.title} | ${r.status} / ${r.binding??'—'} | ${r.reason.replaceAll('|','／')} |`).join('\n')+'\n');
+console.log(JSON.stringify({original:140,scenes:result.scenes,choices:result.choices,counts}));

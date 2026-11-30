@@ -1,0 +1,154 @@
+[
+  {
+    "id": "yu_jin",
+    "name": "유진",
+    "authoringId": "NPC-006",
+    "age": 22,
+    "sex": "male",
+    "location": "chengdu",
+    "affiliation": "유랑 무인",
+    "profession": "유랑 검객",
+    "goal": "도움을 받는 법을 배우며 자신의 길을 지킨다",
+    "values": [
+      "생존",
+      "협의",
+      "자유"
+    ],
+    "motive": "study",
+    "money": 800,
+    "herbs": 2,
+    "medicine": 1,
+    "martial": {
+      "fist": 7
+    },
+    "earlyLife": "전란을 피해 살아남으며 검과 응급 처치를 배웠다. 익힌 검법의 이름은 아직 특정하지 않는다.",
+    "fear": "도움을 청하는 일",
+    "arc": "붕대를 맡기는 날"
+  },
+  {
+    "id": "baek_seol",
+    "name": "백설",
+    "authoringId": "NPC-008",
+    "age": 24,
+    "sex": "female",
+    "location": "chengdu",
+    "affiliation": "성도 주민",
+    "profession": "수리공",
+    "goal": "스스로 벌어 살아가며 함께할 사람과 독립의 경계를 찾는다",
+    "values": [
+      "자유",
+      "은의",
+      "협의"
+    ],
+    "motive": "wealth",
+    "money": 1000,
+    "herbs": 0,
+    "medicine": 0,
+    "martial": {
+      "steps": 3
+    },
+    "earlyLife": "산중에서 필요한 것을 고쳐 쓰며 생활했다. 누군가와 길을 나누는 일은 별도로 선택한다.",
+    "fear": "의존하게 되는 일",
+    "arc": "두 개의 공구함"
+  },
+  {
+    "id": "hong_mae",
+    "name": "홍매",
+    "authoringId": "NPC-031",
+    "age": 21,
+    "sex": "female",
+    "location": "chengdu",
+    "affiliation": "성도 주민",
+    "profession": "객잔 일꾼",
+    "goal": "음식과 일로 자신의 생활을 세운다",
+    "values": [
+      "은의",
+      "협의",
+      "생존"
+    ],
+    "motive": "wealth",
+    "money": 400,
+    "herbs": 1,
+    "medicine": 0,
+    "martial": {},
+    "earlyLife": "굶주리던 과거와 나누어 먹던 기억을 지녔다. 실제 절도 사건이나 하오문 직위는 부여하지 않는다.",
+    "fear": "과거로만 판단받는 일",
+    "arc": "두 그릇의 저녁"
+  },
+  {
+    "id": "tang_munhyeok",
+    "name": "당문혁",
+    "authoringId": "NPC-037",
+    "age": 52,
+    "sex": "male",
+    "location": "tang",
+    "affiliation": "사천당가",
+    "profession": "의약 실무자",
+    "goal": "허락받은 몫과 자신의 판단을 지킨다",
+    "values": [
+      "권력",
+      "명예",
+      "무학"
+    ],
+    "motive": "wealth",
+    "money": 1600,
+    "herbs": 4,
+    "medicine": 2,
+    "martial": {
+      "fist": 14
+    },
+    "earlyLife": "방계에서 실무를 맡으며 실적과 질서를 중요하게 여겼다. 장로 임명과 가문 전체의 처분 권한은 미확정이다.",
+    "fear": "자기 몫을 잃는 일",
+    "arc": "의약당의 다음 이름"
+  },
+  {
+    "id": "yun_sobaek",
+    "name": "윤소백",
+    "authoringId": "NPC-038",
+    "age": 19,
+    "sex": "male",
+    "location": "qingcheng",
+    "affiliation": "청성파",
+    "profession": "청성 제자",
+    "goal": "일상의 책임과 스스로 택한 배움을 함께 지킨다",
+    "values": [
+      "협의",
+      "무학",
+      "은의"
+    ],
+    "motive": "study",
+    "money": 300,
+    "herbs": 0,
+    "medicine": 0,
+    "martial": {
+      "steps": 7
+    },
+    "earlyLife": "산촌에서 청성의 도움을 받은 뒤 입문했다. 잡무와 수련 사이에서 자기 시간을 찾는다.",
+    "fear": "도움에 보답하지 못하는 일",
+    "arc": "하루를 비우는 연습"
+  },
+  {
+    "id": "jang_sebok",
+    "name": "장세복",
+    "authoringId": "NPC-041",
+    "age": 49,
+    "sex": "male",
+    "location": "chengdu",
+    "affiliation": "성도 상인",
+    "profession": "약재 중개상",
+    "goal": "손실을 줄이고 지속할 수 있는 거래를 남긴다",
+    "values": [
+      "재산",
+      "권력",
+      "명예"
+    ],
+    "motive": "wealth",
+    "money": 2000,
+    "herbs": 6,
+    "medicine": 0,
+    "martial": {},
+    "earlyLife": "가난에서 벗어난 뒤 가격과 유통을 통해 생활의 안정을 지키려 했다. 범죄나 공모를 초기 사실로 만들지 않는다.",
+    "fear": "다시 가난해지는 일",
+    "arc": "혼자 남은 저울"
+  }
+]

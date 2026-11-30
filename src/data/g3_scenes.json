@@ -1,0 +1,1756 @@
+[
+  {
+    "id": "MS01",
+    "title": "산문의 동무",
+    "source": "MS01",
+    "cast": [
+      "yun_sobaek"
+    ],
+    "location": "qingcheng",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "윤소백이 고개를 들었다. 먼저 내 이름을 말하고 그가 말을 받을 시간을 기다렸다."
+      },
+      {
+        "speaker": "yun_sobaek",
+        "text": "맡은 일을 마치고 수련하려던 참입니다. 먼저 무엇을 알고 싶으신가요?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "잡무와 수련의 하루를 묻는다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": "일을 버리고 수련만 할 수는 없지요. 그렇다고 제 하루를 전부 남에게 맡기고 싶지도 않습니다."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "지금의 생업에 힘을 보탠다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": ""
+          }
+        ],
+        "action": "work"
+      },
+      {
+        "id": "2",
+        "label": "준비한 몸으로 비무를 청한다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "spar:yun_sobaek"
+      },
+      {
+        "id": "3",
+        "label": "다음에 이야기하겠다고 한다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": "서로 시간이 될 때 다시 뵙겠습니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MS02",
+    "title": "첫 번째 승부",
+    "source": "MS02",
+    "cast": [
+      "jin_mugyeol"
+    ],
+    "location": "chengdu",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "진무결의 시선이 발끝에 머물렀다."
+      },
+      {
+        "speaker": "jin_mugyeol",
+        "text": "어느 길의 무학을 익혔는가? 말보다 직접 보는 편이 낫겠지. 몇 합 겨뤄 보겠나?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "비무를 청한다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "spar:jin_mugyeol"
+      },
+      {
+        "id": "1",
+        "label": "배운 원리를 논한다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "debate:jin_mugyeol"
+      },
+      {
+        "id": "2",
+        "label": "아직 준비하지 못했다고 말한다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": "준비되지 않은 승부까지 받을 까닭은 없지. 다음 걸음을 정한 뒤 다시 만나세."
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "label": "승부 대신 뜻을 묻는다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": "내가 익힌 것이 내 뜻대로 쓰이는지 확인하고 싶네. 상대도 그 뜻을 고를 수 있어야겠지."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MS03",
+    "title": "약방의 낯선 환자",
+    "source": "MS03",
+    "cast": [
+      "han_seok",
+      "yu_jin"
+    ],
+    "location": "chengdu",
+    "condition": "hurt",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "지금 몸이 온전하지 않은 유진을 앞에 두고 한석이 먼저 말을 고르게 했다."
+      },
+      {
+        "speaker": "yu_jin",
+        "text": "도움을 받을 수 있을 때를 놓치는 것도 고집이겠지."
+      },
+      {
+        "speaker": "han_seok",
+        "text": "보탤 수 있는 몫과 혼자 쉬어야 할 몫부터 나누세."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "실제로 치료를 돕는다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": ""
+          }
+        ],
+        "action": "aid",
+        "target": "yu_jin"
+      },
+      {
+        "id": "1",
+        "label": "가진 약초를 건넨다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": ""
+          }
+        ],
+        "action": "gift",
+        "target": "yu_jin"
+      },
+      {
+        "id": "2",
+        "label": "지금의 사정을 듣는다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": "다친 까닭을 전부 설명해야만 쉴 수 있는 것은 아니겠지. 지금은 몸부터 추스를게."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MS04",
+    "title": "두 검객의 저녁",
+    "source": "MS04",
+    "cast": [
+      "jin_mugyeol",
+      "yu_jin",
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "세 사람이 각자 하던 말을 잠시 멈췄다."
+      },
+      {
+        "speaker": "jin_mugyeol",
+        "text": "승부에서 얻는 것만으로 강호를 설명할 수 있겠나?"
+      },
+      {
+        "speaker": "yu_jin",
+        "text": "살아서 다음 날로 돌아오는 일이 먼저인 날도 있어."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "그다음 날에 할 일도 남겨 두셔야겠네요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "강해질 까닭을 함께 묻는다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": "같은 답을 내야만 함께 이야기할 수 있는 건 아니지요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "생계도 강호의 일이라고 말한다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": "그 말은 제가 먼저 했어야겠네요. 오늘 일을 마쳐야 내일도 있지요."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "label": "홍매와 시간을 나눈다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:hong_mae"
+      }
+    ]
+  },
+  {
+    "id": "MS05",
+    "title": "비가 그친 날",
+    "source": "MS05",
+    "cast": [
+      "han_seok",
+      "seo_yeon"
+    ],
+    "location": "chengdu",
+    "condition": "rain",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "지금 확인된 수요와 통행 기록을 놓고 두 사람이 의견을 나눴다."
+      },
+      {
+        "speaker": "han_seok",
+        "text": "기다린다고 약재가 늘어나는 것은 아니네."
+      },
+      {
+        "speaker": "seo_yeon",
+        "text": "출고와 도착을 같은 칸에 적지 않는 것부터 시작하시죠."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "필요와 실제 원장을 확인한다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": ""
+          }
+        ],
+        "action": "g3",
+        "target": "rain:ask"
+      },
+      {
+        "id": "1",
+        "label": "통행 가능한 길을 조사한다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": ""
+          }
+        ],
+        "action": "g3",
+        "target": "rain:survey"
+      },
+      {
+        "id": "2",
+        "label": "이번에는 개입하지 않는다고 한다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": "약속하지 않으신 몫까지 맡았다고 적지는 않겠습니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MS06",
+    "title": "은혜의 조건",
+    "source": "MS06",
+    "cast": [
+      "tang_munhyeok",
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "rain",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "당문혁과 당소연이 지금 협의할 수 있는 범위를 확인했다."
+      },
+      {
+        "speaker": "tang_munhyeok",
+        "text": "내가 정할 수 있는 몫만 이야기하겠네. 가문 전체를 약속할 수는 없지."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "도움의 조건과 제가 진료할 뜻은 따로 말씀드리겠습니다."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "현재 지원 조건을 묻는다",
+        "reply": [
+          {
+            "speaker": "tang_munhyeok",
+            "text": ""
+          }
+        ],
+        "action": "g3",
+        "target": "rain:terms"
+      },
+      {
+        "id": "1",
+        "label": "당소연의 선택을 기다린다",
+        "reply": [
+          {
+            "speaker": "tang_munhyeok",
+            "text": "서두르지 않고 제가 감당할 일을 고르겠습니다."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "label": "다른 길도 살피겠다고 한다",
+        "reply": [
+          {
+            "speaker": "tang_munhyeok",
+            "text": "그대가 다른 몫을 찾는 것까지 막겠다는 말은 아니네."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TS04",
+    "title": "약 이야기가 아닌 것",
+    "source": "TS04",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "의술 이야기가 끝난 자리에 잠시 다른 말이 남았다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "오늘도 약 이야기만 하러 오신 건가요?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "약 이야기가 아닌 하루를 묻는다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "별일 없는 시간을 남겨 두는 것도 필요한 것 같아요. 늘 누군가를 위해서만 하루를 쓰지는 않으려고요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "함께 시간을 보낸다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:tang_soyeon"
+      },
+      {
+        "id": "2",
+        "label": "개인적인 관심을 말한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "interest:tang_soyeon"
+      }
+    ]
+  },
+  {
+    "id": "TS06",
+    "title": "젖은 소매",
+    "source": "TS06",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "tired",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "당소연은 말을 잇기 전에 잠시 숨을 골랐다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "마음먹은 만큼 몸이 따라주지는 않네요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "쉬어도 된다고 말한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "쉬는 일을 허락받아야 하는 것처럼 생각했나 봐요. 제 시간을 먼저 정해 볼게요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "말하고 싶은 고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:tang_soyeon"
+      }
+    ]
+  },
+  {
+    "id": "TS09",
+    "title": "약첩 두 장",
+    "source": "TS09",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "서로의 일과 사적인 마음을 나누어 말할 때가 되었다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "도움을 받았다는 일과 같은 마음이라는 일은 다르잖아요. 그걸 먼저 말씀드리고 싶었어요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "마음을 전한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "interest:tang_soyeon"
+      },
+      {
+        "id": "1",
+        "label": "서로 지킬 선을 의논한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "boundaries:tang_soyeon"
+      },
+      {
+        "id": "2",
+        "label": "연애 관계를 제안한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "lover:tang_soyeon"
+      },
+      {
+        "id": "3",
+        "label": "지금은 동료로 지내겠다고 한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "그 뜻도 분명히 듣고 싶었어요. 앞으로의 일은 지금의 약속에서 고르죠."
+          }
+        ]
+      }
+    ],
+    "adult": true
+  },
+  {
+    "id": "TS11",
+    "title": "다치지 않아도",
+    "source": "TS11",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "lover",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "오늘은 다친 곳을 내보일 이유 없이 당소연과 마주 앉았다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "아프지 않아도 만나러 오실 수 있잖아요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "연인으로 시간을 나눈다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:tang_soyeon"
+      },
+      {
+        "id": "1",
+        "label": "각자의 내일을 이야기한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "같은 일을 해야만 함께인 것은 아니니까요. 다음에 만날 시간은 서로 물어보고 정해요."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "label": "관계를 그만두겠다고 전한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "separate:tang_soyeon"
+      }
+    ]
+  },
+  {
+    "id": "TS12",
+    "title": "같은 마음은 아니어서",
+    "source": "TS12",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "refused",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "이미 전한 마음에 대한 대답은 바뀌지 않은 채 남아 있었다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "같은 뜻은 아니었어요. 그렇다고 함께 겪은 날을 없던 일로 만들고 싶지도 않아요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "대답을 존중한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "다시 요구하지 않고 들어주셔서 고마워요. 앞으로 어떤 거리에서 만날지도 서로 고르면 좋겠어요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "잠시 거리를 두겠다고 한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "그 시간도 필요한 거겠지요. 다른 약속까지 대신 정하지는 않겠습니다."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BS01",
+    "title": "산길의 수리공",
+    "source": "BS01",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "백설은 먼저 무슨 일로 왔는지 물었다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "고칠 물건이 있어? 그게 아니라면 이야기부터 해."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "일을 배워 온 과정을 묻는다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "필요할 때마다 고쳐 썼어. 혼자 할 수 있다는 것과 언제나 혼자여야 한다는 건 다르더라."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "함께 시간을 나눈다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:baek_seol"
+      },
+      {
+        "id": "2",
+        "label": "다음에 다시 오겠다고 한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "다음에는 내가 시간을 낼 수 있는지도 먼저 물어봐 줘."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BS04",
+    "title": "망치가 멈춘 저녁",
+    "source": "BS04",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [
+      "BS01"
+    ],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "백설은 오늘 일을 어디서 멈출지 생각하다가 말을 꺼냈다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "마치지 못한 일이 있다고 하루 전체를 거기 남겨 둘 수는 없잖아."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "일이 끝난 뒤의 시간을 묻는다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "아무것도 고치지 않는 시간도 있어. 지금처럼 그냥 이야기하는 시간."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "개인적인 관심을 말한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "interest:baek_seol"
+      },
+      {
+        "id": "2",
+        "label": "서로 지킬 선을 의논한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "boundaries:baek_seol"
+      }
+    ]
+  },
+  {
+    "id": "BS05",
+    "title": "혼자서도 괜찮아",
+    "source": "BS05",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "tired",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "백설은 피로가 쌓인 지금의 몸을 살폈다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "혼자 해낼 수 있는 일도 오늘 해야 한다는 뜻은 아니겠지."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "보탤 수 있는 일부터 묻는다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "내가 그만두고 싶은 일을 대신 끝내려 하지는 말아 줘. 어디까지 할지 먼저 정할게."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:baek_seol"
+      }
+    ]
+  },
+  {
+    "id": "BS07",
+    "title": "각자의 길",
+    "source": "BS07",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [
+      "BS04"
+    ],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "앞으로 걸을 길을 남이 대신 정할 수는 없었다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "같이 간다고 언제나 같은 곳으로 가야 하는 건 아니지?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "각자의 일을 지키며 만나자고 한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "그 말이면 지금은 충분해. 떠나는 날짜가 생기면 그때 다시 이야기하자."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "연애 관계를 제안한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "lover:baek_seol"
+      }
+    ]
+  },
+  {
+    "id": "BS11",
+    "title": "익숙한 발소리",
+    "source": "BS11",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "lover",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "백설이 하던 말을 멈추고 나를 향해 몸을 돌렸다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "오늘은 무엇을 같이 볼까. 네 하루부터 들어도 괜찮고."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "연인으로 시간을 나눈다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:baek_seol"
+      },
+      {
+        "id": "1",
+        "label": "서로의 내일을 묻는다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "네 몫을 내가 정하지 않고, 내 몫도 네게 전부 맡기지 않을게."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "label": "관계를 끝내겠다고 말한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "separate:baek_seol"
+      }
+    ]
+  },
+  {
+    "id": "HM01",
+    "title": "객잔의 저녁",
+    "source": "HM01",
+    "cast": [
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "홍매가 말을 걸 수 있을 때까지 기다렸다."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "주문이 아니라면 무슨 일로 오셨는지부터 들을게요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "지금의 생업을 묻는다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "제 손으로 번 몫을 남기고 싶어요. 남이 붙인 이름 말고요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "함께 시간을 보낸다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:hong_mae"
+      },
+      {
+        "id": "2",
+        "label": "농담으로 인사를 건넨다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "대협이라는 말보다 손님이라는 말이 마음 편한 날도 있지요."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "HM03",
+    "title": "남겨 둔 한 그릇",
+    "source": "HM03",
+    "cast": [
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [
+      "HM01"
+    ],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "전에도 나눴던 말이 오늘의 인사를 조금 편하게 했다."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "또 이야기를 들으러 오셨나요? 오늘은 제 쪽에서 물어봐도 돼요?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "오늘의 관심사를 이야기한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "똑같은 하루라고 생각했는데, 누구와 이야기하느냐에 따라 달라지네요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "홍매의 고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:hong_mae"
+      }
+    ]
+  },
+  {
+    "id": "HM09",
+    "title": "두 그릇의 저녁",
+    "source": "HM09",
+    "cast": [
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [
+      "HM03"
+    ],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "홍매가 이번에는 농담으로 대답을 미루지 않았다."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "도와주셨다는 일과 제가 누구를 기다릴지는 따로 말하고 싶어요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "마음을 전한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "interest:hong_mae"
+      },
+      {
+        "id": "1",
+        "label": "지킬 선을 의논한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "boundaries:hong_mae"
+      },
+      {
+        "id": "2",
+        "label": "연애 관계를 제안한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "lover:hong_mae"
+      },
+      {
+        "id": "3",
+        "label": "동료로 지내겠다고 한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "그 대답도 괜찮아요. 없는 뜻을 있다고 할 필요는 없지요."
+          }
+        ]
+      }
+    ],
+    "adult": true
+  },
+  {
+    "id": "HM11",
+    "title": "내일도 오는 사람",
+    "source": "HM11",
+    "cast": [
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "lover",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "홍매가 사적인 이야기를 나눌 시간을 골랐다."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "내일도 오실 건지 묻기 전에 내일의 일이 무엇인지부터 물어야겠네요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "연인으로 시간을 보낸다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "company:hong_mae"
+      },
+      {
+        "id": "1",
+        "label": "각자의 일정을 먼저 살피자고 한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "함께할 시간을 고르는 일이지요. 나머지 하루까지 가져가는 일은 아니고요."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "label": "관계를 끝내겠다고 전한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "separate:hong_mae"
+      }
+    ]
+  },
+  {
+    "id": "QM04",
+    "title": "제자의 반론",
+    "source": "QM04",
+    "cast": [
+      "qing_mu"
+    ],
+    "location": "qingcheng",
+    "condition": "learned",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "청무는 이미 배운 것을 어떻게 써 보았는지 물었다."
+      },
+      {
+        "speaker": "qing_mu",
+        "text": "답을 외웠느냐, 네 몸으로 의문을 찾았느냐?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "자기 이해의 빈틈을 묻는다",
+        "reply": [
+          {
+            "speaker": "qing_mu",
+            "text": "모른다고 남겨 둔 자리부터 다시 보거라. 질문이 네 것이면 다음 걸음도 네 것이겠지."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "실제로 익힌 원리를 논한다",
+        "reply": [
+          {
+            "speaker": "qing_mu",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "debate:qing_mu"
+      }
+    ]
+  },
+  {
+    "id": "JM07",
+    "title": "다시 한번",
+    "source": "JM07",
+    "cast": [
+      "jin_mugyeol"
+    ],
+    "location": "chengdu",
+    "condition": "martial_result",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "이전 겨룸은 이전의 기록으로 남아 있었다."
+      },
+      {
+        "speaker": "jin_mugyeol",
+        "text": "이번에도 같은 답이 나올지는 겨뤄 보아야 알겠지. 몸이 허락한다면 말일세."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "현재 조건에서 다시 비무한다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "spar:jin_mugyeol"
+      },
+      {
+        "id": "1",
+        "label": "지난 승부에서 남은 것을 묻는다",
+        "reply": [
+          {
+            "speaker": "jin_mugyeol",
+            "text": "승패보다 내 뜻과 다르게 움직인 자리가 오래 남더군."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "YS04",
+    "title": "하루를 비우는 연습",
+    "source": "YS04",
+    "cast": [
+      "yun_sobaek"
+    ],
+    "location": "qingcheng",
+    "condition": "tired",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "윤소백은 오늘 남은 품을 먼저 헤아렸다."
+      },
+      {
+        "speaker": "yun_sobaek",
+        "text": "맡은 일을 늘린다고 전부 더 잘할 수 있는 것은 아니었습니다."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "자기 하루를 남겨 두라고 한다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": "도움을 받은 일과 앞으로 모든 부탁을 받는 일은 다르겠지요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:yun_sobaek"
+      }
+    ]
+  },
+  {
+    "id": "YJ04",
+    "title": "감춰 둔 상처",
+    "source": "YJ04",
+    "cast": [
+      "yu_jin"
+    ],
+    "location": "chengdu",
+    "condition": "hurt",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "몸에 남은 손상을 감추지 못하는 날이었다."
+      },
+      {
+        "speaker": "yu_jin",
+        "text": "괜찮다고 말하는 일과 괜찮은 몸은 다르군."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "실제로 치료를 돕는다",
+        "reply": [
+          {
+            "speaker": "yu_jin",
+            "text": ""
+          }
+        ],
+        "action": "aid",
+        "target": "yu_jin"
+      },
+      {
+        "id": "1",
+        "label": "쉬어 갈 뜻을 묻는다",
+        "reply": [
+          {
+            "speaker": "yu_jin",
+            "text": "이번에는 그럴게. 다음 걸음을 정하는 일도 살아 있어야 하니까."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "YJ05",
+    "title": "돌아갈 곳",
+    "source": "YJ05",
+    "cast": [
+      "yu_jin"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "유진이 먼저 말을 골랐다."
+      },
+      {
+        "speaker": "yu_jin",
+        "text": "돌아갈 곳이라는 말을 쉽게 쓰지 못했어. 지금은 그 뜻을 조금 다르게 생각하고 있어."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "정착을 강요하지 않고 듣는다",
+        "reply": [
+          {
+            "speaker": "yu_jin",
+            "text": "머무는 일과 붙잡히는 일은 다르겠지. 오늘은 여기서 말할 수 있는 것으로 충분해."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "벗이 되기를 제안한다",
+        "reply": [
+          {
+            "speaker": "yu_jin",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "friend:yu_jin"
+      }
+    ]
+  },
+  {
+    "id": "YS06",
+    "title": "산 아래의 선택",
+    "source": "YS06",
+    "cast": [
+      "yun_sobaek"
+    ],
+    "location": "qingcheng",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "윤소백은 산 아래의 일과 자신의 배움을 함께 생각했다."
+      },
+      {
+        "speaker": "yun_sobaek",
+        "text": "내려갈지 남을지는 제가 고르고 싶습니다. 먼저 지금 맡은 일부터 마치고요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "지금의 판단을 존중한다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": "대신 정해 주시지 않아서 오히려 제대로 생각할 수 있겠습니다."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "수련의 원리를 논한다",
+        "reply": [
+          {
+            "speaker": "yun_sobaek",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "debate:yun_sobaek"
+      }
+    ]
+  },
+  {
+    "id": "WD02",
+    "title": "발끝과 검끝",
+    "source": "WD02",
+    "cast": [
+      "qing_mu",
+      "jin_mugyeol"
+    ],
+    "location": "qingcheng",
+    "condition": "learned",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "두 사람이 같은 자리에 있을 때만 문답이 이어졌다."
+      },
+      {
+        "speaker": "jin_mugyeol",
+        "text": "발끝이 늦는 것과 검끝이 빠른 것은 다른 문제입니까?"
+      },
+      {
+        "speaker": "qing_mu",
+        "text": "네가 지키려는 거리가 먼저다."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "거리와 뜻의 관계를 묻는다",
+        "reply": [
+          {
+            "speaker": "qing_mu",
+            "text": "상대가 물러날 자리까지 보고 있느냐. 배운 이름만으로 답하지 말거라."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "실제로 논검을 청한다",
+        "reply": [
+          {
+            "speaker": "qing_mu",
+            "text": ""
+          }
+        ],
+        "action": "bout",
+        "target": "debate:qing_mu"
+      }
+    ]
+  },
+  {
+    "id": "WD04",
+    "title": "독과 약 사이",
+    "source": "WD04",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "any",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "당소연은 약과 독을 같은 말로 묶지 않으려 했다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "누구에게 무엇을 쓰는지부터 달라지잖아요. 이름만으로 대신 판단할 수는 없어요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "선택의 책임을 묻는다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "할 수 있다는 것과 하겠다는 것을 나누어 말하려고 해요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "의술의 고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:tang_soyeon"
+      }
+    ]
+  },
+  {
+    "id": "END-TS02",
+    "title": "다음 환자의 이름",
+    "source": "END-TS02",
+    "cast": [
+      "tang_soyeon"
+    ],
+    "location": "tang",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "이번에 함께 겪은 일은 두 사람의 기억에 남았다."
+      },
+      {
+        "speaker": "tang_soyeon",
+        "text": "내일도 제가 고를 일은 남아 있어요. 오늘의 도움으로 그 선택까지 정해진 것은 아니겠지요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "친밀함의 이름을 서두르지 않는다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": "어떤 이름으로 부르든 서로의 뜻부터 물으면 좋겠어요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "벗으로 지내기를 제안한다",
+        "reply": [
+          {
+            "speaker": "tang_soyeon",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "friend:tang_soyeon"
+      }
+    ]
+  },
+  {
+    "id": "END-BS02",
+    "title": "믿을 만한 동료",
+    "source": "END-BS02",
+    "cast": [
+      "baek_seol"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "백설은 함께 겪은 일에서 자기 몫과 내 몫을 나누어 말했다."
+      },
+      {
+        "speaker": "baek_seol",
+        "text": "믿을 만하다는 말은 대신 살아 달라는 뜻이 아니더라."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "각자의 길을 지키겠다고 한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": "그럼 다음에 도움을 청할 때도 어디까지인지 먼저 말할게."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "벗이 되기를 제안한다",
+        "reply": [
+          {
+            "speaker": "baek_seol",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "friend:baek_seol"
+      }
+    ]
+  },
+  {
+    "id": "CR09",
+    "title": "다시 만난 사람",
+    "source": "CR09",
+    "cast": [
+      "hong_mae"
+    ],
+    "location": "chengdu",
+    "condition": "separated",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "끝내겠다고 말했던 관계가 대화 한 번으로 되돌아오지는 않았다."
+      },
+      {
+        "speaker": "hong_mae",
+        "text": "다시 만났다는 일과 다시 시작한다는 일은 다르잖아요."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "지난 대답을 존중한다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": "그럼 오늘은 오늘 가능한 이야기만 해요."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "현재의 고민을 듣는다",
+        "reply": [
+          {
+            "speaker": "hong_mae",
+            "text": ""
+          }
+        ],
+        "action": "social",
+        "target": "counsel:hong_mae"
+      }
+    ]
+  },
+  {
+    "id": "HS05",
+    "title": "등잔을 끄는 시각",
+    "source": "HS05",
+    "cast": [
+      "han_seok"
+    ],
+    "location": "chengdu",
+    "condition": "shared",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "한석은 오늘 감당할 수 있는 일을 먼저 생각했다."
+      },
+      {
+        "speaker": "han_seok",
+        "text": "천하제일의 내공이라도 끼니를 대신할 수는 없네. 쉬는 때도 남겨 두게."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "서로의 부담을 묻는다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": "내일도 문을 열려면 오늘 닫을 때를 알아야지."
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "label": "현재 생업에 힘쓴다",
+        "reply": [
+          {
+            "speaker": "han_seok",
+            "text": ""
+          }
+        ],
+        "action": "work"
+      }
+    ]
+  },
+  {
+    "id": "JS01",
+    "title": "문을 열지 않는 상인",
+    "source": "JS01",
+    "cast": [
+      "jang_sebok",
+      "han_seok"
+    ],
+    "location": "chengdu",
+    "condition": "rain",
+    "requires": [],
+    "lines": [
+      {
+        "speaker": null,
+        "text": "물량이 필요한 쪽과 내놓을 수 있는 쪽이 서로의 조건을 확인했다."
+      },
+      {
+        "speaker": "jang_sebok",
+        "text": "물건을 안 판다고 한 것은 아닙니다. 먼저 제 몫이 얼마인지 확인하시죠."
+      },
+      {
+        "speaker": "han_seok",
+        "text": "출고와 인수는 다른 칸이네. 그 차이를 지우지는 말게."
+      }
+    ],
+    "choices": [
+      {
+        "id": "0",
+        "label": "실제 견적과 가용량을 묻는다",
+        "reply": [
+          {
+            "speaker": "jang_sebok",
+            "text": ""
+          }
+        ],
+        "action": "g3",
+        "target": "rain:terms"
+      },
+      {
+        "id": "1",
+        "label": "상인의 물량을 계약한다",
+        "reply": [
+          {
+            "speaker": "jang_sebok",
+            "text": ""
+          }
+        ],
+        "action": "g3",
+        "target": "rain:buy"
+      },
+      {
+        "id": "2",
+        "label": "현재는 계약하지 않겠다고 한다",
+        "reply": [
+          {
+            "speaker": "jang_sebok",
+            "text": "값을 들으셨다고 동의하신 것은 아니지요."
+          }
+        ]
+      }
+    ]
+  }
+]

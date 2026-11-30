@@ -1,0 +1,1275 @@
+{
+  "version": 1,
+  "sourceDigest": "82f0e49097aaeac6186536032dfaa88672fc41cc5947f400d7eef667f173b933",
+  "originalScenes": 140,
+  "scenes": 33,
+  "choices": 86,
+  "counts": {
+    "ADAPTED_SCENE": 33,
+    "DEFERRED": 93,
+    "EXISTING_ADAPTER": 2,
+    "ADAPTED_DOMAIN": 12
+  },
+  "rows": [
+    {
+      "id": "MS01",
+      "title": "산문의 동무",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS01",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 4선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS02",
+      "title": "첫 번째 승부",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS02",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 4선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS03",
+      "title": "약방의 낯선 환자",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS03",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS04",
+      "title": "두 검객의 저녁",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS05",
+      "title": "비가 그친 날",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS05",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS06",
+      "title": "은혜의 조건",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:MS06",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS07",
+      "title": "길 위에서 지키는 것",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "MS08",
+      "title": "두 개의 수결",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS04",
+      "title": "약 이야기가 아닌 것",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:TS04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS06",
+      "title": "젖은 소매",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:TS06",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS09",
+      "title": "약첩 두 장",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:TS09",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 4선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS11",
+      "title": "다치지 않아도",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:TS11",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS01",
+      "title": "산길의 수리공",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:BS01",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS05",
+      "title": "혼자서도 괜찮아",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:BS05",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS09",
+      "title": "두 개의 공구함",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS11",
+      "title": "익숙한 발소리",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:BS11",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM01",
+      "title": "객잔의 저녁",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:HM01",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM05",
+      "title": "손에 남은 작은 물건",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM09",
+      "title": "두 그릇의 저녁",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:HM09",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 4선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM11",
+      "title": "내일도 오는 사람",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:HM11",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "QM04",
+      "title": "제자의 반론",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:QM04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JM05",
+      "title": "틀린 검보의 여백",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JM07",
+      "title": "다시 한번",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:JM07",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "YS04",
+      "title": "하루를 비우는 연습",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:YS04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY01",
+      "title": "돌계단의 흔적",
+      "status": "EXISTING_ADAPTER",
+      "binding": "excursion:bamboo",
+      "reason": "기존 단서·산문보·실제 왕복/연습 한 번. 새 기연 보상 없음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY02",
+      "title": "이름 없는 글",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY03",
+      "title": "나루에서 만난 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "YJ04",
+      "title": "감춰 둔 상처",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:YJ04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "SY07",
+      "title": "약속한 날짜",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DM04",
+      "title": "가문의 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JS03",
+      "title": "다른 거래처",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS05",
+      "title": "당가에서 온 편지",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS08",
+      "title": "자신의 이름으로",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS03",
+      "title": "비를 피하는 곳",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS06",
+      "title": "손에 맞는 물건",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM03",
+      "title": "남겨 둔 한 그릇",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:HM03",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM06",
+      "title": "웃지 않는 얼굴",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "CR05",
+      "title": "서로 다른 약속",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "CR06",
+      "title": "그 사람은 어떤 사람인가",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "CR07",
+      "title": "등불이 켜지는 밤",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW01",
+      "title": "성도에 모이는 사람들",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3:t:notice",
+      "reason": "실제 주최 의사/개최 Fact를 직접 확인. 자동 초대·출전 없음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW02",
+      "title": "검을 내려놓은 밤",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW03",
+      "title": "비무에 앞서",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3:t:enter",
+      "reason": "현재 실제 대진과 출전 조건에서 기존 bout/spar를 시작.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW04",
+      "title": "패배한 사람",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "wuxue.combats:result",
+      "reason": "실제 공방의 패배/항복 기록만 사용. 청무의 원격 위로를 생성하지 않음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW05",
+      "title": "이름이 불린 순간",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "wuxue.combats:winner",
+      "reason": "실제 공방의 승자/공개 결과만 사용. 보상0.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW06",
+      "title": "연무대 밖의 강호",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3:t:watch|withdraw",
+      "reason": "실제 시간 관전·기권. 현재 현장에서 알게 된 기록만 표시.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW07",
+      "title": "마지막 두 사람",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.tournament:final",
+      "reason": "실제 준결승 승자가 확보된 경우에만 결승을 생성. 동률·부재면 취소.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW08",
+      "title": "이름보다 오래 남는 것",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.tournament:result",
+      "reason": "실제 종결 Fact 한 번. 기존 fracture_ring 인스턴스와 결과를 재생성하지 않음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "QM03",
+      "title": "검을 거두는 법",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JM03",
+      "title": "패자의 술잔",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JM06",
+      "title": "화산의 이름",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "YS05",
+      "title": "처음으로 거절한 날",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ML01",
+      "title": "한 합의 깨달음",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ML02",
+      "title": "경지의 문턱",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-001",
+      "title": "검을 쥔 손",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-001B",
+      "title": "당신의 이름을 들었어요",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-008",
+      "title": "비무 전날",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-008B",
+      "title": "잘했어",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-031",
+      "title": "대협의 저녁값",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "GW-ROM-031B",
+      "title": "내가 기다린 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER01",
+      "title": "승부에 남은 의문",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER02",
+      "title": "보았다는 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER03",
+      "title": "비무 밖의 승부",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER04",
+      "title": "돌아오지 않은 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER05",
+      "title": "이름의 값",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER06",
+      "title": "비를 몰고 온 소식",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "QM05",
+      "title": "빈 사범석",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "QM06",
+      "title": "스승의 실수",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "YS06",
+      "title": "산 아래의 선택",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:YS06",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DM03",
+      "title": "은혜의 대가",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DM06",
+      "title": "의약당의 다음 이름",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "FC01",
+      "title": "사문을 떠나는 날",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JS01",
+      "title": "문을 열지 않는 상인",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:JS01",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JS02",
+      "title": "값을 매기는 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JS04",
+      "title": "혼자 남은 저울",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER07",
+      "title": "지워진 이름",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER08",
+      "title": "갚아야 할 빚",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "ER09",
+      "title": "두 번 팔린 약속",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "다자 권한·계약/기여·임용·개별 인물 반응의 추가 구현 필요. 제한 공급 원장과 정본 원고의 전체 계약을 동일시하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HS04",
+      "title": "고칠 수 없는 병",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HS05",
+      "title": "등잔을 끄는 시각",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:HS05",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "YJ05",
+      "title": "돌아갈 곳",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:YJ05",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS04",
+      "title": "망치가 멈춘 저녁",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:BS04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 3선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM07",
+      "title": "뒤늦게 알게 된 일",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS07",
+      "title": "돌아오지 않은 환자",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "TS12",
+      "title": "같은 마음은 아니어서",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:TS12",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS07",
+      "title": "각자의 길",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:BS07",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "BS08",
+      "title": "돌아오는 발소리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "HM08",
+      "title": "빈자리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "구체 절도·피해·모욕·상충 증언·손실/독립 적대의 실제 원인 Fact와 배역 미확보. 원고를 위해 과거를 소급 생성하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "CR08",
+      "title": "세 사람의 찻잔",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "심상인·복수 관심 공개/복수 연애 정책 REVIEW. 현행 배타 관계·지식 경계 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "CR09",
+      "title": "다시 만난 사람",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:CR09",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY04",
+      "title": "낚싯대를 든 노인",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY05",
+      "title": "대나무 벽의 검흔",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY06",
+      "title": "주인 없는 목검",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY07",
+      "title": "반쪽짜리 지도",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY08",
+      "title": "세 번의 만남",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "KY09",
+      "title": "기연을 놓친 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD01",
+      "title": "흐트러진 호흡",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD02",
+      "title": "발끝과 검끝",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:WD02",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD03",
+      "title": "물 아래로 가라앉는 숨",
+      "status": "EXISTING_ADAPTER",
+      "binding": "excursion:pool_cave",
+      "reason": "기존 나루 단서/기초토납·동굴 이해 한 번. 비급 없음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD04",
+      "title": "독과 약 사이",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:WD04",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD05",
+      "title": "장터의 무명 비급",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "WD06",
+      "title": "이름을 붙이는 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH01",
+      "title": "대숲에서 난 피리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH02",
+      "title": "절세비급이 있다는 동굴",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "현재 유사 행동은 있으나 이 고유 장면의 조건/화자/원고·실제 효과 연결을 완성하지 않음. 원본 DRAFT 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH03",
+      "title": "받는 사람이 없는 편지",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH04",
+      "title": "강 위의 빈 배",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH05",
+      "title": "대협의 이름을 빌린 자",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 흔적·물건·발생원/소유자·기록의 실제 entity 미등록. 기존 탐험 보상과 중복 금지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "JH06",
+      "title": "등불을 기다리는 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "해당 고유 서신·환자 재방문/약속 지연의 실제 발생·수신·공개 의사 조건 미확보. 기존 배송/지식 모델은 보존.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL01",
+      "title": "국수 한 그릇의 승부",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL02",
+      "title": "약재가 아닌 꽃",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL03",
+      "title": "서툰 나무 조각",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL04",
+      "title": "홍매의 새로운 요리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL05",
+      "title": "검객의 바늘질",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "DL06",
+      "title": "강호의 마지막 풍경",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "개별 행사/식사·물건·결과 인지/상호 의사에 맞는 추가 원고 및 실제 조건 모델 필요. 일반 교류로 완료 집계하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-M01",
+      "title": "다시 열린 길",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.rain:outcome:E01",
+      "reason": "기한 내 완전·독립 배정 및 실제 후속 의사 합의.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-M02",
+      "title": "도움의 조건",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.rain:outcome:E02",
+      "reason": "기한 내 완전 배정, 사용 기록 조건이 남은 경우.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-M03",
+      "title": "그날의 몫",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.rain:outcome:E03",
+      "reason": "기한 내 적격 배정이 수요보다 적은 실제 기록.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-M04",
+      "title": "닫힌 창고",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.rain:outcome:E04",
+      "reason": "검증된 수요의 기한 내 배정0. 미확정 수요는 이 결과로 단정하지 않음.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-M05",
+      "title": "다시 준비하는 사람들",
+      "status": "ADAPTED_DOMAIN",
+      "binding": "g3.rain:outcome:E05",
+      "reason": "완전·독립 배정, 유효 후속 의사 합의가 없는 실제 기록.",
+      "test": "G3-E01/E02/F01/F02/F03/F04 또는 기존 G1-E01의 공통 처리; 개별 각색 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-TS01",
+      "title": "내일의 약첩",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-TS02",
+      "title": "다음 환자의 이름",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:END-TS02",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-TS03",
+      "title": "보내지 않은 약첩",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-BS01",
+      "title": "나란히 놓인 자리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-BS02",
+      "title": "믿을 만한 동료",
+      "status": "ADAPTED_SCENE",
+      "binding": "g3:open:END-BS02",
+      "reason": "실제 배역/장소/상태의 다인물 대화와 2선택을 연결. 원문의 미지원 소품·미확인 과거는 각색하며 원래 모든 선택을 구현한 뜻은 아님.",
+      "test": "공통 G3-B01/B02/D01/H01; 개별 정상 원고 전수 NOT RUN",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-BS03",
+      "title": "각자의 발걸음",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "동행/구체 작업장·제작물·공구함/동시 배역 모델 미확보. 현재 교류가 원고의 물건·운송 행위를 대신하지 않음.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-HM01",
+      "title": "오늘도 두 그릇",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-HM02",
+      "title": "자주 오는 손님",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-HM03",
+      "title": "비어 있는 맞은편",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-QM",
+      "title": "스승이 남긴 것",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-JM",
+      "title": "다음 승부",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-SY",
+      "title": "자신의 이름으로 적는 장부",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-HS",
+      "title": "약방의 등잔",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-YJ",
+      "title": "돌아갈 곳이 생기다",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-YS",
+      "title": "자기 몫의 하루",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-DM",
+      "title": "물러난 자리",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-JS",
+      "title": "저울 위의 내일",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-F01",
+      "title": "다시는 돌아오지 않을 사람",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-F02",
+      "title": "끝내 이루지 못한 뜻",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-F03",
+      "title": "이름 없는 강호인",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    },
+    {
+      "id": "END-F04",
+      "title": "한 사람의 생애",
+      "status": "DEFERRED",
+      "binding": null,
+      "reason": "고유 후일담의 관계·직업·물건·정착/사별·일정 조건과 추가 원고 필요. 현재 장 결과/생애 기록을 별도 유지.",
+      "test": "NOT RUN — 미활성",
+      "authoringStatus": "DRAFT"
+    }
+  ]
+}

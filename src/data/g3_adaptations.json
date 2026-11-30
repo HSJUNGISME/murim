@@ -1,0 +1,16 @@
+[
+ {"id":"GW01","binding":"g3:t:notice","reason":"실제 주최 의사/개최 Fact를 직접 확인. 자동 초대·출전 없음."},
+ {"id":"GW03","binding":"g3:t:enter","reason":"현재 실제 대진과 출전 조건에서 기존 bout/spar를 시작."},
+ {"id":"GW04","binding":"wuxue.combats:result","reason":"실제 공방의 패배/항복 기록만 사용. 청무의 원격 위로를 생성하지 않음."},
+ {"id":"GW05","binding":"wuxue.combats:winner","reason":"실제 공방의 승자/공개 결과만 사용. 보상0."},
+ {"id":"GW06","binding":"g3:t:watch|withdraw","reason":"실제 시간 관전·기권. 현재 현장에서 알게 된 기록만 표시."},
+ {"id":"GW07","binding":"g3.tournament:final","reason":"실제 준결승 승자가 확보된 경우에만 결승을 생성. 동률·부재면 취소."},
+ {"id":"GW08","binding":"g3.tournament:result","reason":"실제 종결 Fact 한 번. 기존 fracture_ring 인스턴스와 결과를 재생성하지 않음."},
+ {"id":"END-M01","binding":"g3.rain:outcome:E01","reason":"기한 내 완전·독립 배정 및 실제 후속 의사 합의."},
+ {"id":"END-M02","binding":"g3.rain:outcome:E02","reason":"기한 내 완전 배정, 사용 기록 조건이 남은 경우."},
+ {"id":"END-M03","binding":"g3.rain:outcome:E03","reason":"기한 내 적격 배정이 수요보다 적은 실제 기록."},
+ {"id":"END-M04","binding":"g3.rain:outcome:E04","reason":"검증된 수요의 기한 내 배정0. 미확정 수요는 이 결과로 단정하지 않음."},
+ {"id":"END-M05","binding":"g3.rain:outcome:E05","reason":"완전·독립 배정, 유효 후속 의사 합의가 없는 실제 기록."},
+ {"id":"KY01","binding":"excursion:bamboo","reason":"기존 단서·산문보·실제 왕복/연습 한 번. 새 기연 보상 없음."},
+ {"id":"WD03","binding":"excursion:pool_cave","reason":"기존 나루 단서/기초토납·동굴 이해 한 번. 비급 없음."}
+]
