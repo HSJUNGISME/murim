@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "verification": "PASS",
-  "count": 173,
+  "count": 174,
   "counts": {
     "EVENT": 124,
-    "MAP": 14,
+    "MAP": 15,
     "PORTRAIT": 35
   },
-  "bytes": 90193768,
+  "bytes": 90419952,
   "exactDuplicateGroups": [],
   "unregistered": [],
   "rows": [
@@ -1221,11 +1221,18 @@
       "bytes": 474624,
       "width": 1122,
       "height": 1402
+    },
+    {
+      "id": "m015",
+      "sha256": "c9df7515cef51235534c657a2a09a590a15ac721ce9333e93d43935fa2268b14",
+      "bytes": 226184,
+      "width": 1280,
+      "height": 720
     }
   ],
   "csvRows": 173,
-  "runtimeBindings": 25,
-  "runtimeImages": 18,
+  "runtimeBindings": 26,
+  "runtimeImages": 19,
   "plannedImages": 155,
   "sourcePngReverification": "NOT RUN: original PNGs not provided"
 }

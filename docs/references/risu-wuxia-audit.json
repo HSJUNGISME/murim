@@ -1,0 +1,60 @@
+{
+  "reviewDate": "2026-11-30",
+  "method": "Read-only structure/JSON inventory, bounded RPack byte decoding, SHA-256, ZIP CRC/reference checks; no source scripts executed",
+  "rightsBasis": "User confirmed direct use and Public GitHub redistribution rights for both attachments on 2026-11-30",
+  "risum": {
+    "bytes": 1116397571,
+    "sha256": "3f43495016152f39eba1aa85376938e2a2277176b7048aa7df09c68ff0ca9c58",
+    "assets": 14196,
+    "assetBytes": 1115221299,
+    "uniqueKeys": 14196,
+    "duplicateGroups": 0,
+    "duplicateExtras": 0,
+    "formats": {
+      "png": 48,
+      "webp": 4519,
+      "avif": 9629
+    },
+    "lorebook": 0,
+    "regex": 0,
+    "triggers": 0
+  },
+  "charx": {
+    "bytes": 51055843,
+    "sha256": "15991736ec7bb9958cbc25767ab51b2f69d5ec17763b983073fb33ce12a2bc66",
+    "zipEntries": 990,
+    "zipExpandedBytes": 50574210,
+    "unsafePaths": 0,
+    "assetReferences": 494,
+    "lorebook": 150,
+    "nonemptyLorebook": 134,
+    "loreChars": 495938,
+    "alternateGreetings": 22,
+    "embeddedTriggers": 23,
+    "embeddedRegex": 20,
+    "embeddedLoreIdentical": true,
+    "assetBytes": 49030554,
+    "formats": {
+      "png": 14,
+      "webp": 480
+    },
+    "missingAssetReferences": 0,
+    "duplicateGroups": 0,
+    "duplicateExtras": 0
+  },
+  "runtimeSelection": {
+    "originalAssetKey": "PL_pharmacy",
+    "runtimeAssetId": "m015",
+    "bytes": 226184,
+    "width": 1280,
+    "height": 720,
+    "processing": "RPack decoding and unchanged WebP copy",
+    "visualReview": "Selected background visually inspected; full14,196-image visual review NOT RUN"
+  },
+  "limits": [
+    "Full source manuscript line-by-line canon audit NOT RUN",
+    "Full image decoding/content/age/consent/style audit NOT RUN",
+    "Cross-package image deduplication NOT RUN",
+    "Source character designs/world canon/scripts not imported"
+  ]
+}

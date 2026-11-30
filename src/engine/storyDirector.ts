@@ -43,6 +43,15 @@ export function storyError(s:State){const d=s.story;if(!d)return '';if(d.owner!=
 }
 function route(s:State){return chapterContent.routes.find(r=>r.id===s.story?.choices.find(c=>c.beat==='prologue')?.choice)}
 function knownFacts(s:State,from:number){const known=new Map(personal(s).claims.map(c=>[c.factId,c]));return s.facts.filter(f=>f.at>=from&&known.has(f.id)).map(f=>({...f,text:known.get(f.id)!.text}))}
+/** Physical texture comes from the controlled person's public condition, never from invented wounds. */
+export function storyBody(s:State){const p=controlled(s);if(!p.alive||p.hp<=0)return '';
+ const lines:string[]=[];
+ if(p.hp<30)lines.push('몸을 가누는 데도 힘이 든다. 다음 일을 고르기 전에 지금의 몸 상태를 살필 필요가 있다.');
+ else if(p.hp<70)lines.push('몸이 평소처럼 따라주지 않는다. 마음먹은 일과 지금 감당할 수 있는 품을 견주어 본다.');
+ if((p.profile?.fatigue??0)>=60)lines.push('피로가 쌓여 숨을 고르게 하는 데 시간이 든다.');
+ if(Object.keys(p.martial).length&&p.maxQi>0&&p.qi===0)lines.push('운기에 보탤 내공이 남지 않았다. 익힌 동작의 이름만으로 그 빈자리를 채울 수는 없다.');
+ return lines.join(' ');
+}
 export function storySummary(s:State,from=s.story?.enteredAt??s.now){
  const fs=knownFacts(s,from),p=controlled(s),own=fs.filter(f=>f.actorIds?.includes(p.id)),selected=own.filter(f=>!f.kind.startsWith('story_')&&!['work','rest','wait','train','dialogue','character_background','character_discovery'].includes(f.kind));
  const growth=Object.keys(p.martial).length?'지금 실제로 익힌 무학 '+Object.keys(p.martial).length+'종. 남의 재능이나 앞날을 물려받은 것은 아니다.':'아직 익힌 무학은 없다. 생업과 인연도 이번 삶의 경험이다.';
@@ -102,7 +111,7 @@ export function selectStoryDirector(s:State){const d=s.story,p=controlled(s);if(
  const result=d.conclusion&&personal(s).claims.find(c=>c.factId===d.conclusion)?.text;
  return {mode,phase:d.phase,chapter:chapter.title,title:d.phase==='prologue'?opening.title:d.phase==='conclusion'||d.phase==='aftermath'?'이번 장에 남은 것':first?'내가 맡을 몫':turn.title,
   text:!p.alive?'이번 생애의 기록은 강호열전에 남는다.':result|| (d.phase==='prologue'?opening.text:first?r?.text??opening.text:turn.text+storyContext(s)),
-  participants,options,common:common.filter(q=>!q.reason),opportunities,remaining,until,window:d.window+1,summary,
+  participants,options,common:common.filter(q=>!q.reason),opportunities,remaining,until,window:d.window+1,summary,body:storyBody(s),
   childhood:d.phase==='prologue'&&p.age<13,closed:d.phase==='aftermath',nextChapter:false};
 }
 

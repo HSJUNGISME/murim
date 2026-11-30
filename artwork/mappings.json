@@ -2347,6 +2347,29 @@
         "현재 미활성 W&L 인물의 실제 활성화/출현 조건 필요"
       ],
       "bindings": []
+    },
+    {
+      "assetId": "m015",
+      "usage": "CANDIDATE",
+      "anchor": "g1_blank_prescription / 낮의 약방 현장",
+      "plan": "현재 한석·당소연과 처방전의 빈칸을 살피는 활성 현장에만 약방 실내를 표시. 성도 전체·밤·먼 곳의 서신 배경으로 쓰지 않음.",
+      "requires": [
+        "실제 활성 사건/생존·동일 장소 배역/플레이어가 인지한 현장/낮6~18시"
+      ],
+      "bindings": [
+        {
+          "type": "scene",
+          "eventId": "g1_blank_prescription",
+          "locationId": "chengdu",
+          "sceneId": "active",
+          "conditions": {
+            "hours": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
     }
   ]
 }

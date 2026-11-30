@@ -9,8 +9,9 @@ import catalog from '../artwork/Asset_Registry.json';
 import {createGame,dispatch} from '../src/engine/game';
 import {assets,characterArtwork,locationArtwork,sceneArtwork,assetManifestSchema} from '../src/engine/assets';
 it('ART11-01 전체173개 배포 바이트/크기/해상도와 CSV/ID/해시 중복 대조',()=>{
- const data={...catalog,assets:catalog.assets.map(a=>({...a,inbox_relative_path:`art/${a.asset_type==='EVENT'?'scenes':a.asset_type==='MAP'?'locations':'characters'}/${a.asset_id}/${a.output_sha256}.webp`,new_filename:a.output_sha256+'.webp'}))};
- const result=validateRegistry(data,'public');expect(()=>validateRegistry({...data,counts:{EVENT:1}},'public')).toThrow(/count/);expect(result.count).toBe(173);expect(result.bytes).toBe(90193768);expect(result.exactDuplicateGroups).toEqual([]);expect(verifyCsv(catalog,readFileSync('docs/artwork/source-v1.1/Asset_Registry.csv','utf8'))).toBe(173);
+ const original={...catalog,counts:{EVENT:124,MAP:14,PORTRAIT:35},assets:catalog.assets.slice(0,173)};
+ const data={...original,assets:original.assets.map(a=>({...a,inbox_relative_path:`art/${a.asset_type==='EVENT'?'scenes':a.asset_type==='MAP'?'locations':'characters'}/${a.asset_id}/${a.output_sha256}.webp`,new_filename:a.output_sha256+'.webp'}))};
+ const result=validateRegistry(data,'public');expect(()=>validateRegistry({...data,counts:{EVENT:1}},'public')).toThrow(/count/);expect(result.count).toBe(173);expect(result.bytes).toBe(90193768);expect(result.exactDuplicateGroups).toEqual([]);expect(verifyCsv(original,readFileSync('docs/artwork/source-v1.1/Asset_Registry.csv','utf8'))).toBe(173);
 });
 it('ART11-02 증분 합병은 기존 ID/검수 이력 보존·동일 재등록0·변조/경로 탈출 거절',()=>{
  const original={assets:[catalog.assets[0]]},added={assets:[catalog.assets[1]]};const merged=mergeRegistry(original,added);expect(merged.assets).toEqual(catalog.assets.slice(0,2));expect(mergeRegistry(merged,added)).toEqual(merged);expect(original.assets).toHaveLength(1);

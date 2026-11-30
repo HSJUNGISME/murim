@@ -1,6 +1,6 @@
 # Artwork v1.1 개별 활용 매핑
 
-자동 생성: artwork/Asset_Registry.json(원본 메타데이터) + artwork/mappings.json(연결/제안). 수정은 원천 파일에서 수행한다. 모든173개는 활용 후보이며 표시 바인딩과 세계 설정의 확정은 별개다. 원본 WebP는 변경하지 않았다.
+자동 생성: artwork/Asset_Registry.json(원본 메타데이터) + artwork/mappings.json(연결/제안). 수정은 원천 파일에서 수행한다. 전체등록 이미지는 활용 후보이며 표시 바인딩과 세계 설정의 확정은 별개다. 원본 WebP는 변경하지 않았다.
 
 | ID / 원본 분류 | 경로 / 설명 | 실제 연결 또는 후속 후보 | 필요한 조건 / 남은 작업 |
 |---|---|---|---|
@@ -177,3 +177,4 @@
 | p033 / PORTRAIT | portrait/hyeon_jin/portrait_hyeon_jin_misty_temple_standing.webp<br>안개 낀 문파 뜰에 서 있는 백발 노인 | PLANNED<br>NPC-069<br>안개 낀 문파 뜰에 서 있는 백발 노인 — 현진 | 원본 Registry의 인물 후보를 보존; 최종 외형 확정/CANON 승격 아님<br>ART DIRECTION 최종 identity lock 대조는 후속<br>현재 미활성 W&L 인물의 실제 활성화/출현 조건 필요 |
 | p034 / PORTRAIT | portrait/hye_won/portrait_hye_won_temple_steps_seated.webp<br>사찰 계단에서 승복을 입고 앉은 삭발 인물 | PLANNED<br>NPC-045<br>사찰 계단에서 승복을 입고 앉은 삭발 인물 — 혜원 | 원본 Registry의 인물 후보를 보존; 최종 외형 확정/CANON 승격 아님<br>ART DIRECTION 최종 identity lock 대조는 후속<br>현재 미활성 W&L 인물의 실제 활성화/출현 조건 필요 |
 | p035 / PORTRAIT | portrait/hwangbo_cheonhwa/portrait_hwangbo_cheonhwa_temple_courtyard_standing.webp<br>문파형 뜰에서 검은 겹옷을 입고 서 있는 여성 | PLANNED<br>NPC-016<br>문파형 뜰에서 검은 겹옷을 입고 서 있는 여성 — 황보천화 | 원본 Registry의 인물 후보를 보존; 최종 외형 확정/CANON 승격 아님<br>ART DIRECTION 최종 identity lock 대조는 후속<br>현재 미활성 W&L 인물의 실제 활성화/출현 조건 필요 |
+| m015 / MAP | map/risu_PL_pharmacy.webp<br>약초와 약장이 놓인 낮의 약방 내부. 인물이 없는 회화풍 배경. | IMPLEMENTED · scene:chengdu:g1_blank_prescription<br>g1_blank_prescription / 낮의 약방 현장<br>현재 한석·당소연과 처방전의 빈칸을 살피는 활성 현장에만 약방 실내를 표시. 성도 전체·밤·먼 곳의 서신 배경으로 쓰지 않음. | 실제 활성 사건/생존·동일 장소 배역/플레이어가 인지한 현장/낮6~18시 |

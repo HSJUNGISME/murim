@@ -9,6 +9,7 @@ import {recordWorldFact,informPlayer} from '../src/engine/effects';
 import {advance} from '../src/engine/time';
 import {assets,sceneArtwork} from '../src/engine/assets';
 import historical from './fixtures/g1-historical-world.json';
+import originalRights from '../artwork/rights.json';
 const fresh=(scenario:'commoner'|'aspirant'|'birth'='commoner')=>createConfiguredGame('g1-normal',scenario,'나의길',scenario==='birth'?0:18,5,'female',{background:'ordinary',special:'none'});
 function act(s:State,action:string,target?:string,amount?:number){const r=dispatch(s,{id:'g1-'+s.revision,expectedRevision:s.revision,action,target,amount});expect(r.ok,r.ok?'':r.error).toBe(true);if(!r.ok)throw Error(r.error);return r.state}
 function topic(s:State,person:string,id:string){s=act(s,'talk',person);return act(s,'dialogue','topic:'+id)}
@@ -57,7 +58,7 @@ it('G1-F04 여러 날 생업은 하루 경계에서 중요한 상황 중단·저
  let s=fresh();s=act(s,'work',undefined,7);expect(s.activity?.action).toBe('work');expect(s.now).toBeLessThan(7*DAY);s=migrateState(JSON.parse(JSON.stringify(s)));for(let i=0;i<10&&s.activity;i++)s=act(s,'resume');expect(s.activity).toBeNull();expect(s.now).toBe(7*DAY);expect(s.facts.filter(f=>f.kind==='work'&&f.actorIds?.includes('player'))).toHaveLength(7);const before=structuredClone(s);expect(dispatch(s,{id:'duplicate',expectedRevision:s.revision,action:'resume'}).ok).toBe(false);expect(s).toEqual(before);expect(s.newsSummary.join(' ')).toContain('경과');
 });
 it('G1-G01 실제 방문 후에만 환경 이미지·낮/밤/미등록 fallback·173원본 보존',()=>{
- let s=route(fresh(),'seo_yeon','g1_seo_route');const before=structuredClone(s);expect(sceneArtwork(s,'not-known')).toBeNull();expect(s).toEqual(before);s=act(s,'excursion','riverside');const f=s.facts.find(f=>f.kind==='visit_riverside')!;expect(sceneArtwork(s,f.id)?.id).toBe('m001_0');expect(assets.filter(a=>a.eventId?.startsWith('visit_'))).toHaveLength(3);expect(new Set(assets.map(a=>a.path)).size).toBe(18);
+ let s=route(fresh(),'seo_yeon','g1_seo_route');const before=structuredClone(s);expect(sceneArtwork(s,'not-known')).toBeNull();expect(s).toEqual(before);s=act(s,'excursion','riverside');const f=s.facts.find(f=>f.kind==='visit_riverside')!;expect(sceneArtwork(s,f.id)?.id).toBe('m001_0');expect(assets.filter(a=>a.eventId?.startsWith('visit_'))).toHaveLength(3);expect(new Set(assets.filter(a=>originalRights.assetIds.includes(a.id.split('_')[0])).map(a=>a.path)).size).toBe(18);
 });
 it('G1-H01 동일 시드/행동 재현·장면/과제 저장·다른 목적·실패/이탈 이후에도 진행',()=>{
  let a=topic(fresh(),'han_seok','g1_han_blank'),b=topic(fresh(),'han_seok','g1_han_blank');expect(a).toEqual(b);a=act(a,'dialogue','end');b=act(b,'dialogue','end');a=step(a,'intent_understand');a=step(a,'listen');b=step(b,'intent_understand');b=step(b,'listen');expect(migrateState(a)).toEqual(a);a=step(a,'try');b=step(b,'try');expect(a).toEqual(b);if(a.eventSystem.encounters.episodes.at(-1)!.status==='active')a=step(a,'leave');a=act(a,'work');expect(a.player.alive).toBe(true);expect(StateSchema.safeParse(a).success).toBe(true);

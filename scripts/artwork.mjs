@@ -52,11 +52,16 @@ export function materialize(registry,root,publicRoot){
 }
 function parseCsv(text){const rows=[];let row=[],cell='',quote=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++}else quote=!quote}else if(!quote&&(c===','||c==='\n')){row.push(cell.replace(/\r$/,''));cell='';if(c==='\n'){rows.push(row);row=[]}}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}if(quote)throw Error('Invalid CSV quoting');const head=rows.shift();head[0]=head[0].replace(/^\uFEFF/,'');return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]??''])))}
 export function verifyCsv(registry,text){const rows=parseCsv(text);if(rows.length!==registry.assets.length)throw Error('CSV count mismatch');for(const a of registry.assets){const row=rows.find(r=>r.asset_id===a.asset_id);if(!row)throw Error('CSV missing asset');for(const [k,v] of Object.entries(a)){const wanted=Array.isArray(v)?JSON.stringify(v):v===null?'':typeof v==='boolean'?v?'True':'False':String(v);if(Array.isArray(v)?JSON.stringify(JSON.parse(row[k]))!==JSON.stringify(v):row[k]!==wanted)throw Error('CSV mismatch: '+a.asset_id+' '+k)}}return rows.length}
+export function assetRights(rights,id){
+ const sources=[rights,...(rights.additionalSources??[])].filter(s=>s.assetIds?.includes(id));
+ if(sources.length!==1)throw Error('Missing or ambiguous redistribution attestation: '+id);
+ return sources[0];
+}
 export function manifest(registry,mappings,rights){
  const ids=new Set(registry.assets.map(a=>a.asset_id));if(mappings.assets.length!==ids.size||new Set(mappings.assets.map(a=>a.assetId)).size!==ids.size||mappings.assets.some(a=>!ids.has(a.assetId)))throw Error('Every asset needs exactly one mapping');
  const result=[];for(const m of mappings.assets){const a=registry.assets.find(a=>a.asset_id===m.assetId);for(const [i,b] of (m.bindings??[]).entries()){
-  if(!rights.assetIds.includes(a.asset_id))throw Error('Missing redistribution attestation: '+a.asset_id);
-  result.push({id:a.asset_id+'_'+i,...b,path:publicPath(a),alt:a.description_ko,version:registry.schema_version,status:'REVIEW',usage:'enabled',source:'사용자 제공 Artwork Management v1.1',creator:'미제공',license:'사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용',rightsRecord:'ASSET_REGISTRY.md#artwork-v11'});
+  const permission=assetRights(rights,a.asset_id),legacy=permission===rights;
+  result.push({id:a.asset_id+'_'+i,...b,path:publicPath(a),alt:a.description_ko,version:registry.schema_version,status:'REVIEW',usage:'enabled',source:legacy?'사용자 제공 Artwork Management v1.1':permission.source,creator:permission.creator,license:legacy?'사용자 확인: 웹게임 사용·Public GitHub 파일 재배포 허용':permission.license,rightsRecord:legacy?'ASSET_REGISTRY.md#artwork-v11':permission.rightsRecord});
  }}return result;
 }
 function main(){const mode=process.argv[2]??'verify',root=resolve('asset-inbox'),catalogPath='artwork/Asset_Registry.json',current=json(catalogPath),mappings=json('artwork/mappings.json'),rights=json('artwork/rights.json');
@@ -73,7 +78,7 @@ function main(){const mode=process.argv[2]??'verify',root=resolve('asset-inbox')
  }
  const hasInbox=existsSync(root)&&!process.argv.includes('--public'),audit=hasInbox?validateRegistry(current,root):validateRegistry({...current,assets:current.assets.map(a=>({...a,inbox_relative_path:publicPath(a).slice(1),new_filename:basename(publicPath(a))}))},resolve('public'));
  const source=json('artwork/Asset_Registry.json');const csvRows=verifyCsv({assets:source.assets.slice(0,173)},readFileSync('docs/artwork/source-v1.1/Asset_Registry.csv','utf8'));
- if(current.assets.some(a=>!rights.assetIds.includes(a.asset_id)))throw Error('Missing rights record for distribution');
+ for(const a of current.assets)assetRights(rights,a.asset_id);
  const generated=manifest(current,mappings,rights);
  if(mode==='sync'){if(audit.unregistered.length)throw Error('Unregistered WebP files; run assets:discover');if(!hasInbox)throw Error('Sync requires inbox');materialize(current,root,resolve('public'));save('src/data/assets.json',generated)}
  else if(mode!=='verify')throw Error('Unknown asset command');
@@ -83,7 +88,7 @@ function main(){const mode=process.argv[2]??'verify',root=resolve('asset-inbox')
  const report={schemaVersion:1,verification:'PASS',...audit,csvRows,runtimeBindings:generated.length,runtimeImages:new Set(generated.map(a=>a.path)).size,plannedImages:current.assets.filter(a=>!generated.some(b=>b.id.startsWith(a.asset_id+'_'))).length,sourcePngReverification:'NOT RUN: original PNGs not provided',unregistered:audit.unregistered};
  if(audit.unregistered.length)throw Error('Unregistered WebP files; run assets:discover');save('docs/artwork/verification.json',report);
  const escape=s=>String(s??'').replaceAll('|','／').replaceAll('\n',' ');
- const lines=['# Artwork v1.1 개별 활용 매핑','', '자동 생성: artwork/Asset_Registry.json(원본 메타데이터) + artwork/mappings.json(연결/제안). 수정은 원천 파일에서 수행한다. 모든173개는 활용 후보이며 표시 바인딩과 세계 설정의 확정은 별개다. 원본 WebP는 변경하지 않았다.','', '| ID / 원본 분류 | 경로 / 설명 | 실제 연결 또는 후속 후보 | 필요한 조건 / 남은 작업 |','|---|---|---|---|'];
+ const lines=['# Artwork v1.1 개별 활용 매핑','', '자동 생성: artwork/Asset_Registry.json(원본 메타데이터) + artwork/mappings.json(연결/제안). 수정은 원천 파일에서 수행한다. 전체등록 이미지는 활용 후보이며 표시 바인딩과 세계 설정의 확정은 별개다. 원본 WebP는 변경하지 않았다.','', '| ID / 원본 분류 | 경로 / 설명 | 실제 연결 또는 후속 후보 | 필요한 조건 / 남은 작업 |','|---|---|---|---|'];
  for(const m of mappings.assets){const a=current.assets.find(a=>a.asset_id===m.assetId);lines.push(`| ${a.asset_id} / ${a.asset_type} | ${escape(a.inbox_relative_path)}<br>${escape(a.description_ko)} | ${m.bindings.length?'IMPLEMENTED · '+m.bindings.map(b=>escape([b.type,b.characterId,b.locationId,b.eventId,b.campaignNode].filter(Boolean).join(':'))).join('<br>'):'PLANNED'}<br>${escape(m.anchor)}<br>${escape(m.plan)} | ${m.requires.map(escape).join('<br>')||'현재 생존·인지·위치·사건 조건 재검사'} |`)}
  writeFileSync('docs/artwork/MAPPING_REPORT.md',lines.join('\n')+'\n');console.log(JSON.stringify({...report,rows:undefined}));
 }

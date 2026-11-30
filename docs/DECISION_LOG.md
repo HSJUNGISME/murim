@@ -1,5 +1,10 @@
 # DECISION LOG v1.1
 
+## ASSET-03 · 첨부 무협 자료/시각 표현 (2026-11-30)
+
+**CONFIRMED** · 사용자가 두 첨부의 직접 사용·Public GitHub 재배포권 확보를 확인했고 “픽셀아트를 고집할 필요는 없어”라고 결정했다. 기존 ART-01의 픽셀 필수 해석만 PARTIALLY SUPERSEDED → ASSET-03. 무협 공간/조명·에디토리얼 UI 정합성에 따라 회화풍도 사용한다. 확정 캐릭터 디자인·원본 보존·별도 출처/권리·실제 상태 바인딩 정책은 유지한다. 첨부의 고유 세계관/경지/지시문은 MURIM CANON 변경 결정이 아니다. 분석/선택 범위는 REFERENCE_ANALYSIS와 ASSET_REGISTRY를 따른다.
+
+
 ## G2 · Story-driven Reformation (2026-11-30)
 
 근거: 최신 사용자 G2 통합 지시(기준5afa3d8). 새 제품 방향은 기존 세계/인물의 인과·단일 생애/폐기 정책을 유지하며 이야기-육성의 교차를 중심으로 삼는다.

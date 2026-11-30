@@ -1,3 +1,4 @@
+import {characterVoices,type GreetingSituation} from './characterVoices';
 import {allEncounters} from './encounterContent';
 import {encounterOffer,performEncounter} from './encounters';
 import {knows} from './bonds';
@@ -60,16 +61,18 @@ function remember(s:State,speaker:string,topic:string,choice:string,text:string,
  learnFact(s,speaker,f.id,text);learnFact(s,s.playerCharacterId,f.id,text);informPlayer(s,f.id,text);
  s.dialogue.receipts.push({actor:s.playerCharacterId,speaker,topic,choice,at:s.now,factId:f.id});return f;
 }
+/** Read-only voice selection: shared help is usable only after both people actually know it. */
+export function greetingLine(s:State,actorId:string,speaker:string,last=s.dialogue.encounters[actorId+'>'+speaker]){
+ const p=person(s,speaker),helped=s.facts.some(f=>['gift','help','care','aid'].includes(f.kind)&&f.actorIds?.includes(actorId)&&f.actorIds.includes(speaker)&&known(s,actorId,f.id)&&known(s,speaker,f.id));
+ const situation:GreetingSituation=getTrust(s,speaker,actorId)<25?'conflict':p.hp<70?'hurt':s.autonomy?.schedules[speaker]?.task?'busy':helped?'helped':last===undefined?'first':s.now-last>=1440?'reunion':'return';
+ const fallback:Record<GreetingSituation,string>={conflict:'“지난 말을 없던 일로 하지는 맙시다. 짧게라면 듣겠어요.”',hurt:'“몸이 따라 주질 않네요. 오늘은 긴 이야기는 어렵겠어요.”',busy:'“하던 일이 있어요. 잠깐이면 괜찮습니다.”',helped:'“그때 도운 일은 기억하고 있어요. 오늘은 무슨 이야기인가요?”',first:'“어떤 일로 말을 거셨나요?”',reunion:'“다시 만났군요. 그동안 어떻게 지냈나요?”',return:'“조금 전 이야기 말고, 더 묻고 싶은 게 있나요?”'};
+ return characterVoices[speaker]?.[situation]??fallback[situation];
+}
 // Both player and autonomous talk use contextual greetings. Only the player owns a UI session.
 export function openDialogue(s:State,actorId:string,speaker:string){
  const p=person(s,speaker),a=person(s,actorId),key=actorId+'>'+speaker;
  const last=s.dialogue.encounters[key],fresh=last===undefined||s.now-last>=1440;
- let text=getTrust(s,speaker,actorId)<25?'“지난 말을 없던 일로 하지는 맙시다. 짧게라면 듣겠어요.”':
-   p.hp<70?'“몸이 따라 주질 않네요. 오늘은 긴 이야기는 어렵겠어요.”':
-   s.autonomy?.schedules[speaker]?.task?'“하던 일이 있어요. 잠깐이면 괜찮습니다.”':
-   last===undefined?'“어떤 일로 말을 거셨나요?”':s.now-last>=1440?'“다시 만났군요. 그동안 어떻게 지냈나요?”':'“조금 전 이야기 말고, 더 묻고 싶은 게 있나요?”';
- if(last===undefined&&getTrust(s,speaker,actorId)>=25&&p.hp>=70&&!s.autonomy?.schedules[speaker]?.task){const voice:Record<string,string>={tang_soyeon:'“약을 구하러 오셨나요, 아니면 제 이야기를 들으러 오셨나요?”',qing_mu:'“무엇을 배우려 산문에 왔느냐. 먼저 네 말부터 들어 보자.”',jin_mugyeol:'“사문의 이름보다 제 검을 보러 오셨다면, 이야기부터 나누지요.”',seo_yeon:'“급한 짐인가요? 아니면 잠깐 내려놓고 할 이야기인가요?”',han_seok:'“잠은 좀 잤나? 약 이름보다 그 말부터 듣고 싶군.”'};text=voice[speaker]??text;}
- if(actorId===s.playerCharacterId&&dialogueMatches(s,speaker,{op:'helped'}))text='“그때 도운 일은 기억하고 있어요. 오늘은 무슨 이야기인가요?”';
+ const text=greetingLine(s,actorId,speaker,last);
  // First contact grants a single point; repeat greetings never farm trust, even after waiting.
  if(last===undefined)changeTrust(s,speaker,1,actorId);
  s.dialogue.encounters[key]=s.now;

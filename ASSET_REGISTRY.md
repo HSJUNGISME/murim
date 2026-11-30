@@ -1,5 +1,24 @@
 # MURIM — ASSET REGISTRY
 
+<a id="risu-wuxia"></a>
+## Risu 무협 첨부 선택 적용 · 2026-11-30
+
+현재 **174 WebP /90,419,952bytes /19연결 이미지·26조건**이다. 기존173개/ID·메타데이터/연결25개를 보존하고, 새 출처의 m015 한 장을 추가했다. 픽셀 표현을 필수로 두지 않는 최신 사용자 결정 ASSET-03을 적용한다.
+
+| 항목 | 실제 기록 |
+|---|---|
+| 출처 | 사용자 제공 ‘무림 속으로 DLC 통팩.risum’의 `PL_pharmacy` |
+| 원본 식별 | 패키지 SHA-256 및 전체 구조 검사는 [분석 기록](docs/references/risu-wuxia-audit.json), 이미지 SHA/해상도/크기는 `artwork/Asset_Registry.json` m015가 정본 |
+| 제작자/라이선스 | 모듈 메타데이터에 제작자/개별 라이선스 미기재. 사용자가 이번 두 자료의 직접 사용·Public GitHub 재배포권 확보를 확인. 특정 외부 라이선스나 최초173개 권리를 추정 확장하지 않음 |
+| 권리/크레딧 | `artwork/rights.json.additionalSources`의 risu-wuxia-20261130, 대상 m015. 카드 제작자 toxinmayo는 카드 메타데이터이며 이 DLC 그림의 제작자로 임의 표기하지 않음. 이 문서·런타임 manifest에 출처/권리 연결 |
+| 원본/가공 | 1280×720,226,184bytes. RPack 바이트 치환 해제 뒤 원본 WebP 무변환 복사. 재압축/크롭/색 변경0, 추가 편집 권한 추정0 |
+| 실제 용도 | 낮6~18시·성도·인지한 활성 `g1_blank_prescription` 현장. 배역 생존/위치/일정 검사를 통과할 때만 약방 내부로 표시. 성도 전경·밤·먼 곳의 서신/종료 장면에 재사용하지 않음 |
+| 관리 | `assets:discover` 제안→별도 입력 Registry→`assets:import`의 불변 스냅샷→mappings→sync/verify. 생성 manifest/보고서 직접 편집0. 출처별 권리의 누락/중복을 거절 |
+| 성능/검수 | 새 배경 약221KiB, 현재 장면에서만 로드. 실제 브라우저 디코딩/비율·PC/모바일·404 fallback 결과는 IMPLEMENTATION_STATUS REF를 참조. 저속망/실기기 종합 성능 NOT RUN |
+
+DLC 전체14,196개와 카드494개 참조를 런타임 등록 수로 세지 않는다. 추가 배경 표본 `PL_forest_bamboo`/`PL_ferry_crossing`은 시각 대조했으나 기존 방문 그림을 덮어쓰지 않고 후속 장면 후보로 남겼다. 원본 패키지/자동화/외부 고유 인물은 저장소에 복사하지 않았다. 상세 충돌/적용은 [분석서](docs/references/RISU_WUXIA_ANALYSIS.md)를 따른다.
+
+
 ## G2 Narrative V4 적용
 
 기존173 WebP 원본·18이미지/25조건·권리/검수 이력을 유지한다. 새 장 화면은 기존 조건으로 선정된 실제 현재 장소/사건 배경과 근거리 생존 인물의 초상을 재사용한다. 현재 장면의 배경은 우선 로딩하고 본문과 선택을 보존하며, 초상/배경의 원본 비율을 바꾸거나 재압축하지 않는다. 새 등록/추가 매핑0이며 이미지 수량을 맞추기 위해 장면이나 인물을 새로 만들지 않는다. 실제 검증은 IMPLEMENTATION_STATUS G2를 따른다.

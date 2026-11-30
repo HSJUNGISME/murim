@@ -12,6 +12,7 @@ export function StoryPanel({v,act,go}:{v:View;act:Act;go:Navigate}){
   <Artwork art={v.artwork??v.images.campaign??v.images.location} variant={v.artwork?'scene':v.images.campaign?'key_visual':'location'} priority/>
   {d.participants.length>0&&d.phase!=='aftermath'&&<div className="story-cast" aria-label="이곳에서 만나는 사람">{d.participants.map(p=><figure key={p.id}><Artwork art={v.people.find(n=>n.id===p.id)?.portrait??null} variant="portrait"/><figcaption>{p.name}</figcaption></figure>)}</div>}
   <div className="story-prose">{d.text.split('\n').map((line,i)=><p key={i}>{line}</p>)}</div>
+  {d.body&&<p className="quiet" aria-label="현재 몸 상태">{d.body}</p>}
   {d.remaining!==null&&<div className="development-time"><strong>남은 육성 기간 · {duration(d.remaining)}</strong><span>다음 판단 · {moment(d.until!)}</span><p>활동에 쓰는 시간과 NPC의 일정은 같은 세계에서 흐릅니다. 기간을 넘는 이동·연구 등은 시작할 수 없습니다.</p></div>}
   {d.childhood&&<section className="childhood-story"><h3>아직 자라는 날들</h3><p>지금의 나이와 실제 가족의 생활을 따라 성장합니다. 지나간 성도의 운송 사건을 다시 만들지 않습니다.</p><Action q={v.growthStage} label="다음 생애 단계까지 성장한다" act={act}/><button onClick={()=>go('인물')}>가족과 실제 배움 살펴보기 ↗</button></section>}
   {d.options.length>0&&<div className="story-decisions">{d.options.map(q=><Action q={q} act={act} key={q.target}/>)}</div>}

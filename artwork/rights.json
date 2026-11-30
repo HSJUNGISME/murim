@@ -181,5 +181,20 @@
     "p033",
     "p034",
     "p035"
+  ],
+  "additionalSources": [
+    {
+      "id": "risu-wuxia-20261130",
+      "confirmedOn": "2026-11-30",
+      "basis": "사용자가 두 첨부 자료의 직접 사용·Public GitHub 공개 재배포권 확보를 확인",
+      "source": "사용자 제공 무림 속으로 DLC 통팩 / PL_pharmacy",
+      "creator": "모듈 메타데이터에 미기재",
+      "license": "사용자 확인: MURIM 사용·Public GitHub 파일 재배포 허용; 별도 오픈소스 라이선스 아님",
+      "modification": "RPack 바이트 치환 해제 후 원본 WebP 무변환 복사. 재압축·크롭 없음",
+      "rightsRecord": "ASSET_REGISTRY.md#risu-wuxia",
+      "assetIds": [
+        "m015"
+      ]
+    }
   ]
 }
