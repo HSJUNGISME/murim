@@ -237,3 +237,11 @@ selectCombat은 자신의 실제 초식 명칭/원리/거리/자세/비용·유�
 v2 additive `folios: Record<실제 인물ID, Folio>`이며 구형 v1/v2 누락은 빈 객체로 이관한다. 기존 세계/시간/RNG/인물/대화·공방·일정 상태는 재생성하지 않는다. Folio는 version1, 구매 Fact ID, notes(page/subject/fact/at/approach/outcome), reports(category/fact), discussions(category/npc/fact)를 저장한다. 실제 보유자 원본은 기존 인물 상태이며 이 필드는 도판 활동 기록만 담는다. 계승·조작 대상 변경 시 타인의 견문을 자동 복사하지 않는다.
 
 공개 도판 ID는 출처별 순번으로 고정하고 subject로 변형 중복을 묶는다. 모든 Fact/인물/도판/중복·미래 시각 참조를 import에서 검사한다. 배포 해제된102개 ID는 folio_retired의 최소 참조로 과거 독해/성장/과제 근거를 보존하되 현재 선택 이미지로 노출하지 않는다. 현재 페이지 목록·전체 원본 인벤토리와 저장은 독립하며 목록 변경을 이유로 보상/생애를 다시 적용하지 않는다. 세부 행동은 ACTION_SYSTEM, 원본/생성물은 ASSET_REGISTRY가 정본이다.
+
+## G3 additive 저장 계약
+
+v2 `g3`는 nullable 기본null, 기존 저장 load에서 enable/새 NPC를 호출하지 않는다. 명시 신규 설정은 version1/started/entry, reservations(기존 NPC 약초의 내부 유보, 별도 재고가 아님), 현재 scene(entry/at/ID), 완료 scenes(entry/result/choice 참조), tournament, rain이다. 실제 인물은 기존 npcs·characterDefinitions·autonomy만 단일 원본으로 사용한다. 유진 yu_jin/NPC-006, 백설 baek_seol/NPC-008, 홍매 hong_mae/NPC-031, 당문혁 tang_munhyeok/NPC-037, 윤소백 yun_sobaek/NPC-038, 장세복 jang_sebok/NPC-041을 안정 ID로 추가했다.
+
+story는 기존 version1/phase/choices 구조에 chapter sichuan_02와 optional history(previous chapter/entry/conclusion/at)를 허용한다. 현재·과거 장/소유 인물/Fact·시간·진행 순서를 검증한다. 원문 장면 JSON은 런타임 저장이 아니다. 실제 scene/choice/화자와 완료 Fact 종류, 대진 Fact(draw)·공방·승자/결과와 배역, 공급의 수령자/자산·예약·도착/배정량/합계·원인 Fact를 import에서 검사한다.
+
+계약의 운송 중 물량은 공급자 약초에서 이미 차감한 실물 보관 기록이다. 인수 때만 수령자에 더하고 적격 배정분을 소비한다. 인수 실패 물량은 계약의 미인수 몫에 남으며 가짜 반환을 만들지 않는다. source/receiver 중 하나가 player일 수도 있으므로 공통 characterById를 사용한다. 기존 v1/v2, 삶·RNG/세계 ID·지식/기억·원장/공방/대화/예약·JSON/gzip 저장 계약은 유지한다.

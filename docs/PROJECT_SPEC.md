@@ -81,3 +81,7 @@ G1 최소 콘텐츠: 기존34편+신규 인물 사연3편, 대화47화제/94노�
 ## P1.4D 설정 상태와 확정 방향
 
 콘텐츠 설정 상태 DRAFT/REVIEW/CANON/DEPRECATED는 실행/검증 상태와 별개다. 새 원고·수치·계보/팔레트는 DRAFT다. 사용자 확정 CCG 무학공방 방향은 [CARD_COMBAT_SYSTEM](CARD_COMBAT_SYSTEM.md)의 CANON/구현PLANNED, 시각은 [ART_DIRECTION](ART_DIRECTION.md)의 Cinematic Lo-fi Pixel Art 방향CANON이다. P1.4D 실제 집계/최초30목표 대응은 PROTOTYPE_CONTENT, 검증은 IMPLEMENTATION_STATUS를 따른다. 카드 전투·독/내상·생애/조직·신규 지역·AI/배포는 이번에 구현하지 않는다.
+
+## G3 현재 구현 범위
+
+사용자 G3 통합 요청으로 서장·기존 제1장에 제2장과 자유 후일담을 연결한다. Story-driven·단일 생애·독립 NPC/지식 경계·D20/공방·관계6축 원칙은 유지한다. 실제 고정11인·33조건형 대화·소규모 개인 연무회·제한 공급을 구현하며 원본140개 원고의 전체 구현이나 W09 전체 경제를 의미하지 않는다. 기존 설정과의 제한은 DECISION_LOG/G3 검토표, 실제 구현·검증/NOT RUN은 IMPLEMENTATION_STATUS가 정본이다. 미확정 설정의 CANON 승격·새 지역/AI·배포는 이번 요청에 포함하지 않는다.

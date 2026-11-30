@@ -1,5 +1,9 @@
 # DEVELOPMENT ROADMAP v1.1
 
+## G3 현재 범위 · 2026-11-30
+
+A 다중 장/저장, B 고정11인, C 조건형 다인물 대화/원고별 매핑, D 기존 동의 기반 개인·연애, E 실제 소규모 연무회, F 제2장 제한 공급·다섯 결과, G 기존 아트3파일 재사용/UI, H 자동 통합 검수를 연결한다. 실제 실행 결과는 IMPLEMENTATION_STATUS를 따른다. 원문140개 중93개 미활성 및 W09 조직/타 주문/반환·신규15아트/심상인·복수 정책은 DEFERRED/REVIEW로 보존한다. 전체 장편/제3장 이후·정기 경제/조직은 이번 범위 밖이다. 기존 P1/Alpha 콘텐츠 목표와 사람/실기기·종합 검수는 삭제하지 않고 유지한다. 다음 핵심 시스템 P2.4와 콘텐츠 후속은 실제 미완료 의존성을 기준으로 선택한다.
+
 ## G2 Story-driven Reformation · 현재 우선순위
 
 G1 다음 작업은 G2A Story Architecture → B Director → C 기간 육성 → D Narrative V4 → E 사천 제1장 → F 실제 회귀/저장·브라우저 검수다. 세부 구조는 STORY_ARCHITECTURE, 실제 완료 범위/잔여는 IMPLEMENTATION_STATUS를 따른다. G2 이후 P2.4는 한 인물의 이야기에 필요한 세계 동역학으로 재검토하며 이번에 대규모 경제/조직을 선행 구현하지 않는다.
